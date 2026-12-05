@@ -38,7 +38,7 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .workb{pointer-events:auto;background:linear-gradient(#7ee0a8,#2fb36e);color:#fff;height:48px;padding:0 14px;border-radius:24px;box-shadow:0 4px 12px #0003;font-family:"Secular One",sans-serif;font-size:20px;white-space:nowrap}
 .albb{pointer-events:auto;background:linear-gradient(#8fd8ff,#2a9ad0);color:#fff;height:48px;padding:0 14px;border-radius:24px;box-shadow:0 4px 12px #0003;font-family:"Secular One",sans-serif;font-size:20px;white-space:nowrap}
 @media(max-width:820px){.logo{display:none}}
-.who{pointer-events:auto;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 4px 12px #0003;overflow:hidden;padding:0;flex:none}
+.who{display:none!important;pointer-events:auto;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 4px 12px #0003;overflow:hidden;padding:0;flex:none}
 .who svg{width:100%;height:100%}
 .sv{margin-inline-start:4px}
 @media(max-width:820px){.sv{display:none}}
@@ -377,8 +377,10 @@ ${eye(41)}${eye(59)}<circle cx="35" cy="59" r="4.5" fill="#ff7a9a" fill-opacity=
 <path d="M44 61Q50 67 56 61" stroke="#c0405a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`};
 const rd=()=>{try{return JSON.parse(LS('damlingPlayers')||'[]')||[]}catch(e){return[]}};
 const players=rd(),cur=LS('damlingCurrent');
-const me=players.find(p=>p.id===cur);
-if(me){window.__player=me;return}
+let me=players.find(p=>p.id===cur)||players[0];
+if(!me){me={id:'p1',name:'',look:null};try{LS('damlingPlayers',JSON.stringify([me]))}catch(e){}}
+try{LS('damlingCurrent',me.id)}catch(e){}
+window.__player=me;return
 window.__pickMode=true;
 const who=document.getElementById('who');who.classList.add('on');
 const canSave=(()=>{try{localStorage.setItem('_t','1');return localStorage.getItem('_t')==='1'}catch(e){return false}})();
@@ -745,7 +747,7 @@ pz.addEventListener('pointerup',letGo);pz.addEventListener('pointercancel',letGo
 
 /* ---------- trade corner: pretend friends offer swaps ---------- */
 const L=(skin,hair,eyes,outfit,style)=>({skin,hair,eyes,outfit,style});
-const friends=[[L('#ffe0c7','#8a5a2b','#3a8be0','#7a6bff','pigtails'),'נועה'],[L('#f7c8a3','#3b2a22','#7b4a22','#4fb3e8','short'),'יואב'],[L('#b9774d','#1d1a1f','#7b4a22','#ff4f9a','curly'),'מאיה'],[L('#e0a878','#c8502d','#3fa563','#5ad67d','bun'),'אורי'],[L('#ffe0c7','#f2d27a','#3a8be0','#ffb648','long'),'שירה'],[L('#f7c8a3','#d9a441','#a8742a','#ff6b6b','short'),'איתי']];
+const friends=[[L('#ffe0c7','#8a5a2b','#3a8be0','#7a6bff','pigtails'),'נועה','🐰'],[L('#f7c8a3','#3b2a22','#7b4a22','#4fb3e8','short'),'יואב','🐻'],[L('#b9774d','#1d1a1f','#7b4a22','#ff4f9a','curly'),'מאיה','🐱'],[L('#e0a878','#c8502d','#3fa563','#5ad67d','bun'),'אורי','🦊'],[L('#ffe0c7','#f2d27a','#3a8be0','#ffb648','long'),'שירה','🐼'],[L('#f7c8a3','#d9a441','#a8742a','#ff6b6b','short'),'איתי','🐶']];
 const SAY=['וואו, יש לך משהו שאני ממש רוצה! נחליף?','היי! תסכימי להחליף איתי? 🥺','יש לי הפתעה בשבילך! נחליף?','אני אוהבת לאסוף כמוך! בואי נחליף 💕'];
 let offers=[];
 function newOffer(f){
@@ -766,7 +768,7 @@ function drawKids(){
                :tcard('give','📤 את נותנת',`<div class="cc"><img src="img/m/m1.webp" alt="">×${o.cost}</div>`,o.cost+' מטבעות','🪙 מהארנק','');
   const getC=tcard('get','📥 את מקבלת',`<img src="${g.img}" alt="">`,esc(nameOf(o.give)),kindOf(g),album[o.give]?'יש לך ×'+album[o.give]:'חדש! 🆕');
   const say=w?`${SAY[(i+o.give.length)%SAY.length]}`:'יש לי משהו מיוחד בשבילך!';
-  return `<div class="tk" data-i="${i}"><div class="tkh"><div class="face">${window.avatarSVG(o.f[0],'')}</div><div class="say"><b>${esc(o.f[1])}</b>${say}</div></div>
+  return `<div class="tk" data-i="${i}"><div class="tkh"><div class="face" style="font-size:44px;display:grid;place-items:center">${o.f[2]}</div><div class="say"><b>${esc(o.f[1])}</b>${say}</div></div>
    <div class="tbd">${giveC}<span class="arr">⇄</span>${getC}</div>
    <div class="acts"><button class="btn go" data-a="yes">להחליף! 🤝</button><button class="btn alt" data-a="no">הצעה אחרת</button></div></div>`}).join('');
 }
