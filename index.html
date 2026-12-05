@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="1796487289">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -336,17 +338,23 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
  #trade,#album,#jobs{padding-top:60px}
 }
 @media (max-width:700px) and (orientation:portrait){
- .stage{top:calc(56px + (100% - 56px)/2);width:100vw}
+ .scene:has(>.stage){direction:ltr;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+ .stage{direction:rtl;position:absolute;left:0;top:58px;transform:none;height:calc(100dvh - 130px);width:calc((100dvh - 130px)*1.3333);aspect-ratio:auto}
  #trade,#album,#jobs{padding-top:62px}
  .tk{width:96vw}
 }
 #rot{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 40%,#ff9ad0,#a66bff 70%,#4a2a7a);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;font-family:"Secular One",sans-serif}
 #rot.on{display:none}
-@media (max-width:700px) and (orientation:portrait){#rot.on{display:flex}}
+
 #rot b{font-size:110px;line-height:1;display:block;animation:rotk 2.2s ease-in-out infinite}
 #rot span{font-size:28px;text-shadow:0 3px 0 #0005;max-width:80vw}
 #rot u{font-family:"Varela Round",sans-serif;font-size:18px;opacity:.9;text-decoration:underline;padding:10px}
 @keyframes rotk{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+
+.top>*{flex:none!important;min-width:max-content}
+.top .bubble{flex:1 1 auto!important;min-width:0}
+@media (max-width:520px){.lb{display:none}.workb,.albb{width:42px;padding:0!important;font-size:20px!important;display:grid;place-items:center}.savep{font-size:12px;padding:0 7px}.purse{font-size:17px;padding:0 8px}}
+@media (min-width:521px) and (max-width:900px){.purse{font-size:19px}.savep{font-size:13px}}
 </style>
 </head>
 <body>
@@ -358,8 +366,8 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
   <button class="who" id="whoBtn" aria-label="החלפת שחקן"></button>
   <button class="savep" id="savep" aria-label="שמירה">⏳</button>
   <button class="purse" id="purse" aria-label="המטבעות שלי"><img src="img/m/m1.webp" alt=""><span id="coinsN">0</span></button>
-  <button class="workb" id="workb">💼 לעבוד</button>
-  <button class="albb" id="albb">📖 האלבום</button>
+  <button class="workb" id="workb">💼<span class="lb"> לעבוד</span></button>
+  <button class="albb" id="albb">📖<span class="lb"> האלבום</span></button>
   <div class="bubble" id="bubble">לחצי על האזור הנוצץ כדי לנסוע עם העגלה! ✨</div>
 </div>
 
@@ -538,7 +546,7 @@ setTimeout(finish,9000);
 /* ---------- helpers ---------- */
 const bubble=t=>$('bubble').textContent=t;
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2300)}
-function show(id){for(const sc of document.querySelectorAll('.scene'))sc.classList.toggle('off',sc.id!==id);$('home').classList.toggle('on',id!=='store');$('workb').hidden=id==='till'||id==='open'||id==='jobs';$('albb').hidden=id==='till'||id==='open'||id==='album'}
+function show(id){setTimeout(()=>{const e=document.getElementById(id);if(e&&matchMedia('(max-width:700px) and (orientation:portrait)').matches&&e.scrollWidth>e.clientWidth)e.scrollLeft=(e.scrollWidth-e.clientWidth)/2},60);for(const sc of document.querySelectorAll('.scene'))sc.classList.toggle('off',sc.id!==id);$('home').classList.toggle('on',id!=='store');$('workb').hidden=id==='till'||id==='open'||id==='jobs';$('albb').hidden=id==='till'||id==='open'||id==='album'}
 const packImg=k=>`<img src="img/${k%2?'pk_blue':'pk_pink'}.webp" alt="">`;
 const squish=[['strawberry','תות'],['panda','פנדה'],['avocado','אבוקדו'],['unicorn','חד-קרן'],['peach','אפרסק'],['bunny','ארנבון'],['donut','דונאט'],['chick','אפרוח']].map(([k,n])=>({k:'sq_'+k,n,img:`img/s/${k}.webp`})).concat([['fashion','בובת אופנה'],['baby','תינוקת רכה'],['teddy','דובי'],['bunny','ארנבת'],['unicorn','חד-קרן'],['puppy','גור כלבים'],['cat','חתלתול'],['fox','שועלי']].map(([k,n])=>({k:'sq_dl_'+k,n:k==='unicorn'?'חד-קרן קטיפה':n,img:`img/dl/${k}.webp`,doll:true,price:4})));
 squish.push(...[['cloud','ענן'],['pizza','פיצה'],['icecream','גלידה'],['melon','אבטיח'],['frog','צפרדע'],['star','כוכב'],['turtle','צבה'],['pineapple','אננס']].map(([k,n])=>({k:'sq_'+k,n,img:`img/s/${k}.webp`})));
@@ -941,8 +949,9 @@ $('again').addEventListener('click',backToStore);
   e.addEventListener('click',()=>{e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop');e.classList.add('talk');setTimeout(()=>e.classList.remove('talk'),2500);sndPop();bubble(talks[(t++)%talks.length])})});
  const sp=$('sparks');sp.innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${Math.round(Math.random()*96)}%;font-size:${10+Math.round(Math.random()*14)}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s">${['✨','⭐','💖','✦'][i%4]}</i>`).join('')}
 
-{const r=$('rot');try{if(!sessionStorage.getItem('rotX')&&matchMedia('(max-width:700px) and (orientation:portrait)').matches)r.classList.add('on')}catch(e){}
- $('rotx').addEventListener('click',()=>{r.classList.remove('on');try{sessionStorage.setItem('rotX','1')}catch(e){}})}
+
+/* ---------- always run the newest version ---------- */
+try{const cur=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="build" content="(\d+)"/);if(m&&m[1]!==cur&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.reload()}}).catch(()=>{})}catch(e){}
 }
 </script>
 </body>
