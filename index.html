@@ -259,6 +259,16 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .gi{background:#fff;color:#4a2a6a;border-radius:20px;padding:8px;width:min(26vw,140px);animation:gi .6s cubic-bezier(.3,1.6,.5,1);box-shadow:0 8px 20px #0006}
 .gi img{width:100%;aspect-ratio:1;object-fit:contain}.gi b{font-size:15px}
 @keyframes gi{from{transform:scale(0) rotate(-20deg)}}
+
+.tkh .face.kidp{width:84px;height:84px;position:relative;animation:kb 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.tkh .face.kidp img{width:100%;height:100%;object-fit:cover;animation:kt 5s ease-in-out infinite}
+.tk:nth-child(2) .face.kidp{animation-delay:-1.1s}.tk:nth-child(3) .face.kidp{animation-delay:-2.2s}
+.tk .say{position:relative;animation:ksay .5s .15s both}
+@keyframes kb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.04)}}
+@keyframes kt{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+@keyframes ksay{from{transform:scale(.3);opacity:0}}
+.tk.done .face.kidp{animation:kj .6s ease-in-out 3}
+@keyframes kj{50%{transform:translateY(-14px) scale(1.12)}}
 </style>
 </head>
 <body>
@@ -747,7 +757,7 @@ pz.addEventListener('pointerup',letGo);pz.addEventListener('pointercancel',letGo
 
 /* ---------- trade corner: pretend friends offer swaps ---------- */
 const L=(skin,hair,eyes,outfit,style)=>({skin,hair,eyes,outfit,style});
-const friends=[[L('#ffe0c7','#8a5a2b','#3a8be0','#7a6bff','pigtails'),'נועה','🐰'],[L('#f7c8a3','#3b2a22','#7b4a22','#4fb3e8','short'),'יואב','🐻'],[L('#b9774d','#1d1a1f','#7b4a22','#ff4f9a','curly'),'מאיה','🐱'],[L('#e0a878','#c8502d','#3fa563','#5ad67d','bun'),'אורי','🦊'],[L('#ffe0c7','#f2d27a','#3a8be0','#ffb648','long'),'שירה','🐼'],[L('#f7c8a3','#d9a441','#a8742a','#ff6b6b','short'),'איתי','🐶']];
+const friends=[[0,'נועה','img/kids/k1.webp'],[0,'יואב','img/kids/k4.webp'],[0,'מאיה','img/kids/k2.webp'],[0,'אורי','img/kids/k3.webp']];
 const SAY=['וואו, יש לך משהו שאני ממש רוצה! נחליף?','היי! תסכימי להחליף איתי? 🥺','יש לי הפתעה בשבילך! נחליף?','אני אוהבת לאסוף כמוך! בואי נחליף 💕'];
 let offers=[];
 function newOffer(f){
@@ -768,7 +778,7 @@ function drawKids(){
                :tcard('give','📤 את נותנת',`<div class="cc"><img src="img/m/m1.webp" alt="">×${o.cost}</div>`,o.cost+' מטבעות','🪙 מהארנק','');
   const getC=tcard('get','📥 את מקבלת',`<img src="${g.img}" alt="">`,esc(nameOf(o.give)),kindOf(g),album[o.give]?'יש לך ×'+album[o.give]:'חדש! 🆕');
   const say=w?`${SAY[(i+o.give.length)%SAY.length]}`:'יש לי משהו מיוחד בשבילך!';
-  return `<div class="tk" data-i="${i}"><div class="tkh"><div class="face" style="font-size:44px;display:grid;place-items:center">${o.f[2]}</div><div class="say"><b>${esc(o.f[1])}</b>${say}</div></div>
+  return `<div class="tk" data-i="${i}"><div class="tkh"><div class="face kidp"><img src="${o.f[2]}" alt=""></div><div class="say"><b>${esc(o.f[1])}</b>${say}</div></div>
    <div class="tbd">${giveC}<span class="arr">⇄</span>${getC}</div>
    <div class="acts"><button class="btn go" data-a="yes">להחליף! 🤝</button><button class="btn alt" data-a="no">הצעה אחרת</button></div></div>`}).join('');
 }
