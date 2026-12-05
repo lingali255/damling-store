@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>חנות הדאמלינג של איימי</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: playful and warm for a 6-year-old; few words, big touch targets, sounds.
+IDEA: a real toy store, photographed: walk in with a cart, pick sealed boxes, pay at the till, open the steamer.
+PICTURE: realistic photos fill each 4:3 scene; the toys are real-looking cut-outs placed on the shelves and counter.
+COLOUR and TYPE: the store's own pinks and pastels; Secular One for titles, Varela Round for words.
+LAYOUT: a 4:3 stage fitted to the screen (iPad), blurred photo behind it, hint bubble on top.
+*/
+:root{--pink:#ff4f9a;--ink:#2a1d33}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#2a1d33}
+body{color:var(--ink);font:18px/1.45 "Varela Round",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{touch-action:manipulation;font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:4px solid var(--pink);outline-offset:3px;border-radius:14px}
+img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(2.5vw,12px) 10px;pointer-events:none}
+.logo{font-family:"Secular One",sans-serif;font-size:clamp(22px,3.6vw,34px);line-height:1;color:#fff;text-shadow:0 2px 0 #e43d8f,0 4px 14px #0006}
+.bubble{margin-inline-start:auto;background:#fffffff2;border-radius:22px;padding:10px 18px;font-size:clamp(16px,2.4vw,22px);box-shadow:0 6px 18px #0003;max-width:60vw;text-wrap:balance}
+.home{pointer-events:auto;background:#fff;width:56px;height:56px;border-radius:50%;box-shadow:0 4px 12px #0003;font-size:28px;display:none}
+[hidden]{display:none!important}
+.home.on{display:block}
+.savep{pointer-events:auto;background:#fff;height:44px;min-width:44px;padding:0 12px;border-radius:22px;box-shadow:0 4px 12px #0003;font-size:17px;white-space:nowrap}
+.savep.bad{background:#ffe08a}
+.purse{pointer-events:auto;background:linear-gradient(#fff6c8,#ffd84a);height:48px;padding:0 14px;border-radius:24px;box-shadow:0 4px 12px #0003;font-family:"Secular One",sans-serif;font-size:22px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.purse img{width:30px;height:30px}
+.workb{pointer-events:auto;background:linear-gradient(#7ee0a8,#2fb36e);color:#fff;height:48px;padding:0 14px;border-radius:24px;box-shadow:0 4px 12px #0003;font-family:"Secular One",sans-serif;font-size:20px;white-space:nowrap}
+.albb{pointer-events:auto;background:linear-gradient(#8fd8ff,#2a9ad0);color:#fff;height:48px;padding:0 14px;border-radius:24px;box-shadow:0 4px 12px #0003;font-family:"Secular One",sans-serif;font-size:20px;white-space:nowrap}
+@media(max-width:820px){.logo{display:none}}
+.purse.bump{animation:pb .5s}
+@keyframes pb{40%{transform:scale(1.25)}}
+/* trades */
+#trade{background:linear-gradient(#e3f1ff,#ffe3f4);overflow:auto;padding:84px max(3vw,12px) 110px;text-align:center}
+.tsub{font-size:clamp(17px,2.4vw,21px);margin:-6px 0 14px;color:#5a4a6a}
+.kids{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:18px}
+.kid{background:#fff;border-radius:26px;padding:14px;width:min(300px,90vw);box-shadow:0 8px 22px #0002}
+.kid .av{font-size:54px;line-height:1}
+.kid h3{font-family:"Secular One",sans-serif;font-weight:normal;font-size:24px;margin:2px 0 6px}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;background:#f7f0ff;border-radius:18px;padding:8px}
+.swap figure{margin:0;font-size:15px;background:#fff;border-radius:14px;padding:6px}
+.swap figcaption{font-family:"Secular One",sans-serif;font-size:15px;white-space:nowrap;color:#7a3fd0}
+.swap b{display:block;font-weight:normal;font-size:14px;line-height:1.2;min-height:2.4em}
+.swap .cc{aspect-ratio:1;display:grid;place-items:center;font-family:"Secular One",sans-serif;font-size:26px}
+.swap .cc img{width:60%}
+.swap img{width:100%;aspect-ratio:1;object-fit:contain}
+.swap .ar{font-size:30px}
+.kid .say{font-size:16px;margin:8px 0;min-height:2.6em}
+.kid .acts{display:flex;gap:8px;justify-content:center}
+.kid .acts .btn{font-size:19px;padding:8px 16px;min-height:48px}
+.kid.done .swap{animation:squish .5s}
+/* jobs */
+#jobs{background:linear-gradient(#e6fff1,#fff4d6);overflow:auto;padding:84px max(3vw,12px) 110px;text-align:center}
+.jt{font-family:"Secular One",sans-serif;font-size:clamp(26px,4vw,40px);margin:0 0 14px;font-weight:normal}
+.jcards{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.jcard{background:#fff;border-radius:26px;padding:18px;width:min(300px,86vw);box-shadow:0 8px 22px #0002;font-size:18px}
+.jcard .ji{font-size:64px;line-height:1.1}
+.jcard h3{font-family:"Secular One",sans-serif;font-weight:normal;font-size:26px;margin:4px 0}
+.jcard .pay2{display:inline-block;margin-top:8px;background:#fff3c4;border-radius:14px;padding:4px 12px}
+.jarea{max-width:900px;margin:0 auto}
+.jq{font-size:clamp(22px,3.4vw,32px);margin:4px 0 12px}
+.cnt2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;background:#ffffffb0;border-radius:26px;padding:16px;min-height:160px;margin-bottom:16px}
+.cnt2 img{width:clamp(60px,9vw,96px);aspect-ratio:1;object-fit:contain}
+.nums{display:flex;gap:18px;justify-content:center}
+.num{width:96px;height:96px;border-radius:50%;background:linear-gradient(#ffb0d6,#ff5fa8);color:#fff;font-family:"Secular One",sans-serif;font-size:46px;box-shadow:0 6px 0 #c23d80}
+.num.no{animation:sh .4s}
+.jprog{margin:14px 0 0;font-size:18px;color:#5a6a5f}
+.floor{position:relative;max-width:900px;aspect-ratio:4/3;margin:0 auto;border-radius:26px;overflow:hidden;background:url(img/store2.jpg) center/cover}
+.mess{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);font-size:clamp(34px,6vw,60px);display:grid;place-items:center;filter:drop-shadow(0 4px 4px #0006)}
+.mess.gone{transition:.35s;transform:translate(-50%,-50%) scale(0) rotate(90deg);opacity:0;pointer-events:none}
+
+.scene{position:fixed;inset:0;transition:opacity .5s,transform .6s;overflow:hidden}
+.scene.off{opacity:0;pointer-events:none;transform:scale(.96)}
+.bd{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(26px) brightness(.85) saturate(1.1)}
+.stage{position:absolute;left:50%;top:calc(50% - 40px);width:min(100vw,calc((100vh - 96px)*1.3333));aspect-ratio:4/3;transform:translate(-50%,-50%);container-type:inline-size}
+.stage>.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* store */
+.zone{position:absolute;top:6%;bottom:22%;border-radius:18px;transition:background .2s}
+.zone:active{background:#ffffff22}
+.zsign{position:absolute;top:14%;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"Secular One",sans-serif;font-size:clamp(16px,3.4cqw,34px);color:#fff;padding:6px 18px;border-radius:16px;box-shadow:0 5px 0 #0003,0 8px 18px #0004}
+.zone.special{outline:5px solid #ffd84a;outline-offset:-5px;animation:glow 1.5s ease-in-out infinite alternate}
+.zone.special .zsign{background:linear-gradient(90deg,#ff4f9a,#ffb648,#4fd1c5,#7a6bff,#ff4f9a);background-size:300% 100%;animation:rb 4s linear infinite}
+@keyframes rb{to{background-position:300% 0}}
+@keyframes glow{from{box-shadow:inset 0 0 30px #ffd84a33}to{box-shadow:0 0 40px #ffd84acc,inset 0 0 60px #ff9ad055;outline-color:#ff9ad0}}
+.cart{position:absolute;width:24%;left:50%;bottom:1%;transform:translateX(-50%);transition:left 1.4s cubic-bezier(.45,.05,.35,1),bottom 1.4s cubic-bezier(.45,.05,.35,1),width 1.4s;z-index:5;filter:drop-shadow(0 18px 10px #0005)}
+.cart img{width:100%;display:block}
+.cart.roll img{animation:bump .22s linear infinite}
+@keyframes bump{50%{transform:translateY(-2%) rotate(-1deg)}}
+
+/* pegboard packages in the big store */
+.peg{position:absolute;left:53.5%;width:20%;top:17%;height:52%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3% 6%;pointer-events:none}
+.peg img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px #0004)}
+.zsign{font-size:clamp(14px,2.7cqw,28px)!important;padding:5px 12px!important}
+/* squishies */
+.sq{position:absolute;width:17%;aspect-ratio:1;transform:translate(50%,-100%);filter:drop-shadow(0 8px 6px #0004)}
+.sq img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.sq .tagp{position:absolute;bottom:-14%;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;padding:0 8px;font-size:clamp(12px,1.8cqw,18px);box-shadow:0 2px 4px #0003;white-space:nowrap}
+.sq.gone{visibility:hidden}
+.belt img.s{width:12%}
+/* shelf */
+.pk{position:absolute;width:12.5%;aspect-ratio:.66;transform:translate(50%,-100%);filter:drop-shadow(0 6px 5px #0004)}
+.pk .tagp{position:absolute;bottom:-10%;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;padding:0 8px;font-size:clamp(12px,1.8cqw,18px);box-shadow:0 2px 4px #0003;white-space:nowrap}
+.pk img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.pk:active{transform:translate(50%,-104%) scale(1.05)}
+.pk.gone{visibility:hidden}
+.fly{position:fixed;z-index:40;pointer-events:none;transition:transform .8s cubic-bezier(.5,-.3,.6,1),opacity .8s}
+.fly img{width:100%;height:100%;object-fit:contain}
+.mini{position:absolute;bottom:2%;inset-inline-start:2%;width:17%;z-index:6;filter:drop-shadow(0 10px 8px #0005)}
+.mini img{width:100%}
+.cnt{position:absolute;top:-8%;inset-inline-end:8%;background:var(--pink);color:#fff;min-width:42px;height:42px;border-radius:21px;display:grid;place-items:center;font-weight:bold;font-size:22px;box-shadow:0 3px 8px #0004}
+.cnt:empty{display:none}
+.pay{position:absolute;bottom:3%;inset-inline-end:3%;z-index:7;background:linear-gradient(#36c98f,#1e9e6b);color:#fff;font-family:"Secular One",sans-serif;font-size:clamp(20px,3cqw,30px);padding:14px 30px;border-radius:34px;box-shadow:0 6px 0 #137a52,0 10px 20px #0004;display:none}
+.pay.on{display:block;animation:pulse 1.1s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.07)}}
+
+/* till */
+.belt{position:absolute;left:4%;right:42%;bottom:30%;display:flex;flex-wrap:wrap-reverse;gap:1%;justify-content:center;align-items:flex-end}
+.belt img{width:15%;filter:drop-shadow(0 6px 4px #0004)}
+.screen{position:absolute;left:84.5%;top:32.5%;width:10.5%;height:12%;display:grid;place-items:center;font-family:"Secular One",sans-serif;font-size:clamp(18px,4cqw,44px);color:#14524a;background:#9ff5e3e6;border-radius:6px}
+.price{position:absolute;top:9%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border-radius:22px;padding:8px 22px;font-family:"Secular One",sans-serif;font-size:clamp(20px,3.4cqw,34px);box-shadow:0 6px 16px #0003}
+.tray{position:absolute;left:44%;right:30%;bottom:25%;min-height:11%;border:4px dashed #ffffffcc;border-radius:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;padding:4px;background:#ffffff55}
+.wallet{position:absolute;left:3%;right:3%;bottom:2%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px;border-radius:26px;background:linear-gradient(#a66bff,#7a3fd0);box-shadow:inset 0 -6px 0 #0003,0 8px 18px #0004}
+.coin{width:clamp(52px,7.4cqw,72px);aspect-ratio:1;border-radius:50%;padding:0;display:grid;place-items:center}
+.coin:active{transform:scale(.9)}
+.coin img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #0005)}
+.coin.v5{width:clamp(58px,8cqw,78px)}.coin.v10{width:clamp(62px,8.6cqw,84px)}
+.tray .coin.v5,.tray .coin.v10,.tray .coin{width:clamp(30px,4cqw,42px);font-size:14px;box-shadow:inset 0 0 0 3px #ffe58a}
+
+/* opening */
+#open{background:radial-gradient(circle at 50% 58%,#6a2f9a,#1c0a2e 72%);color:#fff}
+.ow{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-top:70px;padding-bottom:90px}
+.big{font-family:"Secular One",sans-serif;font-size:clamp(26px,4.6vw,48px);line-height:1.1;text-align:center;text-shadow:0 3px 12px #000a;min-height:2.3em;padding:0 12px;display:grid;place-items:center}
+.pot{position:relative;width:min(460px,70vw,50vh);aspect-ratio:1;cursor:pointer}
+.rays{position:absolute;inset:-70%;background:repeating-conic-gradient(#fff3 0 6deg,transparent 6deg 18deg);border-radius:50%;opacity:0;transition:opacity .6s;animation:spin 14s linear infinite;pointer-events:none}
+.rays.on{opacity:1}.rays.gold{background:repeating-conic-gradient(#ffd84a77 0 6deg,transparent 6deg 18deg)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.pot>img{position:absolute;left:50%;transform:translateX(-50%)}
+.pbase{width:92%;bottom:2%}
+.plid{width:92%;bottom:36%;transition:transform 1s cubic-bezier(.2,1.5,.4,1),opacity 1s;transform-origin:50% 80%}
+.plid.fly{transform:translate(-160%,-150%) rotate(-60deg);opacity:0}
+.inner{position:absolute;left:50%;bottom:22%;width:78%;transform:translateX(-50%) translateY(10%) scale(.4);opacity:0;transition:transform 1s cubic-bezier(.2,1.6,.4,1) .15s,opacity .4s .15s}
+.inner img{width:100%;display:block;filter:drop-shadow(0 14px 12px #0006)}
+.inner.up{transform:translateX(-50%) translateY(-6%) scale(1);opacity:1}
+.inner.squish{animation:squish .45s}
+@keyframes squish{0%{transform:translateX(-50%) translateY(-6%) scale(1)}30%{transform:translateX(-50%) translateY(2%) scale(1.25,.72)}60%{transform:translateX(-50%) translateY(-8%) scale(.92,1.12)}100%{transform:translateX(-50%) translateY(-6%) scale(1)}}
+.pot.shake1{animation:sh .35s}.pot.shake2{animation:sh .25s 2}.pot.shake3{animation:sh .12s 6}
+@keyframes sh{25%{transform:rotate(-6deg) translateX(-4%)}75%{transform:rotate(6deg) translateX(4%)}}
+.taps{display:flex;gap:12px;justify-content:center}.taps i{width:20px;height:20px;border-radius:50%;background:#fff3;border:2px solid #fff8}.taps i.on{background:#ffd84a}
+.confetti{position:fixed;width:10px;height:14px;top:-20px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.glits{position:absolute;inset:0;pointer-events:none}
+.glits i{position:absolute;width:18px;height:18px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:tw 1.3s ease-in-out infinite}
+.glits.gold i{background:#fff3b0}
+@keyframes tw{0%,100%{transform:scale(.2);opacity:.2}50%{transform:scale(1.1);opacity:1}}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;min-height:60px}
+.btn{background:linear-gradient(#ff7ac0,#e43d8f);color:#fff;font-family:"Secular One",sans-serif;font-size:24px;padding:12px 28px;border-radius:32px;box-shadow:0 6px 0 #a8205f;min-height:56px}
+.btn.alt{background:linear-gradient(#6fd3ff,#2a9ad0);box-shadow:0 6px 0 #1a6f99}
+.btn[hidden]{display:none}
+
+/* album */
+#album{background:linear-gradient(#ffe3f1,#efe3ff);overflow:auto;padding:84px max(3vw,12px) 110px}
+.atitle{font-family:"Secular One",sans-serif;font-size:clamp(24px,4vw,38px);text-align:center;margin:0 0 12px;font-weight:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;max-width:1060px;margin:0 auto 18px}
+.slot{position:relative;background:#ffffffb0;border-radius:20px;padding:8px 6px;text-align:center;font-size:15px}
+.slot img{width:100%;aspect-ratio:1;object-fit:contain}
+.slot.no img{filter:brightness(0) opacity(.12)}
+.slot b{display:block;font-size:13px;color:#8a6a99;font-weight:normal}
+.slot.no .nm{color:#b9a8c4}
+.slot.have{cursor:pointer}
+.slot.have:active{transform:scale(.95)}
+.slot.have::after{content:"👆";position:absolute;top:4px;inset-inline-start:6px;font-size:18px;opacity:.7}
+/* squish & stretch play */
+.play{position:fixed;inset:0 0 90px 0;z-index:65;background:radial-gradient(circle at 50% 45%,#fff5fb,#ffc6e4 60%,#d99ad0);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2vmin 4vmin;padding:76px 3vw 20px;overflow:auto;opacity:0;pointer-events:none;transition:opacity .3s}
+.play.on{opacity:1;pointer-events:auto}
+.pclose{position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline-start:14px;width:60px;height:60px;border-radius:50%;background:#fff;font-size:30px;box-shadow:0 4px 12px #0003;z-index:2}
+.pzone{position:relative;width:min(58vmin,480px);aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;touch-action:none;cursor:grab}
+.pzone::before{content:"";position:absolute;left:18%;right:18%;bottom:2%;height:9%;border-radius:50%;background:radial-gradient(#0003,transparent 70%)}
+.toy{width:82%;height:82%;transform-origin:50% 96%;will-change:transform;margin-bottom:4%}
+.toy img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px #0003)}
+.pzone .hint{position:absolute;top:-2%;left:0;right:0;text-align:center;font-size:clamp(16px,2.6vmin,22px);color:#8a3b6e}
+.card{position:relative;z-index:1;background:#fff;border-radius:26px;padding:16px 20px;box-shadow:0 10px 28px #0002;width:min(92vw,400px)}
+.card h2{font-family:"Secular One",sans-serif;font-weight:normal;margin:0 0 2px;font-size:clamp(24px,3.6vmin,32px);line-height:1.15}
+.card .sub{color:#8a6a99;font-size:15px;margin-bottom:10px}
+.stat{margin:9px 0}
+.stat .row{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.stat .row b{font-weight:normal;color:#c5187a;letter-spacing:2px}
+.bar{height:14px;border-radius:7px;background:#f3e6f0;overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;border-radius:7px;width:0;transition:width .8s cubic-bezier(.3,1.4,.5,1)}
+.stat small{display:block;color:#8a7a92;font-size:14px;line-height:1.3}
+.fun{margin-top:10px;background:#fff3fa;border-radius:16px;padding:8px 12px;font-size:16px;text-align:center}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:26%;transform:translate(-50%,20px);background:#fff;padding:12px 22px;border-radius:20px;font-size:21px;box-shadow:0 8px 22px #0004;opacity:0;transition:.3s;z-index:60;text-align:center;max-width:86vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.loading{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#ffd1ec;font-family:"Secular One",sans-serif;font-size:28px;color:#c5187a;transition:opacity .5s}
+.loading.done{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="loading" id="loading"><div>טוען את החנות... <span id="pct">0%</span></div></div>
+<div class="top">
+  <button class="home" id="home" aria-label="חזרה לחנות">🏠</button>
+  <div class="logo">חנות הדאמלינג</div>
+  <button class="savep" id="savep" aria-label="שמירה">⏳</button>
+  <button class="purse" id="purse" aria-label="המטבעות שלי"><img src="img/m/m1.webp" alt=""><span id="coinsN">0</span></button>
+  <button class="workb" id="workb">💼 לעבוד</button>
+  <button class="albb" id="albb">📖 האלבום</button>
+  <div class="bubble" id="bubble">לחצי על האזור הנוצץ כדי לנסוע עם העגלה! ✨</div>
+</div>
+
+<section class="scene" id="store">
+  <div class="bd" style="background-image:url(img/store2.jpg)"></div>
+  <div class="stage">
+    <img class="photo" src="img/store2.jpg" alt="">
+    <div class="peg" id="peg"></div>
+    <button class="zone" data-i="0" style="left:.5%;width:23.5%" aria-label="ממתקים"><span class="zsign" style="background:#ff8a3d">ממתקים</span></button>
+    <button class="zone" data-i="1" style="left:24.5%;width:27%" aria-label="סקווישים"><span class="zsign" style="background:#a66bff">סקווישים</span></button>
+    <button class="zone special" data-i="2" style="left:52%;width:23%" aria-label="דאמלינג"><span class="zsign">✨ דאמלינג ✨</span></button>
+    <button class="zone" data-i="3" style="left:75.5%;width:24%" aria-label="בובות"><span class="zsign" style="background:#4fb3e8">בובות</span></button>
+    <div class="cart" id="cart"><img src="img/cart.webp" alt=""></div>
+  </div>
+</section>
+
+<section class="scene off" id="shelf">
+  <div class="bd" style="background-image:url(img/shelf.jpg)"></div>
+  <div class="stage">
+    <img class="photo" src="img/shelf.jpg" alt="">
+    <div id="racks"></div>
+    <div class="mini" id="mini"><img src="img/cart.webp" alt=""><span class="cnt" id="cnt"></span></div>
+    <button class="pay" id="pay">לקופה! 💰</button>
+  </div>
+</section>
+
+<section class="scene off" id="till">
+  <div class="bd" style="background-image:url(img/till.jpg)"></div>
+  <div class="stage">
+    <img class="photo" src="img/till.jpg" alt="">
+    <div class="screen" id="screen">0</div>
+    <div class="belt" id="belt"></div>
+    <div class="price" id="price"></div>
+    <div class="tray" id="tray" aria-label="מגש תשלום"></div>
+    <div class="wallet" id="wallet"></div>
+  </div>
+</section>
+
+<section class="scene off" id="open">
+  <div class="ow">
+    <div class="big" id="say"></div>
+    <div class="pot" id="pot" role="button" tabindex="0" aria-label="לחצי כדי לפתוח">
+      <div class="rays" id="rays"></div>
+      <img class="pbase" src="img/base.webp" alt="">
+      <div class="inner" id="inner"><img id="innerImg" alt=""><div class="glits" id="glits"></div></div>
+      <img class="plid" id="lid" src="img/lid.webp" alt="">
+    </div>
+    <div class="taps" id="taps"><i></i><i></i><i></i></div>
+    <div class="btnrow"><button class="btn" id="next" hidden>לקופסה הבאה 🎁</button><button class="btn alt" id="toAlbum" hidden>לאלבום שלי 📖</button></div>
+  </div>
+</section>
+
+<section class="scene off" id="jobs">
+  <h1 class="jt" id="jt">עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות</h1>
+  <div class="jcards" id="jcards">
+    <button class="jcard" data-j="count"><div class="ji">🧮</div><h3>ספירת מלאי</h3><div>סופרים דאמלינגים במחסן</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
+    <button class="jcard" data-j="clean"><div class="ji">🧹</div><h3>ניקיון החנות</h3><div>מנקים את כל הלכלוך</div><span class="pay2">חנות נקייה = 3 🪙</span></button>
+  </div>
+  <div class="jarea" id="jarea"></div>
+</section>
+
+<section class="scene off" id="trade">
+  <h1 class="jt">פינת ההחלפות 🔄</h1>
+  <div class="tsub">כל חבר מציע החלפה: בצד אחד מה את נותנת, ובצד השני מה את מקבלת</div>
+  <div class="kids" id="kids"></div>
+  <div class="btnrow"><button class="btn alt" id="tradeBack">לאלבום שלי 📖</button></div>
+</section>
+
+<section class="scene off" id="album">
+  <h1 class="atitle" id="albumTitle"></h1>
+  <div class="grid" id="grid"></div>
+  <div class="btnrow"><button class="btn" id="again">לקנות עוד! 🛒</button><button class="btn alt" id="toTrade">🔄 החלפות עם חברים</button></div>
+</section>
+
+<div class="play" id="play" aria-hidden="true">
+  <button class="pclose" id="pclose" aria-label="סגירה">✕</button>
+  <div class="pzone" id="pzone"><div class="hint">לחצי למעוך · גררי למתוח 👆</div><div class="toy" id="toy"><img id="toyImg" alt=""></div></div>
+  <div class="card" id="pcard"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* ---------- sounds (made in the browser, no files) ---------- */
+let ac;
+function tone(f,d=.15,type='sine',v=.18,when=0){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}
+}
+const sndPop=()=>{tone(520,.12,'triangle');tone(780,.12,'triangle',.14,.07)};
+const sndMagic=()=>[660,880,990,1320].forEach((f,i)=>tone(f,.25,'sine',.14,i*.09));
+const sndRoll=()=>{for(let i=0;i<10;i++)tone(90+Math.random()*30,.08,'square',.04,i*.12)};
+const sndBoing=()=>{tone(300,.2,'sine',.2);tone(180,.25,'sine',.15,.1)};
+
+/* ---------- the dumplings: 15 colours, each plain and glitter, plus rare gold and silver ---------- */
+const base=[['red','אדום'],['orange','כתום'],['yellow','צהוב'],['green','ירוק'],['mint','מנטה'],['sky','תכלת'],['blue','כחול'],['purple','סגול'],
+ ['lilac','לילך'],['pink','ורוד'],['peach','אפרסק'],['teal','טורקיז'],['white','לבן'],['black','שחור'],['brown','חום']];
+const all=[];
+for(const [k,n] of base){all.push({k,n,img:`img/d/${k}.webp`});all.push({k:k+'_g',n:n+' מנצנץ',glit:true,img:`img/d/${k}_g.webp`})}
+all.push({k:'gold',n:'זהב',glit:true,rare:true,img:'img/d/gold.webp'});
+all.push({k:'silver',n:'כסף',glit:true,rare:true,img:'img/d/silver.webp'});
+let sinceGold=0;   /* gold is rarest, but guaranteed at least once every 15 boxes */
+function surprise(){sinceGold++;const r=Math.random();
+ if(sinceGold>=15||r<.06){sinceGold=0;return all[all.length-2]}
+ if(r<.13)return all[all.length-1];const c=all.filter(x=>!x.rare);return c[Math.floor(Math.random()*c.length)]}
+
+/* ---------- preload every picture, show progress ---------- */
+const pics=['img/store2.jpg','img/s/strawberry.webp','img/s/panda.webp','img/s/avocado.webp','img/s/unicorn.webp','img/s/peach.webp','img/s/bunny.webp','img/s/donut.webp','img/s/chick.webp','img/shelf.jpg','img/till.jpg','img/cart.webp','img/pk_pink.webp','img/pk_blue.webp','img/base.webp','img/lid.webp','img/m/m1.webp','img/m/m5.webp','img/m/m10.webp','img/c/lolly.webp','img/c/heart.webp','img/c/bears.webp','img/c/cotton.webp','img/c/choco.webp','img/c/macaron.webp','img/c/marsh.webp','img/c/rainbow.webp',...all.map(d=>d.img)];
+let loaded=0;
+const finish=()=>$('loading').classList.add('done');
+pics.forEach(src=>{const im=new Image();im.onload=im.onerror=()=>{loaded++;$('pct').textContent=Math.round(loaded/pics.length*100)+'%';if(loaded===pics.length)finish()};im.src=src});
+setTimeout(finish,9000);
+
+/* ---------- helpers ---------- */
+const bubble=t=>$('bubble').textContent=t;
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2300)}
+function show(id){for(const sc of document.querySelectorAll('.scene'))sc.classList.toggle('off',sc.id!==id);$('home').classList.toggle('on',id!=='store');$('workb').hidden=id==='till'||id==='open'||id==='jobs';$('albb').hidden=id==='till'||id==='open'||id==='album'}
+const packImg=k=>`<img src="img/${k%2?'pk_blue':'pk_pink'}.webp" alt="">`;
+const squish=[['strawberry','תות'],['panda','פנדה'],['avocado','אבוקדו'],['unicorn','חד-קרן'],['peach','אפרסק'],['bunny','ארנבון'],['donut','דונאט'],['chick','אפרוח']].map(([k,n])=>({k:'sq_'+k,n,img:`img/s/${k}.webp`}));
+const candy=[['lolly','סוכריה על מקל',1],['heart','לב סוכריה',1],['bears','דובוני גומי',2],['cotton','צמר גפן מתוק',2],['choco','שוקולד',2],['macaron','מקרונים',3],['marsh','מרשמלו',2],['rainbow','שרוכי קשת',1]].map(([k,n,price])=>({k:'cd_'+k,n,price,candy:true,img:`img/c/${k}.webp`}));
+const PK=5,SQ=3;
+$('peg').innerHTML=Array.from({length:9},(_,k)=>packImg(k)).join('');
+
+/* ---------- step 1: store and cart ---------- */
+const aisles=[{go:'cd',x:'12%'},{go:'sq',x:'38%'},{go:'pk',x:'63%'},{msg:'אלה בובות רגילות 🧸 הדאמלינגים באזור הנוצץ!',x:'87%'}];
+let busy=false;
+function driveTo(i){
+ if(busy)return;busy=true;const cart=$('cart'),a=aisles[i];
+ cart.classList.add('roll');sndRoll();
+ Object.assign(cart.style,{left:a.x,bottom:'14%',width:'15%'});
+ setTimeout(()=>{cart.classList.remove('roll');
+  if(a.go==='pk'){sndMagic();bubble('הגעת לאזור הדאמלינג! 🎉');setTimeout(()=>openShelf('pk'),700)}
+  else if(a.go==='cd'){sndMagic();bubble('הגעת לממתקים! 🍭');setTimeout(()=>openShelf('cd'),700)}
+  else if(a.go==='sq'){sndMagic();bubble('הגעת לאזור הסקווישים! 🍓');setTimeout(()=>openShelf('sq'),700)}
+  else{sndBoing();toast(a.msg);bubble(a.msg);busy=false}},1450);
+}
+document.querySelectorAll('.zone').forEach(z=>z.addEventListener('click',()=>driveTo(+z.dataset.i)));
+
+/* ---------- step 2: shelves (sealed dumpling boxes, or squishies) ---------- */
+const bought=[];   /* {pack,d} for a dumpling box, {sq} for a squishy */
+const rows=[33.2,58.4,84.6];   /* shelf lines in the photo, % from top */
+function openShelf(mode){
+ let k=0;
+ if(mode==='pk'){
+  $('racks').innerHTML=rows.map(y=>[0,1,2,3].map(c=>{const h=`<button class="pk" data-k="${k}" style="right:${84-c*22}%;top:${y}%" aria-label="קופסת הפתעה">${packImg(k)}<span class="tagp">${PK} 🪙</span></button>`;k++;return h}).join('')).join('');
+  bubble('קופסאות הפתעה סגורות! לחצי כדי לשים בעגלה 🛒');
+ }else if(mode==='cd'){
+  const lay=[[0,1,2],[3,4,5],[6,7]];
+  $('racks').innerHTML=lay.map((r,ri)=>r.map((i,c)=>`<button class="sq cd" data-c="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${candy[i].n}"><img src="${candy[i].img}" alt=""><span class="tagp">${candy[i].n} · ${candy[i].price}🪙</span></button>`).join('')).join('');
+  bubble('איזה ממתק תרצי? 🍭 לחצי כדי לשים בעגלה');
+ }else{
+  const lay=[[0,1,2],[3,4,5],[6,7]];
+  $('racks').innerHTML=lay.map((r,ri)=>r.map((i,c)=>`<button class="sq" data-s="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${squish[i].n}"><img src="${squish[i].img}" alt=""><span class="tagp">${squish[i].n} · ${SQ}🪙</span></button>`).join('')).join('');
+  bubble('בחרי סקווישים! לחצי כדי לשים בעגלה 🛒');
+ }
+ updateCart();show('shelf');busy=false;
+}
+function updateCart(){$('cnt').textContent=bought.length||'';$('pay').classList.toggle('on',bought.length>0)}
+$('racks').addEventListener('click',e=>{
+ const b=e.target.closest('.pk,.sq');if(!b||b.classList.contains('gone'))return;
+ if(bought.length>=6){sndBoing();toast('העגלה מלאה! 🛒 בואי לקופה');return}
+ const price=b.classList.contains('pk')?PK:b.dataset.c!==undefined?candy[+b.dataset.c].price:SQ;
+ if(need()+price>coins){sndBoing();toast(`אין מספיק מטבעות 🪙 יש לך ${coins}. אפשר ללכת לעבוד 💼`);bubble('לחצי על 💼 לעבוד כדי להרוויח מטבעות');return}
+ const r=b.getBoundingClientRect(),m=$('mini').getBoundingClientRect();
+ const f=document.createElement('div');f.className='fly';f.innerHTML=b.querySelector('img').outerHTML;
+ Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ document.body.appendChild(f);b.classList.add('gone');sndPop();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translate(${m.left+m.width/2-r.left-r.width/2}px,${m.top+m.height*.3-r.top-r.height/2}px) scale(.3)`;f.style.opacity='.5'}));
+ setTimeout(()=>{f.remove();
+  bought.push(b.classList.contains('pk')?{pack:+b.dataset.k,d:surprise(),price:PK}:b.dataset.c!==undefined?{cd:candy[+b.dataset.c],price}:{sq:squish[+b.dataset.s],price:SQ});
+  updateCart();save();tone(880,.1,'triangle',.15);
+  bubble(`${bought.length} בעגלה! 🛒 אפשר לחזור לחנות 🏠 או ללכת לקופה`)},800);
+});
+
+/* ---------- step 3: checkout with 1, 5 and 10 coins ---------- */
+let coins=10,paid=0,cur=0,taps=0,opening=false;
+const need=()=>bought.reduce((t,b)=>t+(b.price||0),0);
+const coinBtn=v=>`<button class="coin v${v}" data-v="${v}" aria-label="מטבע ${v}"><img src="img/m/m${v}.webp" alt=""></button>`;
+function split(n){const out=[];for(const v of [10,5,1])while(n>=v){out.push(v);n-=v}return out}
+function updatePurse(bump){$('coinsN').textContent=coins;if(bump){const p=$('purse');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}}
+function drawTill(){const left=need()-paid;$('price').textContent=left>0?`לשלם: ${need()} 🪙 · שמת: ${paid} · חסר: ${left}`:'שולם! 🎉';$('screen').textContent=need()}
+let paying=false;
+function openTill(){
+ paid=0;paying=false;show('till');
+ $('belt').innerHTML=bought.map(b=>b.sq?`<img class="s" src="${b.sq.img}" alt="">`:b.cd?`<img class="s" src="${b.cd.img}" alt="">`:packImg(b.pack)).join('');
+ $('tray').innerHTML='';
+ $('wallet').innerHTML=split(coins).map(coinBtn).join('');
+ bubble('שימי מטבעות במגש 🪙 מטבע של 10 שווה 10!');drawTill();sndPop();
+}
+$('pay').addEventListener('click',openTill);
+$('tray').addEventListener('click',e=>{   /* take a coin back */
+ const c=e.target.closest('.coin');if(!c||paying)return;
+ $('wallet').appendChild(c);paid-=+c.dataset.v;tone(700,.08,'triangle',.12);drawTill();
+});
+$('wallet').addEventListener('click',e=>{
+ const c=e.target.closest('.coin');if(!c||paying)return;
+ $('tray').appendChild(c);paid+=+c.dataset.v;tone(1200,.08,'triangle',.15);tone(1600,.1,'triangle',.1,.05);drawTill();
+ if(paid>=need()){
+  paying=true;const change=paid-need();coins-=need();updatePurse(true);save();
+  setTimeout(()=>{tone(1318,.15,'square',.1);tone(1760,.35,'square',.1,.12);
+   if(change>0){toast(`צ'ינג! 💰 שמת ${paid}, המחיר ${need()}, קיבלת עודף ${change} 🪙`);bubble(`${paid} פחות ${need()} = ${change} עודף! 🧮`)}
+   else{toast("צ'ינג! 💰 בדיוק!");bubble('שילמת בדיוק! עכשיו... הרגע הכי מרגש!')}},250);
+  setTimeout(afterPay,change>0?3200:1800);
+ }
+});
+
+/* ---------- step 4: dramatic opening ---------- */
+let boxes=[];
+/* ---------- remember everything: album, cart, unopened boxes (this iPad + Claude account) ---------- */
+let album={};
+const KEY='damlingGame3',byK={};for(const d of all.concat(squish,candy))byK[d.k]=d;
+const pack=b=>b.sq?{s:b.sq.k}:b.cd?{c:b.cd.k}:{p:b.pack,d:b.d.k};
+const unpack=o=>o&&o.c&&byK[o.c]?{cd:byK[o.c],price:byK[o.c].price}:o&&o.s&&byK[o.s]?{sq:byK[o.s],price:SQ}:o&&byK[o.d]?{pack:+o.p||0,d:byK[o.d],price:PK}:null;
+let st={t:0,album:{},cart:[],boxes:[],cur:0};
+let gift=false;
+function snap(){return{t:Date.now(),gift,coins,sinceGold,album,cart:bought.map(pack),boxes:cur<boxes.length?boxes.map(pack):[],cur:revealedCur()}}
+function revealedCur(){return Math.min(cur+(boxDone?1:0),boxes.length)}
+let saveMode='none';
+try{localStorage.setItem('_t','1');if(localStorage.getItem('_t')==='1')saveMode='local'}catch(e){}
+function showSave(){const b=$('savep');b.textContent=saveMode==='cloud'?'☁️ נשמר':saveMode==='local'?'📱 נשמר':'⚠️ לא נשמר';b.classList.toggle('bad',saveMode==='none')}
+showSave();
+try{if(!window.claude&&navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+$('savep').addEventListener('click',()=>toast(saveMode==='cloud'?'הכל נשמר בחשבון Claude שלכן ☁️':saveMode==='local'?(window.claude?'נשמר רק בדפדפן הזה. כדי שזה יישמר תמיד, התחברו ל-Claude 🙂':'הכל נשמר באייפד הזה 📱'):'הדפדפן הזה לא שומר. פתחו בספארי 🙂'));
+let boxDone=false,dbDoc=null,writing=false,again=false,touched=false;
+function save(){touched=true;st=snap();if(st.cur>=boxes.length)st.boxes=[];
+ try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+ push()}
+async function push(){if(!dbDoc)return;if(writing){again=true;return}writing=true;
+ try{await dbDoc.set(st)}catch(e){}writing=false;if(again){again=false;push()}}
+function apply(o,full){
+ if(!o||typeof o!=='object')return;
+ const a=o.album||{};for(const k in a)if(byK[k]&&(full?true:+a[k]>(album[k]||0)))album[k]=+a[k];
+ if(o.gift)gift=true;
+ if(!full)return;
+ if(typeof o.coins==='number'&&o.coins>=0)coins=Math.floor(o.coins);if(typeof o.sinceGold==='number')sinceGold=o.sinceGold;updatePurse();
+ bought.length=0;for(const x of (o.cart||[]).slice(0,6)){const b=unpack(x);if(b)bought.push(b)}
+ boxes=(o.boxes||[]).map(unpack).filter(Boolean);cur=Math.min(+o.cur||0,boxes.length);boxDone=false;
+ if(cur>=boxes.length){boxes=[];cur=0}
+ updateCart();
+ if(boxes.length){show('open');loadBox();bubble('יש לך קופסאות שעוד לא פתחת! 🎁')}
+ else if(bought.length)bubble(`${bought.length} בעגלה 🛒 בחרי אזור`);
+}
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){st=o;apply(o,true)}
+ else{const old=JSON.parse(localStorage.getItem('damlingAlbum2')||'null');if(old)apply({album:old})}}catch(e){}
+updatePurse();
+function giveGift(){if(gift)return;gift=true;coins+=15;const pick=all.filter(d=>!d.rare).sort(()=>Math.random()-.5).slice(0,3);for(const d of pick)album[d.k]=(album[d.k]||0)+1;updatePurse(true);save();sndMagic();confetti(false);toast('🎁 מתנה מהחנות: 15 מטבעות ו-3 דאמלינגים! הם באלבום 📖');bubble('קיבלת מתנה! 🎁 לחצי על 📖 האלבום')}
+let giftT=setTimeout(giveGift,4000);
+(async()=>{try{
+ if(!window.claude||!claude.use)return;
+ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+ const id=await user.id();if(!id)return;
+ const doc=db.collection('data/users/'+id).doc('game');
+ const snapR=await Promise.race([doc.get(),new Promise(r=>setTimeout(()=>r('late'),10000))]);
+ dbDoc=doc;saveMode='cloud';showSave();if(snapR==='late'){return}
+ let r=snapR&&(typeof snapR.data==='function'?snapR.data():(snapR.data!==undefined?snapR.data:snapR));
+ if(r&&r.t){apply(r,!touched&&r.t>(st.t||0))}
+ save();
+}catch(e){}})();
+function afterPay(){
+ for(const b of bought){if(b.sq)addToAlbum(b.sq);if(b.cd)addToAlbum(b.cd)}
+ boxes=bought.filter(b=>b.pack!==undefined);bought.length=0;updateCart();cur=0;boxDone=false;save();
+ if(boxes.length){show('open');loadBox()}else{toast('הקניות שלך באוסף! 🎉');openAlbum()}
+}
+function loadBox(){
+ boxDone=false;taps=0;opening=false;const d=boxes[cur].d;
+ const inn=$('inner'),lid=$('lid');
+ inn.style.transition='none';lid.style.transition='none';inn.style.visibility='hidden';
+ inn.className='inner';lid.className='plid';$('rays').className='rays';
+ $('innerImg').src=d.img;void inn.offsetWidth;
+ requestAnimationFrame(()=>{inn.style.transition='';lid.style.transition='';inn.style.visibility=''});
+ $('glits').className='glits'+(d.k==='gold'?' gold':'');
+ $('glits').innerHTML=d.glit?Array.from({length:d.rare?14:9},(_,i)=>`<i style="left:${8+(i*37)%80}%;top:${10+(i*53)%70}%;animation-delay:${((i*.23)%1.3).toFixed(2)}s"></i>`).join(''):'';
+ [...$('taps').children].forEach(i=>i.classList.remove('on'));$('taps').style.visibility='visible';
+ $('next').hidden=true;$('toAlbum').hidden=true;
+ $('say').textContent=boxes.length>1?`קופסה ${cur+1} מתוך ${boxes.length}: לחצי 3 פעמים!`:'לחצי 3 פעמים כדי לפתוח!';
+ bubble('מה יש בפנים?? 🤔');
+}
+function drum(n){for(let i=0;i<n*4;i++)tone(110+i*6,.07,'triangle',.12+i*.01,i*.06)}
+function confetti(gold){
+ const cols=gold?['#ffd84a','#fff3b0','#ffb648','#fff','#e6e9f0']:['#ff4f9a','#ffd84a','#4fd1c5','#7a6bff','#5ad67d','#ff9a3c'];
+ for(let i=0;i<(gold?120:70);i++){const d=document.createElement('i');d.className='confetti';
+  Object.assign(d.style,{left:Math.random()*100+'vw',background:cols[i%cols.length],animationDuration:(1.6+Math.random()*1.8)+'s',animationDelay:(Math.random()*.5)+'s',borderRadius:i%3?'2px':'50%'});
+  document.body.appendChild(d);setTimeout(()=>d.remove(),4300)}
+}
+function tapPot(){
+ if(opening)return;const pot=$('pot');
+ if(taps<3){
+  taps++;$('taps').children[taps-1].classList.add('on');
+  pot.classList.remove('shake1','shake2','shake3');void pot.offsetWidth;pot.classList.add('shake'+taps);drum(taps);
+  $('say').textContent=['עוד פעמיים...','עוד פעם אחת!!','🥁 🥁 🥁'][taps-1];
+  if(taps===3){opening=true;setTimeout(reveal,1000)}
+ }else{const ins=$('inner');ins.classList.remove('squish');void ins.offsetWidth;ins.classList.add('squish');tone(240,.18,'sine',.2);tone(160,.2,'sine',.15,.08)}
+}
+function reveal(){
+ const d=boxes[cur].d;
+ $('lid').classList.add('fly');$('inner').classList.add('up');
+ $('rays').className='rays on'+(d.rare?' gold':'');$('taps').style.visibility='hidden';
+ if(d.rare){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.4,'square',.08,i*.11));setTimeout(sndMagic,800)}else sndMagic();
+ confetti(d.rare);
+ $('say').textContent=d.rare?`וואו!!! דאמלינג ${d.n}! נדיר!! 🌟`:d.glit?`יצא לך דאמלינג ${d.n}! ✨✨`:`יצא לך דאמלינג ${d.n}! 💖`;
+ bubble('לחצי על הדאמלינג כדי למעוך אותו 😄');
+ boxDone=true;addToAlbum(d);
+ setTimeout(()=>{opening=false;taps=3;const last=cur>=boxes.length-1;$('next').hidden=last;$('toAlbum').hidden=!last},1100);
+}
+$('pot').addEventListener('click',tapPot);
+$('pot').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapPot()}});
+$('next').addEventListener('click',()=>{if(cur<boxes.length-1){cur++;loadBox();save()}sndPop()});
+
+/* ---------- album, remembered on this device ---------- */
+function addToAlbum(d){album[d.k]=(album[d.k]||0)+1;save()}
+function openAlbum(){
+ show('album');sndPop();
+ const have=all.filter(d=>album[d.k]).length,haveS=squish.filter(d=>album[d.k]).length,haveC=candy.reduce((t,d)=>t+(album[d.k]||0),0);
+ $('albumTitle').textContent=`האוסף שלי: ${have}/${all.length} דאמלינגים · ${haveS}/${squish.length} סקווישים 📖`+(haveC?` · ${haveC} ממתקים 🍬`:'');
+ $('grid').innerHTML=all.concat(squish,candy).map(d=>`<div class="slot${album[d.k]?' have':' no'}" data-k="${d.k}"${album[d.k]?' role="button" tabindex="0"':''}><img src="${d.img}" alt=""><div class="nm">${album[d.k]?d.n+(album[d.k]>1?` ×${album[d.k]}`:''):'?'}</div><b>${d.candy?'🍬 ממתק':d.k.startsWith('sq_')?'🍓 סקוויש':d.rare?'🌟 נדיר':d.glit?'✨ מנצנץ':'רגיל'}</b></div>`).join('');
+ bubble(have===all.length?'אספת את כולם!!! 🏆':'בואי נאסוף את כולם! ✨');
+}
+$('toAlbum').addEventListener('click',openAlbum);
+$('albb').addEventListener('click',openAlbum);
+
+/* ---------- squish & stretch what you collected ---------- */
+function hash(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function traits(d){
+ const h=hash(d.k),r=i=>((h>>>(i*5))%5);   /* 0..4 */
+ const sq=d.k.startsWith('sq_');
+ if(d.rare)return{stretch:5,soft:5,slow:5,goo:5};
+ if(sq)return{stretch:1+r(0)%3,soft:3+r(1)%3,slow:3+r(2)%3,goo:1+r(3)%2};   /* foam: soft, slow-rise */
+ return{stretch:3+r(0)%3,soft:2+r(1)%4,slow:1+r(2)%3,goo:3+r(3)%3+(d.glit?0:0)};   /* gel beads: stretchy, gooey */
+}
+const TR=[['stretch','מתיחה','🤸','כמה רחוק אפשר למתוח אותו','#ff7ac0'],['soft','רכות','☁️','כמה קל למעוך אותו','#7ab8ff'],
+ ['slow','חזרה איטית','🐢','כמה לאט הוא חוזר לצורה שלו','#5ad67d'],['goo','נוזליות','💧','כמה הוא רוטט כמו ג׳לי','#b07aff']];
+let pd=null,pt=null,drag=null,lastCreak=0;
+const toy=$('toy');
+function setToy(sx,sy,sk){toy.style.transform=`scale(${sx.toFixed(3)},${sy.toFixed(3)}) skewX(${(sk||0).toFixed(2)}deg)`}
+function openPlay(k){
+ const d=all.concat(squish,candy).find(x=>x.k===k);if(!d||!album[k])return;
+ if(d.candy){pd=d;pt=null;bites=0;$('toyImg').src=d.img;toy.style.transition='none';setToy(1,1);toy.style.opacity='1';
+  $('pcard').innerHTML='<h2></h2><div class="sub"></div><div class="fun">לחצי על הממתק כדי לנגוס! 😋 3 ביסים וזה נגמר</div>';
+  $('pcard').querySelector('h2').textContent=d.n;$('pcard').querySelector('.sub').textContent=`ממתק 🍬 · יש לך ${album[k]}`;
+  document.querySelector('.pzone .hint').textContent='לחצי כדי לנגוס 😋';
+  $('play').classList.add('on');$('play').setAttribute('aria-hidden','false');sndPop();return}
+ document.querySelector('.pzone .hint').textContent='לחצי למעוך · גררי למתוח 👆';
+ pd=d;pt=traits(d);$('toyImg').src=d.img;toy.style.transition='none';setToy(1,1);
+ const sq=k.startsWith('sq_'),kind=sq?'סקוויש קצף רך':d.rare?'דאמלינג נדיר 🌟':d.glit?'דאמלינג ג׳לי מנצנץ ✨':'דאמלינג ג׳לי';
+ const best=TR.reduce((a,t)=>pt[t[0]]>pt[a[0]]?t:a,TR[0]);
+ const fun=d.rare?'הכי מיוחד באוסף! הכל אצלו בשיא 🏆':{stretch:'אלוף המתיחות! נסי למתוח אותו לגובה 🤸',soft:'רך כמו ענן! נסי למעוך אותו ☁️',slow:'מעכי ותסתכלי איך הוא עולה לאט לאט 🐢',goo:'מעכי ושחררי מהר, תראי איך הוא רוטט 💧'}[best[0]];
+ $('pcard').innerHTML=`<h2></h2><div class="sub"></div>`+TR.map(t=>`<div class="stat"><div class="row"><span>${t[2]} ${t[1]}</span><b>${'★'.repeat(pt[t[0]])}${'☆'.repeat(5-pt[t[0]])}</b></div><div class="bar"><i data-w="${pt[t[0]]*20}" style="background:${t[4]}"></i></div><small>${t[3]}</small></div>`).join('')+`<div class="fun"></div>`;
+ $('pcard').querySelector('h2').textContent=sq?d.n:'דאמלינג '+d.n;
+ $('pcard').querySelector('.sub').textContent=`${kind} · יש לך ${album[k]}`;
+ $('pcard').querySelector('.fun').textContent=fun;
+ $('play').classList.add('on');$('play').setAttribute('aria-hidden','false');sndPop();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$('pcard').querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%')));
+}
+function closePlay(){toy.style.opacity='1';$('play').classList.remove('on');$('play').setAttribute('aria-hidden','true');drag=null}
+$('grid').addEventListener('click',e=>{const s=e.target.closest('.slot.have');if(s)openPlay(s.dataset.k)});
+$('grid').addEventListener('keydown',e=>{const s=e.target.closest('.slot.have');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPlay(s.dataset.k)}});
+$('pclose').addEventListener('click',closePlay);
+const pz=$('pzone');let bites=0;
+pz.addEventListener('click',()=>{
+ if(!pd||!pd.candy||!album[pd.k])return;bites++;
+ for(let i=0;i<5;i++)tone(900+Math.random()*900,.04,'square',.05,i*.03);
+ const sc=1-bites*.25;toy.style.transition='transform .25s';setToy(sc,sc,bites*6);
+ if(bites>=3){toy.style.opacity='0';album[pd.k]--;save();bubble('יאמי! 😋 היה טעים!');
+  setTimeout(()=>{if(album[pd.k]>0){bites=0;toy.style.transition='none';setToy(1,1);toy.style.opacity='1';$('pcard').querySelector('.sub').textContent=`ממתק 🍬 · יש לך ${album[pd.k]}`}else{closePlay();openAlbum()}},900)}
+});
+pz.addEventListener('pointerdown',e=>{
+ if(!pt)return;e.preventDefault();try{pz.setPointerCapture(e.pointerId)}catch(_){}
+ const r=pz.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,R:r.width,moved:false};
+ toy.style.transition='transform .12s ease-out';
+ const q=.1+pt.soft*.05;setToy(1+q*.8,1-q);   /* first press = squash */
+ tone(200-pt.soft*15,.18,'sine',.2);tone(140,.2,'sine',.12,.06);
+});
+pz.addEventListener('pointermove',e=>{
+ if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;if(!drag.moved)return;
+ toy.style.transition='none';
+ const maxS=1+pt.stretch*.22,q=.1+pt.soft*.05;
+ const ny=-dy/drag.R,nx=Math.abs(dx)/drag.R;   /* up = stretch tall, down = squash, sideways = stretch wide */
+ let sy=ny>=0?Math.min(maxS,1+ny*pt.stretch*.7):Math.max(1-q*2.2,1+ny*(1+pt.soft*.3));
+ let sx=Math.min(maxS,1+nx*pt.stretch*.7);
+ sx/=Math.sqrt(Math.max(sy,.4));sy/=Math.sqrt(Math.max(sx*Math.sqrt(sy),.4))**.5;
+ setToy(Math.min(1.38,Math.max(.5,sx)),Math.max(.35,sy),Math.max(-14,Math.min(14,dx/drag.R*20)));
+ const now=performance.now();if(now-lastCreak>90){lastCreak=now;tone(300+Math.abs(dx+dy)*.8,.06,'triangle',.06)}
+});
+function letGo(){
+ if(!drag)return;drag=null;
+ const dur=.25+pt.slow*.7,wob=pt.goo>=3;
+ if(wob&&pt.slow<4){   /* jelly: wobble back */
+  toy.style.transition=`transform ${(dur*.9).toFixed(2)}s cubic-bezier(.3,${(1.4+pt.goo*.35).toFixed(2)},.4,1)`;
+ }else toy.style.transition=`transform ${dur.toFixed(2)}s cubic-bezier(.2,.7,.3,1)`;
+ setToy(1,1);
+ tone(330,.25,'sine',.15);tone(495,.3,'sine',.1,.1);
+ if(pt.slow>=4)bubble('תסתכלי... הוא עולה לאט לאט 🐢');
+}
+pz.addEventListener('pointerup',letGo);pz.addEventListener('pointercancel',letGo);
+
+/* ---------- trade corner: pretend friends offer swaps ---------- */
+const friends=[['👧','נועה'],['👦','יואב'],['👧🏽','מאיה'],['🧒','אורי'],['👧🏼','שירה'],['👦🏻','איתי']];
+let offers=[];
+function newOffer(f){
+ const mine=Object.keys(album).filter(k=>album[k]>=1&&byK[k]&&!byK[k].candy);
+ const from=mine;
+ const want=from.length?from[Math.floor(Math.random()*from.length)]:null;
+ const pool=all.concat(squish).filter(d=>d.k!==want&&(!d.rare||Math.random()<.15));
+ const fresh=pool.filter(d=>!album[d.k]);const src=fresh.length&&Math.random()<.8?fresh:pool;
+ return{f,want,give:src[Math.floor(Math.random()*src.length)].k,cost:want?0:3};
+}
+const nameOf=k=>byK[k].candy||k.startsWith('sq_')?byK[k].n:'דאמלינג '+byK[k].n;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function drawKids(){
+ $('kids').innerHTML=offers.map((o,i)=>{const g=byK[o.give],w=o.want&&byK[o.want];
+  const giveBox=w?`<figure><figcaption>📤 את נותנת</figcaption><img src="${w.img}" alt=""><b>${esc(nameOf(o.want))}</b></figure>`
+                 :`<figure><figcaption>📤 את נותנת</figcaption><div class="cc"><img src="img/m/m1.webp" alt="">×${o.cost}</div><b>${o.cost} מטבעות</b></figure>`;
+  return `<div class="kid" data-i="${i}"><div class="av">${o.f[0]}</div><h3>${esc(o.f[1])}</h3>
+   <div class="swap">${giveBox}<span class="ar">⇄</span><figure><figcaption>📥 את מקבלת</figcaption><img src="${g.img}" alt=""><b>${esc(nameOf(o.give))}</b></figure></div>
+   <div class="acts"><button class="btn" data-a="yes">להחליף! 🤝</button><button class="btn alt" data-a="no">הצעה אחרת</button></div></div>`}).join('');
+}
+function openTrade(){const sh=[...friends].sort(()=>Math.random()-.5).slice(0,3);offers=sh.map(newOffer);drawKids();show('trade');bubble('בחרי עם מי להחליף 🔄');sndPop()}
+$('toTrade').addEventListener('click',openTrade);
+$('tradeBack').addEventListener('click',openAlbum);
+$('kids').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const kid=b.closest('.kid'),i=+kid.dataset.i,o=offers[i];
+ if(b.dataset.a==='no'){offers[i]=newOffer(o.f);drawKids();sndPop();return}
+ if(o.want&&(album[o.want]||0)<1){sndBoing();return}
+ if(!o.want){if(coins<o.cost){sndBoing();toast('אין מספיק מטבעות 🪙 אפשר לעבוד 💼');return}coins-=o.cost;updatePurse(true)}
+ else album[o.want]--;album[o.give]=(album[o.give]||0)+1;save();sndMagic();
+ const g=byK[o.give];toast(`החלפת! קיבלת ${nameOf(o.give)} ${g.rare?'🌟':'🎉'}`);if(g.rare)confetti(true);
+ kid.classList.add('done');kid.querySelector('.acts').textContent='תודה! היה כיף להחליף 💖';
+ setTimeout(()=>{offers=offers.map((x,j)=>j===i||(x.want&&(album[x.want]||0)<1)?newOffer(x.f):x);drawKids()},1800);
+});
+
+/* ---------- work in the store to earn coins ---------- */
+function earn(n){coins+=n;updatePurse(true);save();for(let i=0;i<n;i++)tone(1400+i*120,.12,'triangle',.12,i*.09)}
+function openJobs(){show('jobs');$('jcards').hidden=false;$('jarea').innerHTML='';$('jt').textContent='עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';bubble('כל עבודה = מטבעות! 🪙');sndPop()}
+$('workb').addEventListener('click',openJobs);
+$('purse').addEventListener('click',()=>toast(`יש לך ${coins} מטבעות 🪙`));
+let jr=0,jans=0;
+function countRound(){
+ jr++;if(jr>5){$('jarea').innerHTML='';$('jt').textContent='כל הכבוד! סיימת משמרת 🎉';earn(5);bubble('הרווחת 5 מטבעות! 🪙');toast('הרווחת 5 מטבעות! 🪙');
+  setTimeout(()=>{$('jcards').hidden=false;$('jt').textContent='עוד עבודה? 💼'},1600);return}
+ jans=2+Math.floor(Math.random()*(jr<3?5:9));   /* 2..6 first, then up to 10 */
+ const opts=new Set([jans]);while(opts.size<3){const x=Math.max(1,Math.min(12,jans+Math.floor(Math.random()*7)-3));opts.add(x)}
+ const pick=all.filter(d=>!d.rare);const col=pick[Math.floor(Math.random()*pick.length)];
+ $('jarea').innerHTML=`<div class="jq">כמה דאמלינגים יש פה? 🤔</div><div class="cnt2">${Array.from({length:jans},()=>`<img src="${col.img}" alt="">`).join('')}</div><div class="nums">${[...opts].sort(()=>Math.random()-.5).map(n=>`<button class="num" data-n="${n}">${n}</button>`).join('')}</div><div class="jprog">תרגיל ${jr} מתוך 5</div>`;
+}
+function cleanStart(){
+ const spots=Array.from({length:10},(_,i)=>`<button class="mess" style="left:${10+((i*37)%80)}%;top:${22+((i*53)%62)}%" aria-label="לכלוך">${['🍬','🧃','📦','🍂','🫧'][i%5]}</button>`).join('');
+ $('jarea').innerHTML=`<div class="jq">נקי את כל הלכלוך מהחנות! 🧹</div><div class="floor" id="floor">${spots}</div><div class="jprog" id="cleanP">נשארו 10</div>`;
+}
+$('jcards').addEventListener('click',e=>{const c=e.target.closest('.jcard');if(!c)return;$('jcards').hidden=true;sndPop();
+ if(c.dataset.j==='count'){jr=0;$('jt').textContent='ספירת מלאי 🧮';countRound()}else{$('jt').textContent='ניקיון החנות 🧹';cleanStart()}});
+$('jarea').addEventListener('click',e=>{
+ const n=e.target.closest('.num');
+ if(n){if(+n.dataset.n===jans){sndMagic();toast('נכון! 👏');setTimeout(countRound,700)}else{sndBoing();n.classList.remove('no');void n.offsetWidth;n.classList.add('no');toast('נסי לספור שוב 🙂')}return}
+ const m=e.target.closest('.mess');
+ if(m&&!m.classList.contains('gone')){m.classList.add('gone');tone(1500,.08,'sine',.12);tone(2000,.1,'sine',.08,.05);
+  const left=document.querySelectorAll('.mess:not(.gone)').length;$('cleanP').textContent=left?`נשארו ${left}`:'החנות מבריקה! ✨';
+  if(!left){earn(3);$('jt').textContent='החנות נקייה! ✨';toast('הרווחת 3 מטבעות! 🪙');setTimeout(()=>{$('jarea').innerHTML='';$('jcards').hidden=false;$('jt').textContent='עוד עבודה? 💼'},1600)}}
+});
+
+/* ---------- back to the store ---------- */
+function backToStore(){
+ show('store');busy=false;Object.assign($('cart').style,{left:'50%',bottom:'1%',width:'24%'});
+ bubble(bought.length?`${bought.length} בעגלה 🛒 בחרי אזור`:'לחצי על אזור כדי לנסוע עם העגלה! ✨');sndPop();
+}
+$('home').addEventListener('click',backToStore);
+$('again').addEventListener('click',backToStore);
+}
+</script>
+</body>
+</html>
