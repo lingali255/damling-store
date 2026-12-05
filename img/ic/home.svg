@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0e8"/><stop offset="1" stop-color="#ff8ac4"/></linearGradient></defs>
+<ellipse cx="50" cy="93" rx="36" ry="4.5" fill="#0003"/>
+<rect x="16" y="42" width="68" height="48" rx="6" fill="#ffe9f6" stroke="#ff9ad0" stroke-width="2"/>
+<path d="M12 44L20 20h60l8 24z" fill="#e43d8f"/><path d="M12 44L20 20h12l-4 24zM44 20h12l2 24H42zM68 20h12l8 24H72z" fill="#fff"/><path d="M12 44q7 9 14 0q7 9 12 0q7 9 12 0q7 9 12 0q7 9 12 0q7 9 12 0" fill="#e43d8f" stroke="#e43d8f" stroke-width="1"/>
+<rect x="40" y="58" width="20" height="32" rx="5" fill="#a66bff"/><circle cx="55" cy="75" r="2" fill="#ffe27a"/>
+<rect x="21" y="56" width="15" height="16" rx="4" fill="#bfeaff"/><rect x="64" y="56" width="15" height="16" rx="4" fill="#bfeaff"/><path d="M23 59h6" stroke="#fff" stroke-width="2"/><path d="M66 59h6" stroke="#fff" stroke-width="2"/>
+<path d="M50 14c-5-8-14-2-9 4 3 4 9 7 9 7s6-3 9-7c5-6-4-12-9-4z" fill="#ff4f7a" stroke="#fff" stroke-width="1.5"/>
+<g fill="#fff"><path d="M88 22l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M10 28l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z"/></g></svg>

@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1796487289">
+<meta name="build" content="1796488336">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -353,21 +353,56 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 
 .top>*{flex:none!important;min-width:max-content}
 .top .bubble{flex:1 1 auto!important;min-width:0}
-@media (max-width:520px){.lb{display:none}.workb,.albb{width:42px;padding:0!important;font-size:20px!important;display:grid;place-items:center}.savep{font-size:12px;padding:0 7px}.purse{font-size:17px;padding:0 8px}}
+@media (max-width:520px){.savep{font-size:12px;padding:0 7px}.purse{font-size:17px;padding:0 8px}}
 @media (min-width:521px) and (max-width:900px){.purse{font-size:19px}.savep{font-size:13px}}
+
+/* big kid-friendly top buttons: icon with a label under it */
+.home,.albb,.workb{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1;border-radius:18px;min-width:62px;width:auto;height:62px!important;padding:0 8px!important}
+.home{display:none!important}.home.on{display:flex!important}
+.home i,.albb i,.workb i{font-style:normal;font-size:30px;line-height:1}
+.lb{display:block!important;font-family:"Secular One",sans-serif;font-size:13px;line-height:1;white-space:nowrap}
+.home{background:linear-gradient(#fff,#ffe9f6)}
+.albb{background:linear-gradient(#8fd8ff,#2a9ad0);color:#fff}.workb{background:linear-gradient(#7be39d,#25a85a);color:#fff}
+.purse{height:56px!important}.savep{height:44px}
+@media (max-height:520px) and (orientation:landscape){
+ .home,.albb,.workb{flex-direction:row;height:42px!important;min-width:0;gap:6px;padding:0 12px!important;border-radius:21px}
+ .home i,.albb i,.workb i{font-size:22px}.lb{font-size:15px}.purse{height:42px!important}
+}
+@media (max-width:700px) and (orientation:portrait){
+ .stage{top:78px!important;height:calc(100dvh - 156px)!important;width:calc((100dvh - 156px)*1.3333)!important}
+ #trade,#album,#jobs{padding-top:84px!important}
+}
+
+.home img,.albb img,.workb img{width:44px;height:44px;pointer-events:none;filter:drop-shadow(0 3px 3px #0004)}
+.home,.albb,.workb{height:74px!important;min-width:76px;gap:1px;padding:4px 8px!important;border-radius:20px}
+.lb{font-size:14px;color:inherit}
+.home .lb{color:#c5187a}
+.purse{height:60px!important;padding:0 14px 0 12px}.purse img{width:44px!important;height:44px!important}
+.albb:active img,.workb:active img{transform:scale(1.15) rotate(-6deg)}
+.albb img,.workb img,.home img{transition:transform .2s}
+@media (max-height:520px) and (orientation:landscape){
+ .home img,.albb img,.workb img{width:30px;height:30px}.home,.albb,.workb{height:46px!important;min-width:0;padding:0 12px 0 8px!important}.lb{font-size:15px}.purse{height:46px!important}.purse img{width:32px!important;height:32px!important}
+}
+@media (max-width:700px) and (orientation:portrait){
+ .top{gap:5px}.home,.albb,.workb{min-width:62px;height:68px!important;padding:3px 4px!important}.home img,.albb img,.workb img{width:38px;height:38px}.lb{font-size:12px}
+ .purse{height:52px!important;padding:0 8px!important;font-size:17px}.purse img{width:34px!important;height:34px!important}
+ .savep{height:38px;font-size:11px;padding:0 6px}
+ .stage{top:88px!important;height:calc(100dvh - 166px)!important;width:calc((100dvh - 166px)*1.3333)!important}
+ #trade,#album,#jobs{padding-top:94px!important}
+}
 </style>
 </head>
 <body>
 <div id="who"></div>
 <div class="loading" id="loading"><div>טוען את החנות... <span id="pct">0%</span></div></div>
 <div class="top">
-  <button class="home" id="home" aria-label="חזרה לחנות">🏠</button>
+  <button class="home" id="home" aria-label="חזרה לחנות"><img src="img/ic/home.svg" alt=""><span class="lb">החנות</span></button>
   <div class="logo">חנות הדאמלינג</div>
   <button class="who" id="whoBtn" aria-label="החלפת שחקן"></button>
   <button class="savep" id="savep" aria-label="שמירה">⏳</button>
-  <button class="purse" id="purse" aria-label="המטבעות שלי"><img src="img/m/m1.webp" alt=""><span id="coinsN">0</span></button>
-  <button class="workb" id="workb">💼<span class="lb"> לעבוד</span></button>
-  <button class="albb" id="albb">📖<span class="lb"> האלבום</span></button>
+  <button class="purse" id="purse" aria-label="המטבעות שלי"><img src="img/ic/purse.svg" alt=""><span id="coinsN">0</span></button>
+  <button class="workb" id="workb"><img src="img/ic/job.svg" alt=""><span class="lb">עבודה</span></button>
+  <button class="albb" id="albb"><img src="img/ic/album.svg" alt=""><span class="lb">האוסף שלי</span></button>
   <div class="bubble" id="bubble">לחצי על האזור הנוצץ כדי לנסוע עם העגלה! ✨</div>
 </div>
 
