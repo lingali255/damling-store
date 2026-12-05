@@ -260,15 +260,25 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .gi img{width:100%;aspect-ratio:1;object-fit:contain}.gi b{font-size:15px}
 @keyframes gi{from{transform:scale(0) rotate(-20deg)}}
 
-.tkh .face.kidp{width:84px;height:84px;position:relative;animation:kb 3.2s ease-in-out infinite;transform-origin:50% 100%}
-.tkh .face.kidp img{width:100%;height:100%;object-fit:cover;animation:kt 5s ease-in-out infinite}
-.tk:nth-child(2) .face.kidp{animation-delay:-1.1s}.tk:nth-child(3) .face.kidp{animation-delay:-2.2s}
-.tk .say{position:relative;animation:ksay .5s .15s both}
-@keyframes kb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.04)}}
-@keyframes kt{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
-@keyframes ksay{from{transform:scale(.3);opacity:0}}
-.tk.done .face.kidp{animation:kj .6s ease-in-out 3}
-@keyframes kj{50%{transform:translateY(-14px) scale(1.12)}}
+
+.tkh .face.kidp{width:104px;height:120px;border-radius:0;box-shadow:none;background:radial-gradient(circle at 50% 62%,#ffd3ea 0,#ffe9f6 55%,#0000 72%);overflow:visible;margin-top:-6px}
+.tkh .face.kidp svg{width:100%;height:100%;overflow:visible}
+.kid .kbody{transform-box:fill-box;transform-origin:50% 100%;animation:kbob 3s ease-in-out infinite}
+.kid .khead{transform-box:fill-box;transform-origin:50% 90%;animation:kturn 4.5s ease-in-out infinite}
+.kid .keyes{transform-box:fill-box;transform-origin:50% 50%;animation:kblink 4s infinite}
+.kid .kmouth{transform-box:fill-box;transform-origin:50% 30%;animation:ktalk .32s ease-in-out 8 alternate}
+.kid .karm{transform-box:fill-box;transform-origin:15% 90%;animation:kwave 1.1s ease-in-out 3 alternate}
+.kid .kpg{transform-box:fill-box;transform-origin:50% 0;animation:kswing 3s ease-in-out infinite}
+.tk:nth-child(2) .kid *{animation-delay:-1.3s}.tk:nth-child(3) .kid *{animation-delay:-2.4s}
+@keyframes kbob{50%{transform:translateY(-3px) scaleY(1.02)}}
+@keyframes kturn{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}70%{transform:rotate(5deg)}}
+@keyframes kblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes ktalk{from{transform:scaleY(.35)}to{transform:scaleY(1.1)}}
+@keyframes kwave{from{transform:rotate(-12deg)}to{transform:rotate(22deg)}}
+@keyframes kswing{50%{transform:rotate(5deg)}}
+.tk.done .kid{animation:kj .55s ease-in-out 4}
+.tk.done .kid .karm{animation:kwave .25s ease-in-out infinite alternate}
+@keyframes kj{50%{transform:translateY(-16px) scale(1.1)}}
 </style>
 </head>
 <body>
@@ -757,7 +767,22 @@ pz.addEventListener('pointerup',letGo);pz.addEventListener('pointercancel',letGo
 
 /* ---------- trade corner: pretend friends offer swaps ---------- */
 const L=(skin,hair,eyes,outfit,style)=>({skin,hair,eyes,outfit,style});
-const friends=[[0,'נועה','img/kids/k1.webp'],[0,'יואב','img/kids/k4.webp'],[0,'מאיה','img/kids/k2.webp'],[0,'אורי','img/kids/k3.webp']];
+const K=(skin,hair,eyes,shirt,style,gender)=>({skin,hair,eyes,shirt,style,gender});
+const friends=[[K('#ffe0c7','#8a5a2b','#3a8be0','#ff6fae','pigtails'),'נועה'],[K('#f7c8a3','#3b2a22','#7b4a22','#4fb3e8','short'),'יואב'],[K('#b9774d','#1d1a1f','#7b4a22','#ffb648','curly'),'מאיה'],[K('#ffe0c7','#c8502d','#3fa563','#7a6bff','short'),'אורי']];
+function kidSVG(k){const{skin:s,hair:h,eyes:e,shirt:t,style:st}=k;let back='',front='';
+ if(st==='pigtails'){back=`<g class="kpg"><ellipse cx="22" cy="62" rx="11" ry="16" fill="${h}"/><ellipse cx="98" cy="62" rx="11" ry="16" fill="${h}"/></g><path d="M26 56Q24 20 60 20Q96 20 94 56Z" fill="${h}"/>`;front=`<path d="M28 52Q34 24 60 26Q86 24 92 52Q76 36 60 40Q44 36 28 52Z" fill="${h}"/><circle cx="30" cy="40" r="6" fill="#ff6fae"/><circle cx="90" cy="40" r="6" fill="#ff6fae"/>`}
+ else if(st==='curly'){back=`<g fill="${h}"><circle cx="28" cy="52" r="15"/><circle cx="92" cy="52" r="15"/><circle cx="34" cy="30" r="15"/><circle cx="86" cy="30" r="15"/><circle cx="60" cy="24" r="17"/><circle cx="24" cy="72" r="11"/><circle cx="96" cy="72" r="11"/></g>`;front=`<path d="M30 50Q36 30 60 32Q84 30 90 50Q76 38 60 42Q44 38 30 50Z" fill="${h}"/>`}
+ else{back=`<path d="M27 56Q25 22 60 22Q95 22 93 56Z" fill="${h}"/>`;front=`<path d="M28 54Q26 24 60 24Q94 24 92 54Q80 36 60 36Q42 36 28 54Z" fill="${h}"/>`}
+ return `<svg class="kid" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g class="kbody">${back}
+<path d="M18 140Q18 98 60 96Q102 98 102 140Z" fill="${t}"/><path d="M48 96Q60 108 72 96" fill="${s}"/>
+<g class="karm"><path d="M96 112Q112 100 108 80" stroke="${t}" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="108" cy="76" r="8" fill="${s}"/></g>
+<rect x="52" y="82" width="16" height="18" rx="6" fill="${s}"/>
+<g class="khead"><circle cx="27" cy="60" r="7" fill="${s}"/><circle cx="93" cy="60" r="7" fill="${s}"/><ellipse cx="60" cy="58" rx="33" ry="35" fill="${s}"/>${front}
+<g class="keyes"><ellipse cx="46" cy="60" rx="8" ry="9.5" fill="#fff"/><ellipse cx="74" cy="60" rx="8" ry="9.5" fill="#fff"/><circle cx="47" cy="61" r="5.6" fill="${e}"/><circle cx="73" cy="61" r="5.6" fill="${e}"/><circle cx="47" cy="61" r="2.8" fill="#1b1220"/><circle cx="73" cy="61" r="2.8" fill="#1b1220"/><circle cx="49" cy="58.5" r="2" fill="#fff"/><circle cx="75" cy="58.5" r="2" fill="#fff"/></g>
+<path d="M38 47Q46 42 54 47M66 47Q74 42 82 47" stroke="#3b2a22" stroke-opacity=".55" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<circle cx="35" cy="74" r="6" fill="#ff7a9a" fill-opacity=".4"/><circle cx="85" cy="74" r="6" fill="#ff7a9a" fill-opacity=".4"/>
+<g class="kmouth"><path d="M48 76Q60 92 72 76Q60 80 48 76Z" fill="#b8324f"/><path d="M52 82Q60 88 68 82Q60 85 52 82Z" fill="#ff8aa0"/></g></g></g></svg>`}
 const SAY=['וואו, יש לך משהו שאני ממש רוצה! נחליף?','היי! תסכימי להחליף איתי? 🥺','יש לי הפתעה בשבילך! נחליף?','אני אוהבת לאסוף כמוך! בואי נחליף 💕'];
 let offers=[];
 function newOffer(f){
@@ -778,7 +803,7 @@ function drawKids(){
                :tcard('give','📤 את נותנת',`<div class="cc"><img src="img/m/m1.webp" alt="">×${o.cost}</div>`,o.cost+' מטבעות','🪙 מהארנק','');
   const getC=tcard('get','📥 את מקבלת',`<img src="${g.img}" alt="">`,esc(nameOf(o.give)),kindOf(g),album[o.give]?'יש לך ×'+album[o.give]:'חדש! 🆕');
   const say=w?`${SAY[(i+o.give.length)%SAY.length]}`:'יש לי משהו מיוחד בשבילך!';
-  return `<div class="tk" data-i="${i}"><div class="tkh"><div class="face kidp"><img src="${o.f[2]}" alt=""></div><div class="say"><b>${esc(o.f[1])}</b>${say}</div></div>
+  return `<div class="tk" data-i="${i}"><div class="tkh"><div class="face kidp">${kidSVG(o.f[0])}</div><div class="say"><b>${esc(o.f[1])}</b>${say}</div></div>
    <div class="tbd">${giveC}<span class="arr">⇄</span>${getC}</div>
    <div class="acts"><button class="btn go" data-a="yes">להחליף! 🤝</button><button class="btn alt" data-a="no">הצעה אחרת</button></div></div>`}).join('');
 }
