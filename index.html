@@ -279,6 +279,7 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .tk.done .kid{animation:kj .55s ease-in-out 4}
 .tk.done .kid .karm{animation:kwave .25s ease-in-out infinite alternate}
 @keyframes kj{50%{transform:translateY(-16px) scale(1.1)}}
+.pgb{position:absolute;left:4%;bottom:3%;z-index:5;font-family:"Secular One",sans-serif;font-size:clamp(18px,2.6cqw,26px);padding:10px 22px;border-radius:30px;color:#fff;background:linear-gradient(#ff7ac0,#e43d8f);box-shadow:0 5px 0 #a8205f,0 8px 16px #0004;min-height:50px}
 </style>
 </head>
 <body>
@@ -471,7 +472,8 @@ let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on'
 function show(id){for(const sc of document.querySelectorAll('.scene'))sc.classList.toggle('off',sc.id!==id);$('home').classList.toggle('on',id!=='store');$('workb').hidden=id==='till'||id==='open'||id==='jobs';$('albb').hidden=id==='till'||id==='open'||id==='album'}
 const packImg=k=>`<img src="img/${k%2?'pk_blue':'pk_pink'}.webp" alt="">`;
 const squish=[['strawberry','תות'],['panda','פנדה'],['avocado','אבוקדו'],['unicorn','חד-קרן'],['peach','אפרסק'],['bunny','ארנבון'],['donut','דונאט'],['chick','אפרוח']].map(([k,n])=>({k:'sq_'+k,n,img:`img/s/${k}.webp`})).concat([['fashion','בובת אופנה'],['baby','תינוקת רכה'],['teddy','דובי'],['bunny','ארנבת'],['unicorn','חד-קרן'],['puppy','גור כלבים'],['cat','חתלתול'],['fox','שועלי']].map(([k,n])=>({k:'sq_dl_'+k,n:k==='unicorn'?'חד-קרן קטיפה':n,img:`img/dl/${k}.webp`,doll:true,price:4})));
-const candy=[['lolly','סוכריה על מקל',1],['heart','לב סוכריה',1],['bears','דובוני גומי',2],['cotton','צמר גפן מתוק',2],['choco','שוקולד',2],['macaron','מקרונים',3],['marsh','מרשמלו',2],['rainbow','שרוכי קשת',1]].map(([k,n,price])=>({k:'cd_'+k,n,price,candy:true,img:`img/c/${k}.webp`}));
+squish.push(...[['cloud','ענן'],['pizza','פיצה'],['icecream','גלידה'],['melon','אבטיח'],['frog','צפרדע'],['star','כוכב'],['turtle','צבה'],['pineapple','אננס']].map(([k,n])=>({k:'sq_'+k,n,img:`img/s/${k}.webp`})));
+const candy=[['lolly','סוכריה על מקל',1],['heart','לב סוכריה',1],['bears','דובוני גומי',2],['cotton','צמר גפן מתוק',2],['choco','שוקולד',2],['macaron','מקרונים',3],['marsh','מרשמלו',2],['rainbow','שרוכי קשת',1],['swirl','סוכריית ספירלה',2],['worms','תולעי גומי',1],['apple','תפוח בסוכר',3],['rock','סוכר מגבש',2],['beans','ג׳לי בינס',1],['coins','מטבעות שוקולד',2],['popcorn','פופקורן קרמל',3],['cola','בקבוקי קולה',2]].map(([k,n,price])=>({k:'cd_'+k,n,price,candy:true,img:`img/c/${k}.webp`}));
 const PK=5,SQ=3;
 $('peg').innerHTML=Array.from({length:9},(_,k)=>packImg(k)).join('');
 
@@ -494,24 +496,27 @@ document.querySelectorAll('.zone').forEach(z=>z.addEventListener('click',()=>dri
 /* ---------- step 2: shelves (sealed dumpling boxes, or squishies) ---------- */
 const bought=[];   /* {pack,d} for a dumpling box, {sq} for a squishy */
 const rows=[33.2,58.4,84.6];   /* shelf lines in the photo, % from top */
-function openShelf(mode){
+let shelfPg=0;
+function openShelf(mode,pg){pg=pg||0;shelfPg=pg;
  let k=0;
  if(mode==='pk'){
   $('racks').innerHTML=rows.map(y=>[0,1,2,3].map(c=>{const h=`<button class="pk" data-k="${k}" style="right:${84-c*22}%;top:${y}%" aria-label="קופסת הפתעה">${packImg(k)}<span class="tagp">${PK} 🪙</span></button>`;k++;return h}).join('')).join('');
   bubble('קופסאות הפתעה סגורות! לחצי כדי לשים בעגלה 🛒');
  }else if(mode==='cd'){
   const lay=[[0,1,2],[3,4,5],[6,7]];
-  $('racks').innerHTML=lay.map((r,ri)=>r.map((i,c)=>`<button class="sq cd" data-c="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${candy[i].n}"><img src="${candy[i].img}" alt=""><span class="tagp">${candy[i].n} · ${candy[i].price}🪙</span></button>`).join('')).join('');
+  $('racks').innerHTML=lay.map((r,ri)=>r.map((i0,c)=>{const i=i0+pg*8;return `<button class="sq cd" data-c="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${candy[i].n}"><img src="${candy[i].img}" alt=""><span class="tagp">${candy[i].n} · ${candy[i].price}🪙</span></button>`}).join('')).join('')+pager(mode,pg);
   bubble('איזה ממתק תרצי? 🍭 לחצי כדי לשים בעגלה');
  }else{
-  const off=mode==='dl'?8:0,lay=[[0,1,2],[3,4,5],[6,7]];
-  $('racks').innerHTML=lay.map((r,ri)=>r.map((i0,c)=>{const i=i0+off;return `<button class="sq" data-s="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${squish[i].n}"><img src="${squish[i].img}" alt=""><span class="tagp">${squish[i].n} · ${squish[i].price||SQ}🪙</span></button>`}).join('')).join('');
+  const off=mode==='dl'?8:pg?16:0,lay=[[0,1,2],[3,4,5],[6,7]];
+  $('racks').innerHTML=lay.map((r,ri)=>r.map((i0,c)=>{const i=i0+off;return `<button class="sq" data-s="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${squish[i].n}"><img src="${squish[i].img}" alt=""><span class="tagp">${squish[i].n} · ${squish[i].price||SQ}🪙</span></button>`}).join('')).join('')+(mode==='dl'?'':pager(mode,pg));
   bubble(mode==='dl'?'בובות וחיות פרווה! 🧸 לחצי כדי לשים בעגלה':'בחרי סקווישים! לחצי כדי לשים בעגלה 🛒');
  }
  updateCart();show('shelf');busy=false;
 }
+const pager=(m,pg)=>`<button class="pgb" data-go="${m}:${pg?0:1}">${pg?'➡️ חזרה':'עוד ⬅️'}</button>`;
 function updateCart(){$('cnt').textContent=bought.length||'';$('pay').classList.toggle('on',bought.length>0)}
 $('racks').addEventListener('click',e=>{
+ const pgb=e.target.closest('.pgb');if(pgb){const[m,n]=pgb.dataset.go.split(':');sndPop();openShelf(m,+n);return}
  const b=e.target.closest('.pk,.sq');if(!b||b.classList.contains('gone'))return;
  if(bought.length>=6){sndBoing();toast('העגלה מלאה! 🛒 בואי לקופה');return}
  const price=b.classList.contains('pk')?PK:b.dataset.c!==undefined?candy[+b.dataset.c].price:squish[+b.dataset.s].price||SQ;
