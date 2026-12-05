@@ -437,7 +437,7 @@ function surprise(){sinceGold++;const r=Math.random();
  if(r<.13)return all[all.length-1];const c=all.filter(x=>!x.rare);return c[Math.floor(Math.random()*c.length)]}
 
 /* ---------- preload every picture, show progress ---------- */
-const pics=['img/store2.jpg','img/s/strawberry.webp','img/s/panda.webp','img/s/avocado.webp','img/s/unicorn.webp','img/s/peach.webp','img/s/bunny.webp','img/s/donut.webp','img/s/chick.webp','img/shelf.jpg','img/till.jpg','img/cart.webp','img/pk_pink.webp','img/pk_blue.webp','img/base.webp','img/lid.webp','img/m/m1.webp','img/m/m5.webp','img/m/m10.webp','img/c/lolly.webp','img/c/heart.webp','img/c/bears.webp','img/c/cotton.webp','img/c/choco.webp','img/c/macaron.webp','img/c/marsh.webp','img/c/rainbow.webp',...all.map(d=>d.img)];
+const pics=['img/store2.jpg','img/dl/fashion.webp','img/dl/cat.webp','img/s/strawberry.webp','img/s/panda.webp','img/s/avocado.webp','img/s/unicorn.webp','img/s/peach.webp','img/s/bunny.webp','img/s/donut.webp','img/s/chick.webp','img/shelf.jpg','img/till.jpg','img/cart.webp','img/pk_pink.webp','img/pk_blue.webp','img/base.webp','img/lid.webp','img/m/m1.webp','img/m/m5.webp','img/m/m10.webp','img/c/lolly.webp','img/c/heart.webp','img/c/bears.webp','img/c/cotton.webp','img/c/choco.webp','img/c/macaron.webp','img/c/marsh.webp','img/c/rainbow.webp',...all.map(d=>d.img)];
 let loaded=0;
 const finish=()=>$('loading').classList.add('done');
 pics.forEach(src=>{const im=new Image();im.onload=im.onerror=()=>{loaded++;$('pct').textContent=Math.round(loaded/pics.length*100)+'%';if(loaded===pics.length)finish()};im.src=src});
@@ -448,13 +448,13 @@ const bubble=t=>$('bubble').textContent=t;
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2300)}
 function show(id){for(const sc of document.querySelectorAll('.scene'))sc.classList.toggle('off',sc.id!==id);$('home').classList.toggle('on',id!=='store');$('workb').hidden=id==='till'||id==='open'||id==='jobs';$('albb').hidden=id==='till'||id==='open'||id==='album'}
 const packImg=k=>`<img src="img/${k%2?'pk_blue':'pk_pink'}.webp" alt="">`;
-const squish=[['strawberry','תות'],['panda','פנדה'],['avocado','אבוקדו'],['unicorn','חד-קרן'],['peach','אפרסק'],['bunny','ארנבון'],['donut','דונאט'],['chick','אפרוח']].map(([k,n])=>({k:'sq_'+k,n,img:`img/s/${k}.webp`}));
+const squish=[['strawberry','תות'],['panda','פנדה'],['avocado','אבוקדו'],['unicorn','חד-קרן'],['peach','אפרסק'],['bunny','ארנבון'],['donut','דונאט'],['chick','אפרוח']].map(([k,n])=>({k:'sq_'+k,n,img:`img/s/${k}.webp`})).concat([['fashion','בובת אופנה'],['baby','תינוקת רכה'],['teddy','דובי'],['bunny','ארנבת'],['unicorn','חד-קרן'],['puppy','גור כלבים'],['cat','חתלתול'],['fox','שועלי']].map(([k,n])=>({k:'sq_dl_'+k,n:k==='unicorn'?'חד-קרן קטיפה':n,img:`img/dl/${k}.webp`,doll:true,price:4})));
 const candy=[['lolly','סוכריה על מקל',1],['heart','לב סוכריה',1],['bears','דובוני גומי',2],['cotton','צמר גפן מתוק',2],['choco','שוקולד',2],['macaron','מקרונים',3],['marsh','מרשמלו',2],['rainbow','שרוכי קשת',1]].map(([k,n,price])=>({k:'cd_'+k,n,price,candy:true,img:`img/c/${k}.webp`}));
 const PK=5,SQ=3;
 $('peg').innerHTML=Array.from({length:9},(_,k)=>packImg(k)).join('');
 
 /* ---------- step 1: store and cart ---------- */
-const aisles=[{go:'cd',x:'12%'},{go:'sq',x:'38%'},{go:'pk',x:'63%'},{msg:'אלה בובות רגילות 🧸 הדאמלינגים באזור הנוצץ!',x:'87%'}];
+const aisles=[{go:'cd',x:'12%'},{go:'sq',x:'38%'},{go:'pk',x:'63%'},{go:'dl',x:'87%'}];
 let busy=false;
 function driveTo(i){
  if(busy)return;busy=true;const cart=$('cart'),a=aisles[i];
@@ -464,6 +464,7 @@ function driveTo(i){
   if(a.go==='pk'){sndMagic();bubble('הגעת לאזור הדאמלינג! 🎉');setTimeout(()=>openShelf('pk'),700)}
   else if(a.go==='cd'){sndMagic();bubble('הגעת לממתקים! 🍭');setTimeout(()=>openShelf('cd'),700)}
   else if(a.go==='sq'){sndMagic();bubble('הגעת לאזור הסקווישים! 🍓');setTimeout(()=>openShelf('sq'),700)}
+  else if(a.go==='dl'){sndMagic();bubble('הגעת לחנות הבובות! 🧸');setTimeout(()=>openShelf('dl'),700)}
   else{sndBoing();toast(a.msg);bubble(a.msg);busy=false}},1450);
 }
 document.querySelectorAll('.zone').forEach(z=>z.addEventListener('click',()=>driveTo(+z.dataset.i)));
@@ -481,9 +482,9 @@ function openShelf(mode){
   $('racks').innerHTML=lay.map((r,ri)=>r.map((i,c)=>`<button class="sq cd" data-c="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${candy[i].n}"><img src="${candy[i].img}" alt=""><span class="tagp">${candy[i].n} · ${candy[i].price}🪙</span></button>`).join('')).join('');
   bubble('איזה ממתק תרצי? 🍭 לחצי כדי לשים בעגלה');
  }else{
-  const lay=[[0,1,2],[3,4,5],[6,7]];
-  $('racks').innerHTML=lay.map((r,ri)=>r.map((i,c)=>`<button class="sq" data-s="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${squish[i].n}"><img src="${squish[i].img}" alt=""><span class="tagp">${squish[i].n} · ${SQ}🪙</span></button>`).join('')).join('');
-  bubble('בחרי סקווישים! לחצי כדי לשים בעגלה 🛒');
+  const off=mode==='dl'?8:0,lay=[[0,1,2],[3,4,5],[6,7]];
+  $('racks').innerHTML=lay.map((r,ri)=>r.map((i0,c)=>{const i=i0+off;return `<button class="sq" data-s="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${squish[i].n}"><img src="${squish[i].img}" alt=""><span class="tagp">${squish[i].n} · ${squish[i].price||SQ}🪙</span></button>`}).join('')).join('');
+  bubble(mode==='dl'?'בובות וחיות פרווה! 🧸 לחצי כדי לשים בעגלה':'בחרי סקווישים! לחצי כדי לשים בעגלה 🛒');
  }
  updateCart();show('shelf');busy=false;
 }
@@ -491,7 +492,7 @@ function updateCart(){$('cnt').textContent=bought.length||'';$('pay').classList.
 $('racks').addEventListener('click',e=>{
  const b=e.target.closest('.pk,.sq');if(!b||b.classList.contains('gone'))return;
  if(bought.length>=6){sndBoing();toast('העגלה מלאה! 🛒 בואי לקופה');return}
- const price=b.classList.contains('pk')?PK:b.dataset.c!==undefined?candy[+b.dataset.c].price:SQ;
+ const price=b.classList.contains('pk')?PK:b.dataset.c!==undefined?candy[+b.dataset.c].price:squish[+b.dataset.s].price||SQ;
  if(need()+price>coins){sndBoing();toast(`אין מספיק מטבעות 🪙 יש לך ${coins}. אפשר ללכת לעבוד 💼`);bubble('לחצי על 💼 לעבוד כדי להרוויח מטבעות');return}
  const r=b.getBoundingClientRect(),m=$('mini').getBoundingClientRect();
  const f=document.createElement('div');f.className='fly';f.innerHTML=b.querySelector('img').outerHTML;
@@ -499,7 +500,7 @@ $('racks').addEventListener('click',e=>{
  document.body.appendChild(f);b.classList.add('gone');sndPop();
  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translate(${m.left+m.width/2-r.left-r.width/2}px,${m.top+m.height*.3-r.top-r.height/2}px) scale(.3)`;f.style.opacity='.5'}));
  setTimeout(()=>{f.remove();
-  bought.push(b.classList.contains('pk')?{pack:+b.dataset.k,d:surprise(),price:PK}:b.dataset.c!==undefined?{cd:candy[+b.dataset.c],price}:{sq:squish[+b.dataset.s],price:SQ});
+  bought.push(b.classList.contains('pk')?{pack:+b.dataset.k,d:surprise(),price:PK}:b.dataset.c!==undefined?{cd:candy[+b.dataset.c],price}:{sq:squish[+b.dataset.s],price:squish[+b.dataset.s].price||SQ});
   updateCart();save();tone(880,.1,'triangle',.15);
   bubble(`${bought.length} בעגלה! 🛒 אפשר לחזור לחנות 🏠 או ללכת לקופה`)},800);
 });
@@ -542,7 +543,7 @@ let boxes=[];
 let album={};
 const PL=window.__player||{id:'x',name:'',look:null};const KEY='damlingG_'+PL.id,byK={};for(const d of all.concat(squish,candy))byK[d.k]=d;
 const pack=b=>b.sq?{s:b.sq.k}:b.cd?{c:b.cd.k}:{p:b.pack,d:b.d.k};
-const unpack=o=>o&&o.c&&byK[o.c]?{cd:byK[o.c],price:byK[o.c].price}:o&&o.s&&byK[o.s]?{sq:byK[o.s],price:SQ}:o&&byK[o.d]?{pack:+o.p||0,d:byK[o.d],price:PK}:null;
+const unpack=o=>o&&o.c&&byK[o.c]?{cd:byK[o.c],price:byK[o.c].price}:o&&o.s&&byK[o.s]?{sq:byK[o.s],price:byK[o.s].price||SQ}:o&&byK[o.d]?{pack:+o.p||0,d:byK[o.d],price:PK}:null;
 let st={t:0,album:{},cart:[],boxes:[],cur:0};
 let gift=false;
 function snap(){return{t:Date.now(),gift,coins,sinceGold,album,cart:bought.map(pack),boxes:cur<boxes.length?boxes.map(pack):[],cur:revealedCur()}}
@@ -659,8 +660,8 @@ function addToAlbum(d){album[d.k]=(album[d.k]||0)+1;save()}
 function openAlbum(){
  show('album');sndPop();
  const have=all.filter(d=>album[d.k]).length,haveS=squish.filter(d=>album[d.k]).length,haveC=candy.reduce((t,d)=>t+(album[d.k]||0),0);
- $('albumTitle').textContent=`האוסף של ${PL.name||'שלי'}: ${have}/${all.length} דאמלינגים · ${haveS}/${squish.length} סקווישים 📖`+(haveC?` · ${haveC} ממתקים 🍬`:'');
- $('grid').innerHTML=all.concat(squish,candy).map(d=>`<div class="slot${album[d.k]?' have':' no'}" data-k="${d.k}"${album[d.k]?' role="button" tabindex="0"':''}><img src="${d.img}" alt=""><div class="nm">${album[d.k]?d.n+(album[d.k]>1?` ×${album[d.k]}`:''):'?'}</div><b>${d.candy?'🍬 ממתק':d.k.startsWith('sq_')?'🍓 סקוויש':d.rare?'🌟 נדיר':d.glit?'✨ מנצנץ':'רגיל'}</b></div>`).join('');
+ $('albumTitle').textContent=`האוסף של ${PL.name||'שלי'}: ${have}/${all.length} דאמלינגים · ${haveS}/${squish.length} סקווישים ובובות 📖`+(haveC?` · ${haveC} ממתקים 🍬`:'');
+ $('grid').innerHTML=all.concat(squish,candy).map(d=>`<div class="slot${album[d.k]?' have':' no'}" data-k="${d.k}"${album[d.k]?' role="button" tabindex="0"':''}><img src="${d.img}" alt=""><div class="nm">${album[d.k]?d.n+(album[d.k]>1?` ×${album[d.k]}`:''):'?'}</div><b>${d.candy?'🍬 ממתק':d.doll?'🧸 בובה':d.k.startsWith('sq_')?'🍓 סקוויש':d.rare?'🌟 נדיר':d.glit?'✨ מנצנץ':'רגיל'}</b></div>`).join('');
  bubble(have===all.length?'אספת את כולם!!! 🏆':'בואי נאסוף את כולם! ✨');
 }
 $('toAlbum').addEventListener('click',openAlbum);
@@ -689,7 +690,7 @@ function openPlay(k){
   $('play').classList.add('on');$('play').setAttribute('aria-hidden','false');sndPop();return}
  document.querySelector('.pzone .hint').textContent='לחצי למעוך · גררי למתוח 👆';
  pd=d;pt=traits(d);$('toyImg').src=d.img;toy.style.transition='none';setToy(1,1);
- const sq=k.startsWith('sq_'),kind=sq?'סקוויש קצף רך':d.rare?'דאמלינג נדיר 🌟':d.glit?'דאמלינג ג׳לי מנצנץ ✨':'דאמלינג ג׳לי';
+ const sq=k.startsWith('sq_'),kind=d.doll?'בובה רכה וחמודה 🧸':sq?'סקוויש קצף רך':d.rare?'דאמלינג נדיר 🌟':d.glit?'דאמלינג ג׳לי מנצנץ ✨':'דאמלינג ג׳לי';
  const best=TR.reduce((a,t)=>pt[t[0]]>pt[a[0]]?t:a,TR[0]);
  const fun=d.rare?'הכי מיוחד באוסף! הכל אצלו בשיא 🏆':{stretch:'אלוף המתיחות! נסי למתוח אותו לגובה 🤸',soft:'רך כמו ענן! נסי למעוך אותו ☁️',slow:'מעכי ותסתכלי איך הוא עולה לאט לאט 🐢',goo:'מעכי ושחררי מהר, תראי איך הוא רוטט 💧'}[best[0]];
  $('pcard').innerHTML=`<h2></h2><div class="sub"></div>`+TR.map(t=>`<div class="stat"><div class="row"><span>${t[2]} ${t[1]}</span><b>${'★'.repeat(pt[t[0]])}${'☆'.repeat(5-pt[t[0]])}</b></div><div class="bar"><i data-w="${pt[t[0]]*20}" style="background:${t[4]}"></i></div><small>${t[3]}</small></div>`).join('')+`<div class="fun"></div>`;
@@ -758,7 +759,7 @@ function newOffer(f){
 const nameOf=k=>byK[k].candy||k.startsWith('sq_')?byK[k].n:'דאמלינג '+byK[k].n;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function tcard(cls,rb,img,name,sub,tag){return `<div class="tcard ${cls}"><div class="rb">${rb}</div>${tag?`<span class="tag">${tag}</span>`:''}<div class="ph">${img}</div><div class="nm">${name}</div><div class="bd2">${sub||'&nbsp;'}</div></div>`}
-const kindOf=d=>d.k.startsWith('sq_')?'🍓 סקוויש':d.rare?'🌟 נדיר':d.glit?'✨ מנצנץ':'דאמלינג';
+const kindOf=d=>d.doll?'🧸 בובה':d.k.startsWith('sq_')?'🍓 סקוויש':d.rare?'🌟 נדיר':d.glit?'✨ מנצנץ':'דאמלינג';
 function drawKids(){
  $('kids').innerHTML=offers.map((o,i)=>{const g=byK[o.give],w=o.want&&byK[o.want];
   const giveC=w?tcard('give','📤 את נותנת',`<img src="${w.img}" alt="">`,esc(nameOf(o.want)),kindOf(w),'יש לך ×'+(album[o.want]||1))
