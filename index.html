@@ -280,6 +280,28 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .tk.done .kid .karm{animation:kwave .25s ease-in-out infinite alternate}
 @keyframes kj{50%{transform:translateY(-16px) scale(1.1)}}
 .pgb{position:absolute;left:4%;bottom:3%;z-index:5;font-family:"Secular One",sans-serif;font-size:clamp(18px,2.6cqw,26px);padding:10px 22px;border-radius:30px;color:#fff;background:linear-gradient(#ff7ac0,#e43d8f);box-shadow:0 5px 0 #a8205f,0 8px 16px #0004;min-height:50px}
+
+/* ---------- polish pass ---------- */
+.top::before{content:"";position:absolute;inset:0 0 -26px;background:linear-gradient(#2a1d3399,#2a1d3300);z-index:-1;pointer-events:none}
+.home,.purse,.savep,.who,.top .btn,#albb,#workb{box-shadow:0 6px 16px #0004,inset 0 2px 0 #fff9,inset 0 -3px 0 #0001!important;border:1.5px solid #ffffffb0;transition:transform .15s}
+.home:active,.purse:active,.savep:active,#albb:active,#workb:active{transform:scale(.93)}
+.bubble{background:linear-gradient(#fff,#fff4fb);border:2px solid #ffd0ea;box-shadow:0 8px 22px #0004,inset 0 2px 0 #fff;border-radius:24px 24px 24px 8px;position:relative;font-weight:600;color:#4a2a5a}
+.btn{position:relative;overflow:hidden;box-shadow:0 7px 0 #a8205f,0 12px 20px #0004,inset 0 3px 0 #ffffff80;transition:transform .12s,box-shadow .12s;letter-spacing:.2px}
+.btn::after{content:"";position:absolute;top:0;inset-inline:8%;height:46%;border-radius:0 0 40px 40px;background:linear-gradient(#ffffff70,#fff0);pointer-events:none}
+.btn:active{transform:translateY(5px);box-shadow:0 2px 0 #a8205f,0 4px 10px #0004,inset 0 3px 0 #ffffff80}
+.btn.alt{box-shadow:0 7px 0 #1a6f99,0 12px 20px #0004,inset 0 3px 0 #ffffff80}
+.btn.alt:active{box-shadow:0 2px 0 #1a6f99,0 4px 10px #0004}
+.tk .acts .btn.go{box-shadow:0 7px 0 #1a7a40,0 10px 16px #0003,inset 0 3px 0 #ffffff80}
+.toast{background:linear-gradient(#fff,#fff0f8);border:2px solid #ffc3e3;border-radius:26px;font-weight:600;color:#4a2a5a}
+.sq,.pk{transition:transform .18s cubic-bezier(.3,1.6,.5,1),filter .18s}
+.sq:active,.pk:active{transform:translate(50%,-100%) scale(.92)}
+.sq:not(.gone) img,.pk:not(.gone) img{animation:idl 4.5s ease-in-out infinite}
+.sq:nth-child(odd) img{animation-delay:-1.7s}.sq:nth-child(3n) img{animation-delay:-3s}
+@keyframes idl{50%{transform:translateY(-3px)}}
+.tagp{font-weight:700;color:#4a2a5a;background:linear-gradient(#fff,#ffeaf6)!important;border:1.5px solid #ffc3e3}
+.slot,.tk,.tcard{transition:transform .2s}
+.slot.have:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){.sq img,.pk img,.kid *{animation:none!important}}
 </style>
 </head>
 <body>
