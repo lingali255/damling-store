@@ -302,6 +302,20 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .slot,.tk,.tcard{transition:transform .2s}
 .slot.have:active{transform:scale(.95)}
 @media (prefers-reduced-motion:reduce){.sq img,.pk img,.kid *{animation:none!important}}
+
+.shop{position:absolute;bottom:-1%;width:13%;aspect-ratio:120/140;z-index:4;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 10px 8px #0005)}
+.shop svg{width:100%;height:100%;overflow:visible}
+.shop .karm{animation:kwave 1s ease-in-out infinite alternate}
+.shop .kmouth{animation:none;transform:scaleY(.5)}
+.shop.talk .kmouth{animation:ktalk .3s ease-in-out 8 alternate}
+.shop.hop{animation:khop .6s ease}
+@keyframes khop{40%{transform:translateY(-18px) scale(1.06)}}
+.sparks{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.sparks i{position:absolute;bottom:-5%;font-style:normal;opacity:0;animation:spk linear infinite}
+@keyframes spk{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:.9}100%{transform:translateY(-110cqw) rotate(120deg) scale(1);opacity:0}}
+.zsign{animation:zbob 3s ease-in-out infinite;border:2px solid #ffffffb0;box-shadow:0 5px 0 #0003,0 10px 20px #0004,inset 0 2px 0 #fff8}
+.zone:nth-of-type(2) .zsign{animation-delay:-.8s}.zone:nth-of-type(3) .zsign{animation-delay:-1.6s}.zone:nth-of-type(4) .zsign{animation-delay:-2.2s}
+@keyframes zbob{50%{transform:translateX(-50%) translateY(-5px)}}
 </style>
 </head>
 <body>
@@ -323,10 +337,11 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
   <div class="stage">
     <img class="photo" src="img/store2.jpg" alt="">
     <div class="peg" id="peg"></div>
-    <button class="zone" data-i="0" style="left:.5%;width:23.5%" aria-label="ממתקים"><span class="zsign" style="background:#ff8a3d">ממתקים</span></button>
-    <button class="zone" data-i="1" style="left:24.5%;width:27%" aria-label="סקווישים"><span class="zsign" style="background:#a66bff">סקווישים</span></button>
+    <div class="shop" id="shopA" style="left:1%"></div><div class="shop" id="shopB" style="left:auto;right:1%"></div><div class="sparks" id="sparks"></div>
+    <button class="zone" data-i="0" style="left:.5%;width:23.5%" aria-label="ממתקים"><span class="zsign" style="background:#ff8a3d">🍭 ממתקים</span></button>
+    <button class="zone" data-i="1" style="left:24.5%;width:27%" aria-label="סקווישים"><span class="zsign" style="background:#a66bff">🍓 סקווישים</span></button>
     <button class="zone special" data-i="2" style="left:52%;width:23%" aria-label="דאמלינג"><span class="zsign">✨ דאמלינג ✨</span></button>
-    <button class="zone" data-i="3" style="left:75.5%;width:24%" aria-label="בובות"><span class="zsign" style="background:#4fb3e8">בובות</span></button>
+    <button class="zone" data-i="3" style="left:75.5%;width:24%" aria-label="בובות"><span class="zsign" style="background:#4fb3e8">🧸 בובות</span></button>
     <div class="cart" id="cart"><img src="img/cart.webp" alt=""></div>
   </div>
 </section>
@@ -526,11 +541,11 @@ function openShelf(mode,pg){pg=pg||0;shelfPg=pg;
   bubble('קופסאות הפתעה סגורות! לחצי כדי לשים בעגלה 🛒');
  }else if(mode==='cd'){
   const lay=[[0,1,2],[3,4,5],[6,7]];
-  $('racks').innerHTML=lay.map((r,ri)=>r.map((i0,c)=>{const i=i0+pg*8;return `<button class="sq cd" data-c="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${candy[i].n}"><img src="${candy[i].img}" alt=""><span class="tagp">${candy[i].n} · ${candy[i].price}🪙</span></button>`}).join('')).join('')+pager(mode,pg);
+  $('racks').innerHTML=lay.map((r,ri)=>r.map((i0,c)=>{const i=i0+pg*8;return `<button class="sq cd" data-c="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%;z-index:${9-ri}" aria-label="${candy[i].n}"><img src="${candy[i].img}" alt=""><span class="tagp">${candy[i].n} · ${candy[i].price}🪙</span></button>`}).join('')).join('')+pager(mode,pg);
   bubble('איזה ממתק תרצי? 🍭 לחצי כדי לשים בעגלה');
  }else{
   const off=mode==='dl'?8:pg?16:0,lay=[[0,1,2],[3,4,5],[6,7]];
-  $('racks').innerHTML=lay.map((r,ri)=>r.map((i0,c)=>{const i=i0+off;return `<button class="sq" data-s="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%" aria-label="${squish[i].n}"><img src="${squish[i].img}" alt=""><span class="tagp">${squish[i].n} · ${squish[i].price||SQ}🪙</span></button>`}).join('')).join('')+(mode==='dl'?'':pager(mode,pg));
+  $('racks').innerHTML=lay.map((r,ri)=>r.map((i0,c)=>{const i=i0+off;return `<button class="sq" data-s="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%;z-index:${9-ri}" aria-label="${squish[i].n}"><img src="${squish[i].img}" alt=""><span class="tagp">${squish[i].n} · ${squish[i].price||SQ}🪙</span></button>`}).join('')).join('')+(mode==='dl'?'':pager(mode,pg));
   bubble(mode==='dl'?'בובות וחיות פרווה! 🧸 לחצי כדי לשים בעגלה':'בחרי סקווישים! לחצי כדי לשים בעגלה 🛒');
  }
  updateCart();show('shelf');busy=false;
@@ -886,6 +901,13 @@ function backToStore(){
 }
 $('home').addEventListener('click',backToStore);
 $('again').addEventListener('click',backToStore);
+
+/* ---------- life in the store ---------- */
+{const talks=['היי! איזה כיף בחנות! 💖','ראית את הדאמלינגים הנוצצים? ✨','אני אוהבת את הסקווישים! 🍓','בואי נחליף אחר כך? 🔄','וואו, יש פה כל כך הרבה בובות! 🧸'];
+ const cfg=[K('#f7c8a3','#d9a441','#3a8be0','#ff6fae','pigtails'),K('#e0a878','#3b2a22','#7b4a22','#4fb3e8','short')];
+ [['shopA',cfg[0]],['shopB',cfg[1]]].forEach(([id,c],i)=>{const e=$(id);e.innerHTML=kidSVG(c);let t=i;
+  e.addEventListener('click',()=>{e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop');e.classList.add('talk');setTimeout(()=>e.classList.remove('talk'),2500);sndPop();bubble(talks[(t++)%talks.length])})});
+ const sp=$('sparks');sp.innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${Math.round(Math.random()*96)}%;font-size:${10+Math.round(Math.random()*14)}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s">${['✨','⭐','💖','✦'][i%4]}</i>`).join('')}
 }
 </script>
 </body>
