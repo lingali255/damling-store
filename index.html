@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1796570665">
+<meta name="build" content="1796571451">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -502,6 +502,48 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .jcard.bld{transform:translate(-50%,-30%)}.jcard.bld:active{transform:translate(-50%,-30%) scale(.94)}
 .jcard.bld h3{margin-top:-2px;font-size:clamp(11px,1.9cqw,18px)}
 @media (max-width:700px) and (orientation:portrait){#jcards.town{aspect-ratio:688/1024!important;background:url(img/town/scene_p.webp) center/100% 100%!important}.jcard.bld .ji{width:30cqw;height:20cqw}.jcard.bld.big .ji{width:40cqw;height:24cqw}.jcard.bld h3{font-size:12px}.jcard.bld{transform:translate(-50%,-90%)}.jcard.bld:active{transform:translate(-50%,-90%) scale(.94)}}
+
+.desk{max-width:780px;margin:4px auto 10px;padding:12px 12px 8px;border-radius:34px;background:linear-gradient(#fffef8,#fff2dc);box-shadow:0 16px 36px #0004,inset 0 0 0 5px #ffd89a,inset 0 0 0 9px #fff;position:relative}
+.desk::before{content:"";position:absolute;left:50%;top:-10px;width:70px;height:20px;transform:translateX(-50%);background:linear-gradient(#ff9ad0,#e43d8f);border-radius:10px;box-shadow:0 3px 6px #0004}
+#jobs:has(#jcards[hidden]){background:linear-gradient(#ffe9f6,#fff4d6 60%,#f3d3a6)}
+.wk{margin:8px auto;padding:10px;border-radius:26px;background:repeating-linear-gradient(90deg,#e2b073 0 38px,#d9a066 38px 40px);box-shadow:inset 0 0 0 4px #b97a3c,0 8px 16px #0003;--cs:46px}
+.wk.sm{--cs:32px}
+.wk-t{font-family:"Secular One",sans-serif;font-size:18px;color:#fff;text-shadow:0 2px 3px #0006;margin-bottom:6px}
+.wk-trays{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.wk-op{font-size:34px}
+.wtray{min-width:120px;min-height:76px;padding:8px;border-radius:50%/40%;background:radial-gradient(#fff,#f3e6d0);box-shadow:inset 0 -6px 0 #d8c3a0,0 6px 10px #0004;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:center;max-width:44vw}
+.wtray.plate small{width:100%;font-family:"Secular One",sans-serif;color:#a0764a;font-size:15px}
+.cd{width:var(--cs);height:calc(var(--cs)*.62);padding:0;filter:drop-shadow(0 3px 2px #0004);transition:transform .2s}
+.cd svg{width:100%;height:100%;display:block;pointer-events:none}
+.cd:active{transform:scale(.9)}
+.wk-arrow{font-size:28px;line-height:1;margin:2px 0;animation:gp .8s infinite alternate}
+.jarbox{position:relative;display:inline-block;margin:0 auto}
+.jar{width:min(62vw,280px);min-height:calc(var(--cs)*2.3);padding:8px 8px 10px;border:5px solid #cdeeff;border-top-width:8px;border-radius:14px 14px 38px 38px;background:linear-gradient(100deg,#ffffffaa,#bfe9ff55 40%,#ffffff44);box-shadow:inset 0 -10px 20px #7cc4ea66,0 8px 14px #0004;display:flex;flex-wrap:wrap;gap:2px;justify-content:center;align-content:flex-end}
+.jcount{position:absolute;right:-14px;top:-16px;min-width:50px;height:50px;border-radius:50%;background:linear-gradient(#ffe27a,#ffb41f);box-shadow:0 5px 0 #c9971a,0 8px 12px #0004;font-family:"Secular One",sans-serif;font-size:30px;color:#6a3a00;display:grid;place-items:center}
+.jcount.pop{animation:cpop .35s}
+@keyframes cpop{50%{transform:scale(1.35)}}
+.wk-trays.sub .jar{width:min(46vw,240px)}
+
+.wk-trays{flex-wrap:nowrap!important;align-items:stretch!important}
+.wk-trays .wtray{flex:1 1 0;max-width:none;min-width:0;border-radius:28px;align-content:center}
+.wk-trays.sub{align-items:center!important}.wk-trays.sub .wtray{flex:0 0 38%}
+.wk-op{align-self:center;flex:none}
+.wk{overflow:visible}
+.jar{max-width:100%}
+.reward{position:absolute;left:12px;top:-18px;display:flex;align-items:center;gap:6px;padding:6px 18px 6px 12px;border-radius:30px;background:linear-gradient(#fff6c8,#ffc928);box-shadow:0 6px 0 #c98a00,0 10px 16px #0004;font-family:"Secular One",sans-serif;font-size:clamp(22px,4.4vw,34px);color:#7a4a00;border:3px solid #fff}
+.reward span{font-size:1.3em;filter:drop-shadow(0 2px 2px #0004)}
+.jcard.bld .pay2{font-size:clamp(15px,2.6cqw,26px)!important;padding:2px 12px!important;border:2px solid #fff;box-shadow:0 4px 0 #c98a00,0 6px 10px #0005!important;font-family:"Secular One",sans-serif;font-weight:400!important;color:#6a3a00!important;background:linear-gradient(#fff6c8,#ffc928)!important}
+@media (max-width:700px) and (orientation:portrait){.jcard.bld .pay2{font-size:17px!important}}
+@media (max-height:520px) and (orientation:landscape){.jcard.bld .pay2{font-size:16px!important}}
+
+#ageov{position:fixed;inset:0;z-index:99999;background:#2a104acc;display:none;place-items:center;backdrop-filter:blur(6px)}
+#ageov.on{display:grid}
+.agecard{width:min(92vw,520px);padding:22px 16px 26px;border-radius:36px;background:linear-gradient(#fffdf6,#ffe9f6);box-shadow:0 20px 50px #0008,inset 0 0 0 6px #ffd0ea;text-align:center}
+.agemz{font-size:84px;animation:gp .9s infinite alternate}
+.agetx{font-family:"Secular One",sans-serif;font-size:clamp(34px,8vw,48px);color:#c5187a;margin:4px 0 8px}
+.agenums{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
+.agen{width:clamp(64px,17vw,84px);height:clamp(64px,17vw,84px);border-radius:50%;font-family:"Secular One",sans-serif;font-size:36px;color:#fff;background:linear-gradient(#ff9ad0,#e43d8f);box-shadow:0 7px 0 #a8205f,0 10px 16px #0004}
+.agen:active{transform:translateY(5px)}
 .jcard.bld .pay2{white-space:nowrap}
 </style>
 </head>
@@ -551,7 +593,7 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
     <div class="screen" id="screen">0</div>
     <div class="belt" id="belt"></div>
     <div class="price" id="price"></div>
-    <div class="tray" id="tray" aria-label="מגש תשלום"></div>
+    <div class="wtray" id="tray" aria-label="מגש תשלום"></div>
     <div class="wallet" id="wallet"></div>
   </div>
 </section>
@@ -1078,7 +1120,12 @@ function noMoney(price){
  d.addEventListener('click',e=>{if(e.target===d||e.target.id==='nmx'){d.remove();return}if(e.target.closest('#nmw')){d.remove();openJobs()}});
 }
 function earn(n){coins+=n;updatePurse(true);save();for(let i=0;i<n;i++)tone(1400+i*120,.12,'triangle',.12,i*.09)}
-function openJobs(){drawAge();show('jobs');$('jcards').hidden=false;$('jarea').innerHTML='';$('jt').textContent='עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';bubble('כל עבודה = מטבעות! 🪙');sndPop()}
+function askAge(done){let ov=$('ageov');if(!ov){ov=document.createElement('div');ov.id='ageov';document.body.appendChild(ov)}
+ ov.innerHTML=`<div class="agecard"><div class="agemz">👩‍🍳</div><div class="agetx">בת כמה את?</div><button class="qhear agehear"><span>🔊</span>להקשיב</button><div class="agenums">${[4,5,6,7,8,9,10].map(n=>`<button class="agen" data-a="${n}">${n}</button>`).join('')}</div></div>`;ov.classList.add('on');
+ const hear=ov.querySelector('.agehear');setTimeout(()=>playSeq(['p_age'],null,hear),350);
+ hear.onclick=()=>playSeq(['p_age'],null,hear);
+ ov.querySelectorAll('.agen').forEach(b=>b.onclick=()=>{AGE=+b.dataset.a;try{localStorage.setItem('damlingAge',AGE);sessionStorage.setItem('damlingAgeOK','1')}catch(e){}sndMagic();ov.classList.remove('on');drawAge();playSeq(['a'+AGE]);done&&done()})}
+function openJobs(){drawAge();try{if(!sessionStorage.getItem('damlingAgeOK'))setTimeout(askAge,200)}catch(e){}show('jobs');$('jcards').hidden=false;$('jarea').innerHTML='';$('jt').textContent='עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';bubble('כל עבודה = מטבעות! 🪙');sndPop()}
 $('workb').addEventListener('click',openJobs);
 $('purse').addEventListener('click',()=>toast(`יש לך ${coins} מטבעות 🪙`));
 let jr=0,jans=0;
@@ -1089,7 +1136,7 @@ function countRound(){
  const opts=new Set([jans]);while(opts.size<3){const x=Math.max(1,Math.min(16,jans+Math.floor(Math.random()*7)-3));opts.add(x)}
  const pick=all.filter(d=>!d.rare);const col=pick[Math.floor(Math.random()*pick.length)];
  $('jarea').innerHTML=`${heartsHTML()}<div class="jq">כמה דאמלינגים יש פה? 🤔</div><button class="qhear"><span>🔊</span>להקשיב לשאלה</button><div class="cnt2">${Array.from({length:jans},()=>`<img src="${col.img}" alt="">`).join('')}</div><div class="nums">${[...opts].sort(()=>Math.random()-.5).map(n=>`<button class="num" data-n="${n}">${n}</button>`).join('')}</div><div class="jprog">תרגיל ${jr} מתוך 5</div>`;
- setTimeout(()=>{if(document.querySelector('.cnt2'))sayHe('כמה דאמלינגים יש פה? ספרי אותם',null,document.querySelector('.qhear'))},400);
+ setTimeout(()=>{if(document.querySelector('.cnt2'))playSeq(['p_count'],null,document.querySelector('.qhear'))},400);
 }
 function cleanStart(){
  const spots=Array.from({length:10},(_,i)=>`<button class="mess" style="left:${10+((i*37)%80)}%;top:${22+((i*53)%62)}%" aria-label="לכלוך">${['🍬','🧃','📦','🍂','🫧'][i%5]}</button>`).join('');
@@ -1099,8 +1146,8 @@ $('jcards').addEventListener('click',e=>{const c=e.target.closest('.jcard');if(!
  if(c.dataset.j==='count'){jr=0;startLives('count');$('jt').textContent='ספירת מלאי 🧮';countRound()}else if(c.dataset.j==='clean'){$('jt').textContent='ניקיון החנות 🧹';cleanStart()}else startQuiz(c.dataset.j)});
 $('jarea').addEventListener('click',e=>{
  const n=e.target.closest('.num');
- if(n){if(+n.dataset.n===jans){sndMagic();toast('נכון! 👏');setTimeout(countRound,700)}else{sndBoing();n.classList.remove('no');void n.offsetWidth;n.classList.add('no');n.disabled=true;n.style.opacity='.4';if(!loseHeart(()=>{jr=0;startLives('count');countRound()}))toast('נסי לספור שוב 🙂')}return}
- const qh2=e.target.closest('.qhear');if(qh2&&document.querySelector('.cnt2')){sayHe('כמה דאמלינגים יש פה? ספרי אותם',null,qh2);return}
+ if(n){if(+n.dataset.n===jans){sndMagic();toast('נכון! 👏');playSeq(['p_ok'+ri(1,4)]);setTimeout(countRound,1300)}else{sndBoing();n.classList.remove('no');void n.offsetWidth;n.classList.add('no');n.disabled=true;n.style.opacity='.4';if(!loseHeart(()=>{jr=0;startLives('count');countRound()}))toast('נסי לספור שוב 🙂')}return}
+ const qh2=e.target.closest('.qhear');if(qh2&&document.querySelector('.cnt2')){playSeq(['p_count'],null,qh2);return}
  const m=e.target.closest('.mess');
  if(m&&!m.classList.contains('gone')){m.classList.add('gone');tone(1500,.08,'sine',.12);tone(2000,.1,'sine',.08,.05);
   const left=document.querySelectorAll('.mess:not(.gone)').length;$('cleanP').textContent=left?`נשארו ${left}`:'החנות מבריקה! ✨';
@@ -1138,6 +1185,15 @@ try{pickHe();speechSynthesis.addEventListener('voiceschanged',pickHe)}catch(e){}
 function sayHe(t,cb,btn){try{speechSynthesis.cancel();if(!heVoice)pickHe();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';if(heVoice)u.voice=heVoice;u.rate=.82;u.pitch=1.1;u.volume=1;
  u.onstart=()=>btn&&btn.classList.add('on');u.onend=()=>{btn&&btn.classList.remove('on');cb&&cb()};u.onerror=()=>{btn&&btn.classList.remove('on');cb&&cb()};speechSynthesis.speak(u)}catch(e){cb&&cb()}}
 window.__Q=()=>Q;
+let voSeq=0,voCur=null;
+const voKeys=n=>{n=+n;if(n<=20)return['n'+n];if(n>=100)return['t100'];const t=Math.floor(n/10)*10,u=n%10;const a=t===20?'n20':'t'+t;return u?[a,'v'+u]:[a]};
+function stopVO(){voSeq++;try{voCur&&voCur.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function playSeq(keys,cb,btn){const id=++voSeq;try{voCur&&voCur.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}let i=0;if(btn)btn.classList.add('on');
+ const done=()=>{if(btn)btn.classList.remove('on');if(id===voSeq&&cb)cb()};
+ const next=()=>{if(id!==voSeq){if(btn)btn.classList.remove('on');return}if(i>=keys.length){done();return}
+  const a=new Audio('vo/'+keys[i++]+'.mp3');voCur=a;a.onended=()=>setTimeout(next,40);a.onerror=next;const p=a.play();if(p&&p.catch)p.catch(next)};next()}
+const sayN=(n,cb)=>playSeq(voKeys(n),cb);
+document.addEventListener('pointerdown',function u(){document.removeEventListener('pointerdown',u);try{const a=new Audio('data:audio/mp3;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjEzAAAAAAAAAAAAAAAAJAAAAAAAAAAAAnHqsBMiAAAAAAD/+xDEAAPAAAGkAAAAIAAANIAAAARMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==');a.volume=0;a.play().catch(()=>{})}catch(e){}},{once:true});
 let LV=null;
 function startLives(k){LV={k,max:(age()<=5?4:3)+(k==='boss'?1:0)};LV.left=LV.max}
 const heartsHTML=()=>`<div class="hearts" id="hearts" aria-label="לבבות">${Array.from({length:LV.max},(_,i)=>`<span class="${i<LV.left?'':'lost'}">${i<LV.left?'❤️':'🖤'}</span>`).join('')}</div>`;
@@ -1145,33 +1201,45 @@ function loseHeart(retry){LV.left--;const h=$('hearts');if(h)h.outerHTML=heartsH
  if(LV.left>0)return false;
  try{speechSynthesis.cancel()}catch(e){}
  sndBoing();$('jarea').innerHTML=`<div class="failbox"><div class="failem">💔</div><div class="jq">אוי! נגמרו הלבבות</div><p class="failp">אפשר לנסות שוב מההתחלה, או ללכת לעבודה אחרת</p><div class="failbtns"><button class="fbtn" data-f="retry"><span>🔄</span>עוד פעם</button><button class="fbtn" data-f="other"><span>🏙️</span>עבודה אחרת</button></div></div>`;
- setTimeout(()=>sayHe('אוי, נגמרו הלבבות. רוצה לנסות שוב, או ללכת לעבודה אחרת?'),300);
+ setTimeout(()=>playSeq(['p_fail']),300);
  FAILRETRY=retry;return true}
 let FAILRETRY=null;
 function toTown(t){$('jarea').innerHTML='';$('jcards').hidden=false;$('jt').textContent=t||'עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';Q=null;LV=null;drawAge()}
 $('jback').addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}Q=null;LV=null;sndPop();$('jarea').innerHTML='';$('jcards').hidden=false;$('jt').textContent='עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';drawAge()});
+const CDC=['#ff4d8d','#ffb300','#3ccf5a','#4aa8ff','#b46cff','#ff7a3d'];
+const candySVG=c=>`<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 5 L19 16 L19 24 L2 35 Z" fill="${c}" opacity=".8"/><path d="M62 5 L45 16 L45 24 L62 35 Z" fill="${c}" opacity=".8"/><ellipse cx="32" cy="21" rx="19" ry="17" fill="${c}"/><ellipse cx="32" cy="21" rx="19" ry="17" fill="url(#none)" stroke="#0002" stroke-width="2"/><ellipse cx="25" cy="13" rx="9" ry="4.5" fill="#fff" opacity=".6" transform="rotate(-20 25 13)"/><path d="M19 30 Q32 38 45 30" stroke="#0003" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+function workspace(k,x,y){
+ const c1=CDC[ri(0,5)];let c2=CDC[ri(0,5)];while(c2===c1)c2=CDC[ri(0,5)];
+ const cd=(c,a,b,n)=>Array.from({length:n},()=>`<button class="cd" data-a="${a}" data-b="${b}" aria-label="סוכרייה">${candySVG(c)}</button>`).join('');
+ const big=(k==='add'?x+y:x)>10;
+ if(k==='add')return `<div class="wk${big?' sm':''}" data-k="add"><div class="wk-t">לחצי על הסוכריות כדי להכניס לצנצנת 🍬</div><div class="wk-trays"><div class="wtray" id="trA">${cd(c1,'trA','jar',x)}</div><span class="wk-op">➕</span><div class="wtray" id="trB">${cd(c2,'trB','jar',y)}</div></div><div class="wk-arrow">⬇️</div><div class="jarbox"><div class="jar" id="jar"></div><div class="jcount" id="jcount">0</div></div></div>`;
+ return `<div class="wk${big?' sm':''}" data-k="sub"><div class="wk-t">לחצי על סוכריות כדי להוציא אותן מהצנצנת 🍬</div><div class="wk-trays sub"><div class="jarbox"><div class="jar" id="jar">${cd(c1,'jar','trB',x)}</div><div class="jcount" id="jcount">${x}</div></div><span class="wk-op">➡️</span><div class="wwtray plate" id="trB"><small>הוצאנו</small></div></div></div>`}
+function wkMove(cd){const dest=$(cd.parentNode.id===cd.dataset.a?cd.dataset.b:cd.dataset.a);if(!dest)return;
+ const r0=cd.getBoundingClientRect();const pl=dest.querySelector('small');dest.appendChild(cd);const r1=cd.getBoundingClientRect();
+ cd.style.transition='none';cd.style.transform=`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(1.15)`;void cd.offsetWidth;cd.style.transition='transform .35s cubic-bezier(.3,1.4,.5,1)';cd.style.transform='';
+ const n=$('jar').querySelectorAll('.cd').length;const jc=$('jcount');jc.textContent=n;jc.classList.remove('pop');void jc.offsetWidth;jc.classList.add('pop');tone(700+n*60,.1,'triangle',.12);sayN(n)}
 function makeQ(k){
  const a=age();
  if(k==='boss'){const ks=['add','sub','en1','en2','two'].concat(a>=7?['mul','en3']:[]);return makeQ(ks[ri(0,ks.length-1)])}
  if(k==='two'){const mx=a<=5?9:a===6?15:a===7?30:a===8?60:99;let x=ri(Math.ceil(mx/3),mx),y=ri(1,Math.ceil(mx/3)),z=ri(1,Math.min(x+y,Math.ceil(mx/3)));
-  if(a>=8&&Math.random()<.5){x=ri(2,a===8?6:9);y=ri(2,a===8?5:9);z=ri(1,x*y);return{title:'חשבי בראש, שני צעדים 🧠',hear:`${x} כפול ${y}, פחות ${z}. כמה יוצא?`,big:`<span dir="ltr">${x}×${y} − ${z} = ?</span>`,opts:nums(x*y-z,0,x*y+10)}}
-  return{title:'חשבי בראש, שני צעדים 🧠',hear:`${x} ועוד ${y}, פחות ${z}. כמה יוצא?`,big:`<span dir="ltr">${x} + ${y} − ${z} = ?</span>`,opts:nums(x+y-z,0,x+y+8)}}
+  if(a>=8&&Math.random()<.5){x=ri(2,a===8?6:9);y=ri(2,a===8?5:9);z=ri(1,x*y);return{title:'חשבי בראש, שני צעדים 🧠',hk:[...voKeys(x),'c_times',...voKeys(y),'c_minus',...voKeys(z),'c_how'],hear:`${x} כפול ${y}, פחות ${z}. כמה יוצא?`,big:`<span dir="ltr">${x}×${y} − ${z} = ?</span>`,opts:nums(x*y-z,0,x*y+10)}}
+  return{title:'חשבי בראש, שני צעדים 🧠',hk:[...voKeys(x),'c_plus',...voKeys(y),'c_minus',...voKeys(z),'c_how'],hear:`${x} ועוד ${y}, פחות ${z}. כמה יוצא?`,big:`<span dir="ltr">${x} + ${y} − ${z} = ?</span>`,opts:nums(x+y-z,0,x+y+8)}}
  if(k==='add'||k==='sub'){
   const mx=a<=5?5:a===6?10:a===7?20:a===8?50:100;let x,y;
   if(k==='add'){x=ri(1,Math.ceil(mx*.7));y=ri(1,Math.max(1,mx-x))}
   else{x=ri(Math.min(2,mx),mx);y=ri(1,x)}
   const r=k==='add'?x+y:x-y,sym=k==='add'?'+':'−';
-  let vis='';if(mx<=10){const e=['🍓','🧁','🍭','🧸'][ri(0,3)];vis=`<div class="qdots">${e.repeat(x)}${k==='add'?` ➕ ${e.repeat(y)}`:` ➖ ${e.repeat(y)}`}</div>`}
-  return{title:k==='add'?'כמה יוצא בסך הכל? ➕':'כמה נשאר? ➖',hear:k==='add'?`${x} ועוד ${y}. כמה יוצא בסך הכל?`:`${x} פחות ${y}. כמה נשאר?`,big:`<span dir="ltr">${x} ${sym} ${y} = ?</span>`,extra:vis,opts:nums(r,0,mx+(k==='add'?0:0))}}
+  let vis='';if((k==='add'?x+y:x)<=20)vis=workspace(k,x,y);
+  return{title:k==='add'?'כמה יוצא בסך הכל? ➕':'כמה נשאר? ➖',hk:k==='add'?[...voKeys(x),'c_plus',...voKeys(y),'c_total']:[...voKeys(x),'c_minus',...voKeys(y),'c_left'],hear:k==='add'?`${x} ועוד ${y}. כמה יוצא בסך הכל?`:`${x} פחות ${y}. כמה נשאר?`,big:`<span dir="ltr">${x} ${sym} ${y} = ?</span>`,extra:vis,opts:nums(r,0,mx+(k==='add'?0:0))}}
  if(k==='mul'){const mt=a===7?[2,5,10]:a===8?[2,3,4,5,10]:[2,3,4,5,6,7,8,9,10];const x=mt[ri(0,mt.length-1)],y=ri(1,a===7?5:10),r=x*y;
-  return{title:`${x} חבילות, ב-${y} דאמלינגים כל אחת. כמה יש? 📦`,hear:`${x} חבילות, ובכל חבילה ${y} דאמלינגים. כמה יש בסך הכל?`,big:`<span dir="ltr">${x} × ${y} = ?</span>`,opts:nums(r,0,r+12)}}
+  return{title:`${x} חבילות, ב-${y} דאמלינגים כל אחת. כמה יש? 📦`,hk:[...voKeys(x),'c_pk',...voKeys(y),'c_dum'],hear:`${x} חבילות, ובכל חבילה ${y} דאמלינגים. כמה יש בסך הכל?`,big:`<span dir="ltr">${x} × ${y} = ?</span>`,opts:nums(r,0,r+12)}}
  const P=enPool();
- if(k==='en1'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'איזו מילה מתאימה לתמונה? 🇬🇧',hear:'איזו מילה באנגלית מתאימה לתמונה? לחצי על כל מילה כדי לשמוע אותה, ואז לחצי על הוי הירוק.',big:w[1],cap:w[3],opts:o.map(z=>({l:z[2],c:z===w,ltr:1,sp:z[2]}))}}
+ if(k==='en1'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'איזו מילה מתאימה לתמונה? 🇬🇧',hk:['p_en1'],hear:'-',big:w[1],cap:w[3],opts:o.map(z=>({l:z[2],c:z===w,ltr:1,sp:z[2]}))}}
  if(k==='en2'){
-  if(a<=5){const w=P[ri(0,P.length-1)],L=w[2][0].toUpperCase();const o=shuf([w,...shuf(P.filter(z=>z[2][0]!==w[2][0])).slice(0,2)]);return{title:'איזה ציור מתחיל באות הזאת?',hear:'איזה ציור מתחיל באות הזאת? לחצי על ציור כדי לשמוע, ואז על הוי הירוק.',big:`<span dir="ltr">${L}</span>`,say:L,opts:o.map(z=>({l:z[1],c:z===w,emo:1,sp:z[2]}))}}
+  if(a<=5){const w=P[ri(0,P.length-1)],L=w[2][0].toUpperCase();const o=shuf([w,...shuf(P.filter(z=>z[2][0]!==w[2][0])).slice(0,2)]);return{title:'איזה ציור מתחיל באות הזאת?',hk:['p_en2a'],hear:'-',big:`<span dir="ltr">${L}</span>`,say:L,opts:o.map(z=>({l:z[1],c:z===w,emo:1,sp:z[2]}))}}
   const w=P[ri(0,P.length-1)],L=w[2][0].toUpperCase();const ls=new Set([L]);while(ls.size<4)ls.add(String.fromCharCode(65+ri(0,25)));
-  return{title:'באיזו אות מתחילה המילה? 🅰️',hear:'באיזו אות מתחילה המילה באנגלית?',big:w[1],cap:w[3],say:w[2],opts:shuf([...ls]).map(l=>({l,c:l===L,ltr:1}))}}
- if(k==='en3'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'מה זה בעברית? 🌍',hear:'מה פירוש המילה באנגלית?',big:`<span dir="ltr">${w[2]}</span>`,say:w[2],opts:o.map(z=>({l:z[3],c:z===w}))}}
+  return{title:'באיזו אות מתחילה המילה? 🅰️',hk:['p_en2b'],hear:'-',big:w[1],cap:w[3],say:w[2],opts:shuf([...ls]).map(l=>({l,c:l===L,ltr:1}))}}
+ if(k==='en3'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'מה זה בעברית? 🌍',hk:['p_en3'],hear:'-',big:`<span dir="ltr">${w[2]}</span>`,say:w[2],opts:o.map(z=>({l:z[3],c:z===w}))}}
 }
 const QN={two:5,boss:10},QNAME0=1;
 const QNAME={two:'חשבון מורכב 🧠',boss:'אתגר המנהלת 👑',add:'חיבור ➕',sub:'חיסור ➖',mul:'כפל ✖️',en1:'מילים באנגלית 🔤',en2:'אותיות ABC 🅰️',en3:'תרגום 🌍'},QPAYold={two:12,boss:25,add:5,sub:5,mul:6,en1:5,en2:5,en3:6};
@@ -1180,17 +1248,18 @@ function nextQ(){
  if(Q.i>=Q.n){const n=payFor(Q.k);$('jarea').innerHTML='';$('jt').textContent='כל הכבוד! סיימת משמרת 🎉';earn(n);sndMagic();confetti(false);bubble(`הרווחת ${n} מטבעות! 🪙`);toast(`הרווחת ${n} מטבעות! 🪙`);
   setTimeout(()=>{$('jcards').hidden=false;$('jt').textContent='עוד עבודה? 💼'},1800);return}
  Q.i++;const q=Q.cur=makeQ(Q.k);
- $('jarea').innerHTML=`${heartsHTML()}<div class="jq">${q.title}</div><button class="qhear" aria-label="להקשיב לשאלה"><span>🔊</span>להקשיב לשאלה</button><div class="qwrap"><div class="qbig${String(q.big).startsWith('<')?'':' pic'}">${q.big}</div>${q.cap?`<div class="qcap">${q.cap}</div>`:''}${q.say?`<button class="spk" data-say="${q.say}" aria-label="להקשיב למילה"><span class="spi">🔊</span><span class="spt">להקשיב</span></button>`:''}</div>${q.extra||''}<div class="qopts">${q.opts.map((o,i)=>o.sp?`<div class="qo2"><button class="qsp${o.ltr?' ltr':''}${o.emo?' emo':''}" data-s="${o.sp}"><span class="qs">🔊</span>${o.l}</button><button class="qopt qok" data-i="${i}" aria-label="זו התשובה">✔</button></div>`:`<button class="qopt${o.ltr?' ltr':''}${o.emo?' emo':''}" data-i="${i}">${o.l}</button>`).join('')}</div><div class="jprog">תרגיל ${Q.i} מתוך ${Q.n}</div>`;
- setTimeout(()=>{if(!Q||Q.cur!==q)return;const sb=document.querySelector('.spk');sayHe(q.hear||q.title.replace(/[^\u0590-\u05FF ?,.0-9]/g,''),()=>{if(q.say&&sb)speak(q.say,sb)},document.querySelector('.qhear'))},450);
+ $('jarea').innerHTML=`${heartsHTML()}<div class="desk"><div class="reward"><span>🪙</span>${payFor(Q.k)}</div><div class="jq">${q.title}</div><button class="qhear" aria-label="להקשיב לשאלה"><span>🔊</span>להקשיב לשאלה</button><div class="qwrap"><div class="qbig${String(q.big).startsWith('<')?'':' pic'}">${q.big}</div>${q.cap?`<div class="qcap">${q.cap}</div>`:''}${q.say?`<button class="spk" data-say="${q.say}" aria-label="להקשיב למילה"><span class="spi">🔊</span><span class="spt">להקשיב</span></button>`:''}</div>${q.extra||''}<div class="qopts">${q.opts.map((o,i)=>o.sp?`<div class="qo2"><button class="qsp${o.ltr?' ltr':''}${o.emo?' emo':''}" data-s="${o.sp}"><span class="qs">🔊</span>${o.l}</button><button class="qopt qok" data-i="${i}" aria-label="זו התשובה">✔</button></div>`:`<button class="qopt${o.ltr?' ltr':''}${o.emo?' emo':''}" data-i="${i}">${o.l}</button>`).join('')}</div><div class="jprog">תרגיל ${Q.i} מתוך ${Q.n}</div></div>`;
+ setTimeout(()=>{if(!Q||Q.cur!==q)return;const sb=document.querySelector('.spk');(q.hk?playSeq(q.hk,()=>{if(q.say&&sb)speak(q.say,sb)},document.querySelector('.qhear')):sayHe(q.hear||'',()=>{if(q.say&&sb)speak(q.say,sb)},document.querySelector('.qhear')))},450);
 }
 $('jarea').addEventListener('click',e=>{
  const sp=e.target.closest('.spk');if(sp){speak(sp.dataset.say,sp);return}
- const qh=e.target.closest('.qhear');if(qh&&Q&&Q.cur){sayHe(Q.cur.hear||Q.cur.title,()=>{if(Q&&Q.cur&&Q.cur.say){const sb=document.querySelector('.spk');sb&&speak(Q.cur.say,sb)}},qh);return}
+ const qh=e.target.closest('.qhear');if(qh&&Q&&Q.cur){const cb=()=>{if(Q&&Q.cur&&Q.cur.say){const sb=document.querySelector('.spk');sb&&speak(Q.cur.say,sb)}};Q.cur.hk?playSeq(Q.cur.hk,cb,qh):sayHe(Q.cur.hear||'',cb,qh);return}
  const qs=e.target.closest('.qsp');if(qs){document.querySelectorAll('.qsp.sel').forEach(b=>b.classList.remove('sel'));qs.classList.add('sel');document.querySelectorAll('.qo2').forEach(d=>d.classList.remove('sel'));qs.parentNode.classList.add('sel');speak(qs.dataset.s,qs);return}
+ const cdb=e.target.closest('.cd');if(cdb){wkMove(cdb);return}
  const fb=e.target.closest('.fbtn');if(fb){const r=FAILRETRY;if(fb.dataset.f==='retry'&&r){sndPop();r()}else{sndPop();toTown('עבודה אחרת? 💼')}return}
  const o=e.target.closest('.qopt');if(!o||!Q||!Q.cur)return;const ok=Q.cur.opts[+o.dataset.i].c;
- if(ok){document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);o.classList.add('yes');sndMagic();toast(['נכון! 👏','מעולה! ⭐','וואו, בדיוק! 🎉','כל הכבוד! 💖'][ri(0,3)]);setTimeout(nextQ,900)}
- else{sndBoing();o.classList.remove('no');void o.offsetWidth;o.classList.add('no');o.disabled=true;o.classList.add('wrong');if(!loseHeart(()=>startQuiz(Q.k)))toast('כמעט! נסי שוב 🙂')}
+ if(ok){document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);o.classList.add('yes');sndMagic();toast(['נכון! 👏','מעולה! ⭐','וואו, בדיוק! 🎉','כל הכבוד! 💖'][ri(0,3)]);playSeq(['p_ok'+ri(1,4)]);setTimeout(nextQ,1300)}
+ else{sndBoing();o.classList.remove('no');void o.offsetWidth;o.classList.add('no');o.disabled=true;o.classList.add('wrong');if(!loseHeart(()=>startQuiz(Q.k))){toast('כמעט! נסי שוב 🙂');playSeq(['p_retry'])}}
 });
 
 /* ---------- back to the store ---------- */
