@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1796488336">
+<meta name="build" content="1796545635">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -390,6 +390,14 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
  .stage{top:88px!important;height:calc(100dvh - 166px)!important;width:calc((100dvh - 166px)*1.3333)!important}
  #trade,#album,#jobs{padding-top:94px!important}
 }
+
+#nm{position:fixed;inset:0;z-index:150;background:#2a1d33b0;display:grid;place-items:center;padding:16px}
+.nmc{background:linear-gradient(#fff,#fff0f8);border:3px solid #ffc3e3;border-radius:30px;padding:20px 22px;text-align:center;max-width:min(420px,94vw);box-shadow:0 16px 40px #0007;animation:gi .5s cubic-bezier(.3,1.5,.5,1)}
+.nmc img{width:92px;height:92px;animation:kb 2s ease-in-out infinite}
+.nmc h2{font-family:"Secular One",sans-serif;font-weight:normal;font-size:26px;margin:6px 0;color:#c5187a}
+.nmc p{margin:0 0 14px;font-size:19px}
+.nmc .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 0}.nmc .btn img{width:34px;height:34px;animation:none}
+.nmc .go2{background:linear-gradient(#6fe39a,#25a85a);box-shadow:0 7px 0 #1a7a40,0 12px 20px #0004,inset 0 3px 0 #ffffff80}
 </style>
 </head>
 <body>
@@ -624,6 +632,7 @@ function openShelf(mode,pg){pg=pg||0;shelfPg=pg;
   bubble(mode==='dl'?'בובות וחיות פרווה! 🧸 לחצי כדי לשים בעגלה':'בחרי סקווישים! לחצי כדי לשים בעגלה 🛒');
  }
  updateCart();show('shelf');busy=false;
+ if(coins-need()<1)setTimeout(()=>noMoney(0),900);
 }
 const pager=(m,pg)=>`<button class="pgb" data-go="${m}:${pg?0:1}">${pg?'➡️ חזרה':'עוד ⬅️'}</button>`;
 function updateCart(){$('cnt').textContent=bought.length||'';$('pay').classList.toggle('on',bought.length>0)}
@@ -632,7 +641,7 @@ $('racks').addEventListener('click',e=>{
  const b=e.target.closest('.pk,.sq');if(!b||b.classList.contains('gone'))return;
  if(bought.length>=6){sndBoing();toast('העגלה מלאה! 🛒 בואי לקופה');return}
  const price=b.classList.contains('pk')?PK:b.dataset.c!==undefined?candy[+b.dataset.c].price:squish[+b.dataset.s].price||SQ;
- if(need()+price>coins){sndBoing();toast(`אין מספיק מטבעות 🪙 יש לך ${coins}. אפשר ללכת לעבוד 💼`);bubble('לחצי על 💼 לעבוד כדי להרוויח מטבעות');return}
+ if(need()+price>coins){sndBoing();noMoney(price);return}
  const r=b.getBoundingClientRect(),m=$('mini').getBoundingClientRect();
  const f=document.createElement('div');f.className='fly';f.innerHTML=b.querySelector('img').outerHTML;
  Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
@@ -941,6 +950,13 @@ $('kids').addEventListener('click',e=>{
 });
 
 /* ---------- work in the store to earn coins ---------- */
+function noMoney(price){
+ const old=document.getElementById('nm');if(old)old.remove();
+ const left=coins-need(),d=document.createElement('div');d.id='nm';
+ d.innerHTML=`<div class="nmc"><img src="img/ic/purse.svg" alt=""><h2>אוי, אין מספיק מטבעות 🪙</h2><p>${price?`זה עולה ${price} ו`:''}יש לך ${Math.max(0,left)} פנויים.<br>אפשר ללכת לעבוד ולהרוויח עוד! 💪</p><button class="btn go2" id="nmw"><img src="img/ic/job.svg" alt=""> לעבוד ולהרוויח</button><button class="btn alt" id="nmx">אחר כך</button></div>`;
+ document.body.appendChild(d);
+ d.addEventListener('click',e=>{if(e.target===d||e.target.id==='nmx'){d.remove();return}if(e.target.closest('#nmw')){d.remove();openJobs()}});
+}
 function earn(n){coins+=n;updatePurse(true);save();for(let i=0;i<n;i++)tone(1400+i*120,.12,'triangle',.12,i*.09)}
 function openJobs(){show('jobs');$('jcards').hidden=false;$('jarea').innerHTML='';$('jt').textContent='עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';bubble('כל עבודה = מטבעות! 🪙');sndPop()}
 $('workb').addEventListener('click',openJobs);
