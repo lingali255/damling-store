@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1796563780">
+<meta name="build" content="1796570665">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -427,7 +427,7 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 
 /* ---------- fantasy town ---------- */
 #jobs{padding-top:84px}
-#jcards.town{position:relative;display:block!important;width:min(96vw,calc((100dvh - 230px)*1.3333));aspect-ratio:4/3;margin:0 auto;border-radius:34px;overflow:hidden;background:url(img/town/bg.webp) center/cover;box-shadow:0 16px 40px #0005,inset 0 0 0 5px #fff9}
+#jcards.town{position:relative;display:block!important;width:min(96vw,calc((100dvh - 230px)*1.3333));aspect-ratio:4/3;margin:0 auto;border-radius:34px;overflow:hidden;background:url(img/town/scene.webp) center/100% 100%;box-shadow:0 16px 40px #0005,inset 0 0 0 5px #fff9}
 #jcards.town[hidden]{display:none!important}
 .jcard.bld{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:auto;padding:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:0;border-radius:20px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
 .jcard.bld[hidden]{display:none!important}
@@ -492,6 +492,16 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .jcard.bld h3{font-size:clamp(12px,2.2cqw,20px);margin-top:-6px;z-index:2}
 @media (max-width:700px) and (orientation:portrait){.jcard.bld .ji img{width:30cqw}.jcard.bld.big .ji img{width:44cqw}.jcard.bld h3{font-size:13px}}
 @media (max-height:520px) and (orientation:landscape){.jcard.bld h3{font-size:13px}}
+
+/* integrated 3D scene hotspots */
+#jcards.town{aspect-ratio:1168/880!important}
+.jcard.bld .ji{width:16cqw;height:12cqw;position:relative;margin-bottom:0}
+.jcard.bld.big .ji{width:22cqw;height:14cqw}
+.jcard.bld .ji::after{display:block!important;content:"";position:absolute;inset:-8% -4%;border-radius:50%;background:radial-gradient(closest-side,#fff8,#fff0);opacity:0;animation:hotp 2.6s ease-in-out infinite;z-index:0}
+@keyframes hotp{0%,100%{opacity:0;transform:scale(.8)}50%{opacity:1;transform:scale(1.05)}}
+.jcard.bld{transform:translate(-50%,-30%)}.jcard.bld:active{transform:translate(-50%,-30%) scale(.94)}
+.jcard.bld h3{margin-top:-2px;font-size:clamp(11px,1.9cqw,18px)}
+@media (max-width:700px) and (orientation:portrait){#jcards.town{aspect-ratio:688/1024!important;background:url(img/town/scene_p.webp) center/100% 100%!important}.jcard.bld .ji{width:30cqw;height:20cqw}.jcard.bld.big .ji{width:40cqw;height:24cqw}.jcard.bld h3{font-size:12px}.jcard.bld{transform:translate(-50%,-90%)}.jcard.bld:active{transform:translate(-50%,-90%) scale(.94)}}
 .jcard.bld .pay2{white-space:nowrap}
 </style>
 </head>
@@ -564,16 +574,16 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
   <h1 class="jt" id="jt">עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות</h1>
   <div class="agebar" id="agebar"></div>
   <div class="jcards town" id="jcards">
-    <button class="jcard bld big hard" data-j="boss" style="--x:50%;--y:27%;--px:50%;--py:9%"><div class="ji"><img src="img/town/boss.webp" alt="" draggable="false"></div><h3>אתגר המנהלת 👑</h3><span class="pay2">…</span></button>
-    <button class="jcard bld hard" data-j="two" style="--x:82%;--y:31%;--px:27%;--py:23%"><div class="ji"><img src="img/town/two.webp" alt="" draggable="false"></div><h3>חשבון מורכב 🧠</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="en3" id="en3Card" style="--x:18%;--y:31%;--px:73%;--py:23%"><div class="ji"><img src="img/town/en3.webp" alt="" draggable="false"></div><h3>תרגום לעברית 🌍</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="en1" style="--x:20%;--y:57%;--px:27%;--py:38%"><div class="ji"><img src="img/town/en1.webp" alt="" draggable="false"></div><h3>מילים באנגלית 🔤</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="en2" style="--x:80%;--y:57%;--px:73%;--py:38%"><div class="ji"><img src="img/town/en2.webp" alt="" draggable="false"></div><h3>אותיות ABC 🅰️</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="count" style="--x:50%;--y:60%;--px:27%;--py:53%"><div class="ji"><img src="img/town/count.webp" alt="" draggable="false"></div><h3>ספירת דאמלינגים 🧮</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="clean" style="--x:18%;--y:83%;--px:73%;--py:53%"><div class="ji"><img src="img/town/clean.webp" alt="" draggable="false"></div><h3>ניקיון 🧹</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="add" style="--x:38%;--y:86%;--px:27%;--py:68%"><div class="ji"><img src="img/town/add.webp" alt="" draggable="false"></div><h3>חיבור ➕</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="sub" style="--x:62%;--y:86%;--px:73%;--py:68%"><div class="ji"><img src="img/town/sub.webp" alt="" draggable="false"></div><h3>חיסור ➖</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="mul" id="mulCard" style="--x:84%;--y:83%;--px:50%;--py:83%"><div class="ji"><img src="img/town/mul.webp" alt="" draggable="false"></div><h3>כפל ✖️</h3><span class="pay2">…</span></button>
+    <button class="jcard bld big hard" data-j="boss" style="--x:50%;--y:17%;--px:34%;--py:19%"><div class="ji"></div><h3>אתגר המנהלת 👑</h3><span class="pay2">…</span></button>
+    <button class="jcard bld hard" data-j="two" style="--x:88%;--y:19%;--px:22%;--py:29%"><div class="ji"></div><h3>חשבון מורכב 🧠</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="en3" id="en3Card" style="--x:13%;--y:20%;--px:70%;--py:28%"><div class="ji"></div><h3>תרגום לעברית 🌍</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="en1" style="--x:19%;--y:45%;--px:26%;--py:43%"><div class="ji"></div><h3>מילים באנגלית 🔤</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="en2" style="--x:81%;--y:45%;--px:72%;--py:43%"><div class="ji"></div><h3>אותיות ABC 🅰️</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="count" style="--x:51%;--y:41%;--px:20%;--py:58%"><div class="ji"></div><h3>ספירת דאמלינגים 🧮</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="clean" style="--x:13%;--y:76%;--px:79%;--py:57%"><div class="ji"></div><h3>ניקיון 🧹</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="add" style="--x:38%;--y:78%;--px:19%;--py:73%"><div class="ji"></div><h3>חיבור ➕</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="sub" style="--x:64%;--y:79%;--px:79%;--py:73%"><div class="ji"></div><h3>חיסור ➖</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="mul" id="mulCard" style="--x:86%;--y:74%;--px:50%;--py:86%"><div class="ji"></div><h3>כפל ✖️</h3><span class="pay2">…</span></button>
     <i class="fx b1">🎈</i><i class="fx b2">🎈</i><i class="fx b3">🦋</i>
   </div>
   <button class="btn alt" id="jback">⬅️ לבחור עבודה אחרת</button>
