@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1796545635">
+<meta name="build" content="1796545852">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -398,6 +398,23 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .nmc p{margin:0 0 14px;font-size:19px}
 .nmc .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 0}.nmc .btn img{width:34px;height:34px;animation:none}
 .nmc .go2{background:linear-gradient(#6fe39a,#25a85a);box-shadow:0 7px 0 #1a7a40,0 12px 20px #0004,inset 0 3px 0 #ffffff80}
+
+.agebar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px auto 12px;padding:8px 14px;background:#fff;border-radius:26px;box-shadow:0 6px 16px #0003;width:fit-content;max-width:96vw;font-family:"Secular One",sans-serif;font-size:20px;color:#c5187a}
+.agebar.ask{animation:gp .8s infinite alternate;outline:4px solid #ffd84a}
+.age{width:46px;height:46px;border-radius:50%;background:linear-gradient(#fff,#ffe9f6);box-shadow:0 4px 0 #e0a0c8;font-family:"Secular One",sans-serif;font-size:22px;color:#4a2a5a}
+.age.on{background:linear-gradient(#ff9ad0,#e43d8f);color:#fff;box-shadow:0 4px 0 #a8205f;transform:scale(1.12)}
+.qbig{font-size:clamp(60px,14vw,110px);line-height:1.1;margin:6px 0;position:relative;display:inline-flex;align-items:center;gap:14px;font-family:"Secular One",sans-serif;color:#4a2a5a}
+.spk{font-size:34px;width:58px;height:58px;border-radius:50%;background:linear-gradient(#8fd8ff,#2a9ad0);box-shadow:0 5px 0 #1a6f99;color:#fff}
+.qdots{font-size:clamp(26px,5vw,40px);margin:4px 0 8px;word-break:break-all}
+.qopts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.qopt{min-width:96px;min-height:72px;padding:6px 20px;border-radius:24px;background:linear-gradient(#fff,#ffe9f6);box-shadow:0 7px 0 #e0a0c8,0 10px 18px #0003;font-family:"Secular One",sans-serif;font-size:clamp(26px,5vw,36px);color:#4a2a5a;transition:transform .12s}
+.qopt.ltr{direction:ltr}.qopt.emo{font-size:clamp(48px,9vw,70px)}
+.qopt:active{transform:translateY(4px)}
+.jcard.hard{background:linear-gradient(#fff6c8,#ffd84a);box-shadow:0 8px 0 #c9971a,0 12px 22px #0004}.jcard.hard .pay2{background:#fff;font-weight:700}
+.qopt.yes{background:linear-gradient(#9af0b6,#25a85a);color:#fff;transform:scale(1.1)}
+.qopt.no{animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#jobs:has(#jcards[hidden]) .agebar{display:none}
 </style>
 </head>
 <body>
@@ -467,9 +484,18 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 
 <section class="scene off" id="jobs">
   <h1 class="jt" id="jt">עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות</h1>
+  <div class="agebar" id="agebar"></div>
   <div class="jcards" id="jcards">
     <button class="jcard" data-j="count"><div class="ji">🧮</div><h3>ספירת מלאי</h3><div>סופרים דאמלינגים במחסן</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
     <button class="jcard" data-j="clean"><div class="ji">🧹</div><h3>ניקיון החנות</h3><div>מנקים את כל הלכלוך</div><span class="pay2">חנות נקייה = 3 🪙</span></button>
+    <button class="jcard" data-j="add"><div class="ji">➕</div><h3>חיבור</h3><div>מחברים בקופה</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
+    <button class="jcard" data-j="sub"><div class="ji">➖</div><h3>חיסור</h3><div>כמה נשאר על המדף?</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
+    <button class="jcard" data-j="mul" id="mulCard"><div class="ji">✖️</div><h3>כפל</h3><div>חבילות של דאמלינגים</div><span class="pay2">5 תרגילים = 6 🪙</span></button>
+    <button class="jcard" data-j="en1"><div class="ji">🔤</div><h3>מילים באנגלית</h3><div>איך אומרים באנגלית?</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
+    <button class="jcard" data-j="en2"><div class="ji">🅰️</div><h3>אותיות ABC</h3><div>אותיות וצלילים</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
+    <button class="jcard hard" data-j="two"><div class="ji">🧠</div><h3>חשבון מורכב</h3><div>שני צעדים, בלי למהר</div><span class="pay2">5 תרגילים = 12 🪙</span></button>
+    <button class="jcard hard" data-j="boss"><div class="ji">👑</div><h3>אתגר המנהלת</h3><div>10 שאלות מכל הסוגים!</div><span class="pay2">10 תרגילים = 25 🪙</span></button>
+    <button class="jcard" data-j="en3" id="en3Card"><div class="ji">🌍</div><h3>תרגום</h3><div>מה זה בעברית?</div><span class="pay2">5 תרגילים = 6 🪙</span></button>
   </div>
   <div class="jarea" id="jarea"></div>
 </section>
@@ -958,15 +984,15 @@ function noMoney(price){
  d.addEventListener('click',e=>{if(e.target===d||e.target.id==='nmx'){d.remove();return}if(e.target.closest('#nmw')){d.remove();openJobs()}});
 }
 function earn(n){coins+=n;updatePurse(true);save();for(let i=0;i<n;i++)tone(1400+i*120,.12,'triangle',.12,i*.09)}
-function openJobs(){show('jobs');$('jcards').hidden=false;$('jarea').innerHTML='';$('jt').textContent='עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';bubble('כל עבודה = מטבעות! 🪙');sndPop()}
+function openJobs(){drawAge();show('jobs');$('jcards').hidden=false;$('jarea').innerHTML='';$('jt').textContent='עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';bubble('כל עבודה = מטבעות! 🪙');sndPop()}
 $('workb').addEventListener('click',openJobs);
 $('purse').addEventListener('click',()=>toast(`יש לך ${coins} מטבעות 🪙`));
 let jr=0,jans=0;
 function countRound(){
  jr++;if(jr>5){$('jarea').innerHTML='';$('jt').textContent='כל הכבוד! סיימת משמרת 🎉';earn(5);bubble('הרווחת 5 מטבעות! 🪙');toast('הרווחת 5 מטבעות! 🪙');
   setTimeout(()=>{$('jcards').hidden=false;$('jt').textContent='עוד עבודה? 💼'},1600);return}
- jans=2+Math.floor(Math.random()*(jr<3?5:9));   /* 2..6 first, then up to 10 */
- const opts=new Set([jans]);while(opts.size<3){const x=Math.max(1,Math.min(12,jans+Math.floor(Math.random()*7)-3));opts.add(x)}
+ const cap=age()<=5?(jr<3?4:6):age()===6?(jr<3?5:9):(jr<3?9:13);jans=2+Math.floor(Math.random()*cap);   /* 2..6 first, then up to 10 */
+ const opts=new Set([jans]);while(opts.size<3){const x=Math.max(1,Math.min(16,jans+Math.floor(Math.random()*7)-3));opts.add(x)}
  const pick=all.filter(d=>!d.rare);const col=pick[Math.floor(Math.random()*pick.length)];
  $('jarea').innerHTML=`<div class="jq">כמה דאמלינגים יש פה? 🤔</div><div class="cnt2">${Array.from({length:jans},()=>`<img src="${col.img}" alt="">`).join('')}</div><div class="nums">${[...opts].sort(()=>Math.random()-.5).map(n=>`<button class="num" data-n="${n}">${n}</button>`).join('')}</div><div class="jprog">תרגיל ${jr} מתוך 5</div>`;
 }
@@ -975,7 +1001,7 @@ function cleanStart(){
  $('jarea').innerHTML=`<div class="jq">נקי את כל הלכלוך מהחנות! 🧹</div><div class="floor" id="floor">${spots}</div><div class="jprog" id="cleanP">נשארו 10</div>`;
 }
 $('jcards').addEventListener('click',e=>{const c=e.target.closest('.jcard');if(!c)return;$('jcards').hidden=true;sndPop();
- if(c.dataset.j==='count'){jr=0;$('jt').textContent='ספירת מלאי 🧮';countRound()}else{$('jt').textContent='ניקיון החנות 🧹';cleanStart()}});
+ if(c.dataset.j==='count'){jr=0;$('jt').textContent='ספירת מלאי 🧮';countRound()}else if(c.dataset.j==='clean'){$('jt').textContent='ניקיון החנות 🧹';cleanStart()}else startQuiz(c.dataset.j)});
 $('jarea').addEventListener('click',e=>{
  const n=e.target.closest('.num');
  if(n){if(+n.dataset.n===jans){sndMagic();toast('נכון! 👏');setTimeout(countRound,700)}else{sndBoing();n.classList.remove('no');void n.offsetWidth;n.classList.add('no');toast('נסי לספור שוב 🙂')}return}
@@ -983,6 +1009,63 @@ $('jarea').addEventListener('click',e=>{
  if(m&&!m.classList.contains('gone')){m.classList.add('gone');tone(1500,.08,'sine',.12);tone(2000,.1,'sine',.08,.05);
   const left=document.querySelectorAll('.mess:not(.gone)').length;$('cleanP').textContent=left?`נשארו ${left}`:'החנות מבריקה! ✨';
   if(!left){earn(3);$('jt').textContent='החנות נקייה! ✨';toast('הרווחת 3 מטבעות! 🪙');setTimeout(()=>{$('jarea').innerHTML='';$('jcards').hidden=false;$('jt').textContent='עוד עבודה? 💼'},1600)}}
+});
+
+
+/* ---------- age + math + English jobs ---------- */
+let AGE=+(localStorage.getItem('damlingAge')||0);const age=()=>AGE||6;
+function drawAge(){
+ $('agebar').classList.toggle('ask',!AGE);
+ $('agebar').innerHTML=`<span>${AGE?'בת כמה את? 🎂':'קודם: בת כמה את? 🎂'}</span>`+[4,5,6,7,8,9,10].map(n=>`<button class="age${n===AGE?' on':''}" data-a="${n}">${n}</button>`).join('');
+ $('mulCard').hidden=age()<7;$('en3Card').hidden=age()<7;
+}
+$('agebar').addEventListener('click',e=>{const b=e.target.closest('.age');if(!b)return;AGE=+b.dataset.a;try{localStorage.setItem('damlingAge',AGE)}catch(x){}sndPop();drawAge();toast(`מצוין! התרגילים מותאמים לגיל ${AGE} 🎉`)});
+const shuf=a=>[...a].sort(()=>Math.random()-.5),ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const EN=[[1,'🐱','cat','חתול'],[1,'🐶','dog','כלב'],[1,'☀️','sun','שמש'],[1,'🍎','apple','תפוח'],[1,'🐟','fish','דג'],[1,'🐦','bird','ציפור'],[1,'🌙','moon','ירח'],[1,'⭐','star','כוכב'],
+ [2,'🍌','banana','בננה'],[2,'🏠','house','בית'],[2,'🌳','tree','עץ'],[2,'🚗','car','מכונית'],[2,'🌸','flower','פרח'],[2,'📖','book','ספר'],[2,'⚽','ball','כדור'],[2,'🐸','frog','צפרדע'],[2,'🎂','cake','עוגה'],[2,'🐴','horse','סוס'],
+ [3,'🐘','elephant','פיל'],[3,'🌈','rainbow','קשת'],[3,'☂️','umbrella','מטרייה'],[3,'🦋','butterfly','פרפר'],[3,'🍓','strawberry','תות'],[3,'🦄','unicorn','חד-קרן'],[3,'🏰','castle','טירה'],[3,'🚀','rocket','טיל'],[3,'🍍','pineapple','אננס'],[3,'🐢','turtle','צב']];
+const enPool=()=>EN.filter(w=>w[0]<=(age()<=5?1:age()<=7?2:3));
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+function nums(ans,lo,hi){const o=new Set([ans]);let g=0;while(o.size<4&&g++<60){const d=ri(1,Math.max(2,Math.round((hi-lo)/6)))*(Math.random()<.5?-1:1);const v=ans+d;if(v>=lo&&v<=hi)o.add(v)}return shuf([...o]).map(n=>({l:String(n),c:n===ans}))}
+let Q=null;
+function makeQ(k){
+ const a=age();
+ if(k==='boss'){const ks=['add','sub','en1','en2','two'].concat(a>=7?['mul','en3']:[]);return makeQ(ks[ri(0,ks.length-1)])}
+ if(k==='two'){const mx=a<=5?9:a===6?15:a===7?30:a===8?60:99;let x=ri(Math.ceil(mx/3),mx),y=ri(1,Math.ceil(mx/3)),z=ri(1,Math.min(x+y,Math.ceil(mx/3)));
+  if(a>=8&&Math.random()<.5){x=ri(2,a===8?6:9);y=ri(2,a===8?5:9);z=ri(1,x*y);return{title:'חשבי בראש, שני צעדים 🧠',big:`<span dir="ltr">${x}×${y} − ${z} = ?</span>`,opts:nums(x*y-z,0,x*y+10)}}
+  return{title:'חשבי בראש, שני צעדים 🧠',big:`<span dir="ltr">${x} + ${y} − ${z} = ?</span>`,opts:nums(x+y-z,0,x+y+8)}}
+ if(k==='add'||k==='sub'){
+  const mx=a<=5?5:a===6?10:a===7?20:a===8?50:100;let x,y;
+  if(k==='add'){x=ri(1,Math.ceil(mx*.7));y=ri(1,Math.max(1,mx-x))}
+  else{x=ri(Math.min(2,mx),mx);y=ri(1,x)}
+  const r=k==='add'?x+y:x-y,sym=k==='add'?'+':'−';
+  let vis='';if(mx<=10){const e=['🍓','🧁','🍭','🧸'][ri(0,3)];vis=`<div class="qdots">${e.repeat(x)}${k==='add'?` ➕ ${e.repeat(y)}`:` ➖ ${e.repeat(y)}`}</div>`}
+  return{title:k==='add'?'כמה יוצא בסך הכל? ➕':'כמה נשאר? ➖',big:`<span dir="ltr">${x} ${sym} ${y} = ?</span>`,extra:vis,opts:nums(r,0,mx+(k==='add'?0:0))}}
+ if(k==='mul'){const mt=a===7?[2,5,10]:a===8?[2,3,4,5,10]:[2,3,4,5,6,7,8,9,10];const x=mt[ri(0,mt.length-1)],y=ri(1,a===7?5:10),r=x*y;
+  return{title:`${x} חבילות, ב-${y} דאמלינגים כל אחת. כמה יש? 📦`,big:`<span dir="ltr">${x} × ${y} = ?</span>`,opts:nums(r,0,r+12)}}
+ const P=enPool();
+ if(k==='en1'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'איך אומרים באנגלית? 🇬🇧',big:w[1],say:w[2],opts:o.map(z=>({l:z[2],c:z===w,ltr:1}))}}
+ if(k==='en2'){
+  if(a<=5){const w=P[ri(0,P.length-1)],L=w[2][0].toUpperCase();const o=shuf([w,...shuf(P.filter(z=>z[2][0]!==w[2][0])).slice(0,2)]);return{title:'איזה ציור מתחיל באות הזאת?',big:`<span dir="ltr">${L}</span>`,say:L,opts:o.map(z=>({l:z[1],c:z===w,emo:1}))}}
+  const w=P[ri(0,P.length-1)],L=w[2][0].toUpperCase();const ls=new Set([L]);while(ls.size<4)ls.add(String.fromCharCode(65+ri(0,25)));
+  return{title:'באיזו אות מתחילה המילה? 🅰️',big:w[1],say:w[2],opts:shuf([...ls]).map(l=>({l,c:l===L,ltr:1}))}}
+ if(k==='en3'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'מה זה בעברית? 🌍',big:`<span dir="ltr">${w[2]}</span>`,say:w[2],opts:o.map(z=>({l:z[3],c:z===w}))}}
+}
+const QN={two:5,boss:10},QNAME0=1;
+const QNAME={two:'חשבון מורכב 🧠',boss:'אתגר המנהלת 👑',add:'חיבור ➕',sub:'חיסור ➖',mul:'כפל ✖️',en1:'מילים באנגלית 🔤',en2:'אותיות ABC 🅰️',en3:'תרגום 🌍'},QPAY={two:12,boss:25,add:5,sub:5,mul:6,en1:5,en2:5,en3:6};
+function startQuiz(k){Q={k,i:0,n:QN[k]||5};$('jt').textContent=QNAME[k];nextQ()}
+function nextQ(){
+ if(Q.i>=Q.n){const n=QPAY[Q.k];$('jarea').innerHTML='';$('jt').textContent='כל הכבוד! סיימת משמרת 🎉';earn(n);sndMagic();confetti(false);bubble(`הרווחת ${n} מטבעות! 🪙`);toast(`הרווחת ${n} מטבעות! 🪙`);
+  setTimeout(()=>{$('jcards').hidden=false;$('jt').textContent='עוד עבודה? 💼'},1800);return}
+ Q.i++;const q=Q.cur=makeQ(Q.k);
+ $('jarea').innerHTML=`<div class="jq">${q.title}</div><div class="qbig">${q.big}${q.say?`<button class="spk" data-say="${q.say}" aria-label="להשמיע">🔊</button>`:''}</div>${q.extra||''}<div class="qopts">${q.opts.map((o,i)=>`<button class="qopt${o.ltr?' ltr':''}${o.emo?' emo':''}" data-i="${i}">${o.l}</button>`).join('')}</div><div class="jprog">תרגיל ${Q.i} מתוך ${Q.n}</div>`;
+ if(q.say&&Q.k!=='en3')setTimeout(()=>speak(q.say),300);
+}
+$('jarea').addEventListener('click',e=>{
+ const sp=e.target.closest('.spk');if(sp){speak(sp.dataset.say);return}
+ const o=e.target.closest('.qopt');if(!o||!Q||!Q.cur)return;const ok=Q.cur.opts[+o.dataset.i].c;
+ if(ok){document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);o.classList.add('yes');sndMagic();toast(['נכון! 👏','מעולה! ⭐','וואו, בדיוק! 🎉','כל הכבוד! 💖'][ri(0,3)]);setTimeout(nextQ,900)}
+ else{sndBoing();o.classList.remove('no');void o.offsetWidth;o.classList.add('no');toast('כמעט! נסי שוב 🙂')}
 });
 
 /* ---------- back to the store ---------- */
