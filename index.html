@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1796554332">
+<meta name="build" content="1796563780">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -427,7 +427,7 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 
 /* ---------- fantasy town ---------- */
 #jobs{padding-top:84px}
-#jcards.town{position:relative;display:block!important;width:min(96vw,calc((100dvh - 230px)*1.3333));aspect-ratio:4/3;margin:0 auto;border-radius:34px;overflow:hidden;background:url(img/ic/town.svg) center/cover;box-shadow:0 16px 40px #0005,inset 0 0 0 5px #fff9}
+#jcards.town{position:relative;display:block!important;width:min(96vw,calc((100dvh - 230px)*1.3333));aspect-ratio:4/3;margin:0 auto;border-radius:34px;overflow:hidden;background:url(img/town/bg.webp) center/cover;box-shadow:0 16px 40px #0005,inset 0 0 0 5px #fff9}
 #jcards.town[hidden]{display:none!important}
 .jcard.bld{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:auto;padding:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:0;border-radius:20px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
 .jcard.bld[hidden]{display:none!important}
@@ -439,12 +439,12 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .jcard.bld.hard h3{background:linear-gradient(#fff6c8,#ffd84a);border-color:#e0a000}
 .jcard.bld.big .ji{font-size:clamp(60px,14vw,138px);animation:idl 3s ease-in-out infinite,gl 2s ease-in-out infinite alternate}
 @keyframes gl{from{filter:drop-shadow(0 0 4px #ffd84a) drop-shadow(0 8px 5px #0005)}to{filter:drop-shadow(0 0 22px #ffd84a) drop-shadow(0 8px 5px #0005)}}
-.fx{position:absolute;font-style:normal;font-size:clamp(22px,4vw,38px);pointer-events:none;animation:fl 14s linear infinite}
+.fx{display:none;position:absolute;font-style:normal;font-size:clamp(22px,4vw,38px);pointer-events:none;animation:fl 14s linear infinite}
 .fx.b1{left:-8%;top:18%}.fx.b2{left:-8%;top:40%;animation-delay:-7s;animation-duration:19s}.fx.b3{left:-8%;top:68%;animation-duration:11s;animation-delay:-3s}
 @keyframes fl{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(60cqw) translateY(-14px)}100%{transform:translateX(120cqw) translateY(0)}}
 #jcards.town{container-type:inline-size}
 @media (max-width:700px) and (orientation:portrait){
- #jcards.town{aspect-ratio:3/4;width:min(96vw,calc((100dvh - 250px)*.75))}
+ #jcards.town{aspect-ratio:1/2.5;width:96vw}
  .jcard.bld{left:var(--px);top:var(--py)}
 }
 
@@ -463,6 +463,35 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
  .jcard.bld h3{font-size:12px;padding:1px 7px}.jcard.bld .pay2{font-size:12px}
  .jcard.bld .ji{font-size:46px}.jcard.bld.big .ji{font-size:64px}
 }
+
+.hearts{display:flex;gap:6px;justify-content:center;font-size:clamp(26px,5vw,36px);margin:4px 0}
+.hearts .lost{filter:grayscale(.6);opacity:.55;animation:shk .4s}
+.qhear{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;min-height:52px;border-radius:30px;background:linear-gradient(#ffe27a,#ffb41f);box-shadow:0 6px 0 #c9971a,0 10px 16px #0003;font-family:"Secular One",sans-serif;font-size:20px;color:#5a3a00;margin:4px auto}
+.qhear span{font-size:28px}.qhear.on{animation:gp .4s infinite alternate}
+.qo2{display:flex;align-items:stretch;gap:8px;direction:ltr}
+.qsp{min-width:120px;min-height:72px;padding:6px 18px;border-radius:24px;background:linear-gradient(#fff,#e6f6ff);box-shadow:0 7px 0 #8ec3de,0 10px 18px #0003;font-family:"Secular One",sans-serif;font-size:clamp(24px,4.6vw,34px);color:#1d5a7a;display:flex;align-items:center;gap:8px}
+.qsp .qs{font-size:.8em}.qsp.emo{font-size:clamp(48px,9vw,70px)}
+.qsp.on,.qo2.sel .qsp{background:linear-gradient(#ffe27a,#ffb41f);box-shadow:0 7px 0 #c9971a}
+.qok{min-width:64px!important;min-height:72px;padding:0 14px!important;font-size:34px!important;background:linear-gradient(#9af0b6,#25a85a)!important;color:#fff!important;box-shadow:0 7px 0 #17773c,0 10px 18px #0003!important}
+.qo2:not(.sel) .qok{opacity:.55}
+.qopt.wrong{opacity:.35;filter:grayscale(1)}
+.qbig.pic{width:min(46vw,200px,28dvh)!important;font-size:clamp(60px,min(24vw,15dvh),130px)!important;border-radius:28px}.jq{font-size:clamp(20px,3.4vw,28px)}#jarea .qwrap{margin:2px 0;gap:4px}.hearts{margin:0}
+#jobs:has(#jcards[hidden]) #jt{display:none}#jobs:has(#jcards[hidden]) #jback{min-height:40px;font-size:16px;margin:0 0 2px}.qopts:has(.qo2){display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:10px}.qopts:has(.qo2) .qsp{min-height:60px;min-width:0}.qopts:has(.qo2) .qok{min-height:60px}
+.failbox{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px}
+.failem{font-size:90px;animation:gp .8s infinite alternate}
+.failp{font-family:"Secular One",sans-serif;font-size:22px;color:#6a3a5a;margin:0}
+.failbtns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.fbtn{min-width:150px;min-height:84px;padding:8px 22px;border-radius:30px;background:linear-gradient(#ff9ad0,#e43d8f);box-shadow:0 8px 0 #a8205f,0 12px 20px #0004;color:#fff;font-family:"Secular One",sans-serif;font-size:26px;display:flex;flex-direction:column;align-items:center}
+.fbtn span{font-size:36px}.fbtn[data-f=other]{background:linear-gradient(#8fd8ff,#2a9ad0);box-shadow:0 8px 0 #1a6f99,0 12px 20px #0004}
+
+.jcard.bld .ji{font-size:0;animation:idl 4s ease-in-out infinite}
+.jcard.bld .ji img{display:block;width:clamp(60px,14.5cqw,150px);height:auto;filter:drop-shadow(0 10px 8px #0006);pointer-events:none}
+.jcard.bld.big .ji img{width:clamp(100px,24cqw,240px)}
+.jcard.bld .ji::after{display:none}
+.jcard.bld{margin-top:0}.jcard.bld:hover .ji img{filter:drop-shadow(0 0 14px #fff) drop-shadow(0 10px 8px #0006)}
+.jcard.bld h3{font-size:clamp(12px,2.2cqw,20px);margin-top:-6px;z-index:2}
+@media (max-width:700px) and (orientation:portrait){.jcard.bld .ji img{width:30cqw}.jcard.bld.big .ji img{width:44cqw}.jcard.bld h3{font-size:13px}}
+@media (max-height:520px) and (orientation:landscape){.jcard.bld h3{font-size:13px}}
 .jcard.bld .pay2{white-space:nowrap}
 </style>
 </head>
@@ -535,16 +564,16 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
   <h1 class="jt" id="jt">עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות</h1>
   <div class="agebar" id="agebar"></div>
   <div class="jcards town" id="jcards">
-    <button class="jcard bld big hard" data-j="boss" style="--x:50%;--y:22%;--px:50%;--py:15%"><div class="ji">🏰</div><h3>אתגר המנהלת</h3><span class="pay2">…</span></button>
-    <button class="jcard bld hard" data-j="two" style="--x:82%;--y:32%;--px:78%;--py:26%"><div class="ji">🗼</div><h3>חשבון מורכב</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="en3" id="en3Card" style="--x:18%;--y:32%;--px:22%;--py:26%"><div class="ji">⛵</div><h3>נמל התרגום</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="en1" style="--x:26%;--y:56%;--px:22%;--py:42%"><div class="ji">🏛️</div><h3>ספריית המילים</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="en2" style="--x:76%;--y:56%;--px:78%;--py:42%"><div class="ji">🌳</div><h3>גן האותיות</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="count" style="--x:50%;--y:55%;--px:22%;--py:58%"><div class="ji">🏭</div><h3>מחסן הדאמלינגים</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="clean" style="--x:14%;--y:80%;--px:78%;--py:58%"><div class="ji">🏡</div><h3>בית הניקיון</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="add" style="--x:38%;--y:80%;--px:22%;--py:74%"><div class="ji">🏪</div><h3>חנות החיבור</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="sub" style="--x:62%;--y:80%;--px:78%;--py:74%"><div class="ji">🏬</div><h3>חנות החיסור</h3><span class="pay2">…</span></button>
-    <button class="jcard bld " data-j="mul" id="mulCard" style="--x:86%;--y:80%;--px:50%;--py:90%"><div class="ji">🎪</div><h3>קרקס הכפל</h3><span class="pay2">…</span></button>
+    <button class="jcard bld big hard" data-j="boss" style="--x:50%;--y:27%;--px:50%;--py:9%"><div class="ji"><img src="img/town/boss.webp" alt="" draggable="false"></div><h3>אתגר המנהלת 👑</h3><span class="pay2">…</span></button>
+    <button class="jcard bld hard" data-j="two" style="--x:82%;--y:31%;--px:27%;--py:23%"><div class="ji"><img src="img/town/two.webp" alt="" draggable="false"></div><h3>חשבון מורכב 🧠</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="en3" id="en3Card" style="--x:18%;--y:31%;--px:73%;--py:23%"><div class="ji"><img src="img/town/en3.webp" alt="" draggable="false"></div><h3>תרגום לעברית 🌍</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="en1" style="--x:20%;--y:57%;--px:27%;--py:38%"><div class="ji"><img src="img/town/en1.webp" alt="" draggable="false"></div><h3>מילים באנגלית 🔤</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="en2" style="--x:80%;--y:57%;--px:73%;--py:38%"><div class="ji"><img src="img/town/en2.webp" alt="" draggable="false"></div><h3>אותיות ABC 🅰️</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="count" style="--x:50%;--y:60%;--px:27%;--py:53%"><div class="ji"><img src="img/town/count.webp" alt="" draggable="false"></div><h3>ספירת דאמלינגים 🧮</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="clean" style="--x:18%;--y:83%;--px:73%;--py:53%"><div class="ji"><img src="img/town/clean.webp" alt="" draggable="false"></div><h3>ניקיון 🧹</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="add" style="--x:38%;--y:86%;--px:27%;--py:68%"><div class="ji"><img src="img/town/add.webp" alt="" draggable="false"></div><h3>חיבור ➕</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="sub" style="--x:62%;--y:86%;--px:73%;--py:68%"><div class="ji"><img src="img/town/sub.webp" alt="" draggable="false"></div><h3>חיסור ➖</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="mul" id="mulCard" style="--x:84%;--y:83%;--px:50%;--py:83%"><div class="ji"><img src="img/town/mul.webp" alt="" draggable="false"></div><h3>כפל ✖️</h3><span class="pay2">…</span></button>
     <i class="fx b1">🎈</i><i class="fx b2">🎈</i><i class="fx b3">🦋</i>
   </div>
   <button class="btn alt" id="jback">⬅️ לבחור עבודה אחרת</button>
@@ -1049,17 +1078,19 @@ function countRound(){
  const cap=age()<=5?(jr<3?4:6):age()===6?(jr<3?5:9):(jr<3?9:13);jans=2+Math.floor(Math.random()*cap);   /* 2..6 first, then up to 10 */
  const opts=new Set([jans]);while(opts.size<3){const x=Math.max(1,Math.min(16,jans+Math.floor(Math.random()*7)-3));opts.add(x)}
  const pick=all.filter(d=>!d.rare);const col=pick[Math.floor(Math.random()*pick.length)];
- $('jarea').innerHTML=`<div class="jq">כמה דאמלינגים יש פה? 🤔</div><div class="cnt2">${Array.from({length:jans},()=>`<img src="${col.img}" alt="">`).join('')}</div><div class="nums">${[...opts].sort(()=>Math.random()-.5).map(n=>`<button class="num" data-n="${n}">${n}</button>`).join('')}</div><div class="jprog">תרגיל ${jr} מתוך 5</div>`;
+ $('jarea').innerHTML=`${heartsHTML()}<div class="jq">כמה דאמלינגים יש פה? 🤔</div><button class="qhear"><span>🔊</span>להקשיב לשאלה</button><div class="cnt2">${Array.from({length:jans},()=>`<img src="${col.img}" alt="">`).join('')}</div><div class="nums">${[...opts].sort(()=>Math.random()-.5).map(n=>`<button class="num" data-n="${n}">${n}</button>`).join('')}</div><div class="jprog">תרגיל ${jr} מתוך 5</div>`;
+ setTimeout(()=>{if(document.querySelector('.cnt2'))sayHe('כמה דאמלינגים יש פה? ספרי אותם',null,document.querySelector('.qhear'))},400);
 }
 function cleanStart(){
  const spots=Array.from({length:10},(_,i)=>`<button class="mess" style="left:${10+((i*37)%80)}%;top:${22+((i*53)%62)}%" aria-label="לכלוך">${['🍬','🧃','📦','🍂','🫧'][i%5]}</button>`).join('');
  $('jarea').innerHTML=`<div class="jq">נקי את כל הלכלוך מהחנות! 🧹</div><div class="floor" id="floor">${spots}</div><div class="jprog" id="cleanP">נשארו 10</div>`;
 }
 $('jcards').addEventListener('click',e=>{const c=e.target.closest('.jcard');if(!c)return;$('jcards').hidden=true;sndPop();
- if(c.dataset.j==='count'){jr=0;$('jt').textContent='ספירת מלאי 🧮';countRound()}else if(c.dataset.j==='clean'){$('jt').textContent='ניקיון החנות 🧹';cleanStart()}else startQuiz(c.dataset.j)});
+ if(c.dataset.j==='count'){jr=0;startLives('count');$('jt').textContent='ספירת מלאי 🧮';countRound()}else if(c.dataset.j==='clean'){$('jt').textContent='ניקיון החנות 🧹';cleanStart()}else startQuiz(c.dataset.j)});
 $('jarea').addEventListener('click',e=>{
  const n=e.target.closest('.num');
- if(n){if(+n.dataset.n===jans){sndMagic();toast('נכון! 👏');setTimeout(countRound,700)}else{sndBoing();n.classList.remove('no');void n.offsetWidth;n.classList.add('no');toast('נסי לספור שוב 🙂')}return}
+ if(n){if(+n.dataset.n===jans){sndMagic();toast('נכון! 👏');setTimeout(countRound,700)}else{sndBoing();n.classList.remove('no');void n.offsetWidth;n.classList.add('no');n.disabled=true;n.style.opacity='.4';if(!loseHeart(()=>{jr=0;startLives('count');countRound()}))toast('נסי לספור שוב 🙂')}return}
+ const qh2=e.target.closest('.qhear');if(qh2&&document.querySelector('.cnt2')){sayHe('כמה דאמלינגים יש פה? ספרי אותם',null,qh2);return}
  const m=e.target.closest('.mess');
  if(m&&!m.classList.contains('gone')){m.classList.add('gone');tone(1500,.08,'sine',.12);tone(2000,.1,'sine',.08,.05);
   const left=document.querySelectorAll('.mess:not(.gone)').length;$('cleanP').textContent=left?`נשארו ${left}`:'החנות מבריקה! ✨';
@@ -1092,45 +1123,64 @@ function speak(t,btn){try{speechSynthesis.cancel();if(!enVoice)pickVoice();
  say(t,.5,0);say(t,.4,1300)}catch(e){}}
 function nums(ans,lo,hi){const o=new Set([ans]);let g=0;while(o.size<4&&g++<60){const d=ri(1,Math.max(2,Math.round((hi-lo)/6)))*(Math.random()<.5?-1:1);const v=ans+d;if(v>=lo&&v<=hi)o.add(v)}return shuf([...o]).map(n=>({l:String(n),c:n===ans}))}
 let Q=null;
-$('jback').addEventListener('click',()=>{Q=null;sndPop();$('jarea').innerHTML='';$('jcards').hidden=false;$('jt').textContent='עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';drawAge()});
+let heVoice=null;function pickHe(){try{const v=speechSynthesis.getVoices().filter(x=>/^he/i.test(x.lang)||/hebrew|carmit/i.test(x.name));heVoice=v.find(x=>/carmit/i.test(x.name))||v[0]||null}catch(e){}}
+try{pickHe();speechSynthesis.addEventListener('voiceschanged',pickHe)}catch(e){}
+function sayHe(t,cb,btn){try{speechSynthesis.cancel();if(!heVoice)pickHe();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';if(heVoice)u.voice=heVoice;u.rate=.82;u.pitch=1.1;u.volume=1;
+ u.onstart=()=>btn&&btn.classList.add('on');u.onend=()=>{btn&&btn.classList.remove('on');cb&&cb()};u.onerror=()=>{btn&&btn.classList.remove('on');cb&&cb()};speechSynthesis.speak(u)}catch(e){cb&&cb()}}
+window.__Q=()=>Q;
+let LV=null;
+function startLives(k){LV={k,max:(age()<=5?4:3)+(k==='boss'?1:0)};LV.left=LV.max}
+const heartsHTML=()=>`<div class="hearts" id="hearts" aria-label="לבבות">${Array.from({length:LV.max},(_,i)=>`<span class="${i<LV.left?'':'lost'}">${i<LV.left?'❤️':'🖤'}</span>`).join('')}</div>`;
+function loseHeart(retry){LV.left--;const h=$('hearts');if(h)h.outerHTML=heartsHTML();
+ if(LV.left>0)return false;
+ try{speechSynthesis.cancel()}catch(e){}
+ sndBoing();$('jarea').innerHTML=`<div class="failbox"><div class="failem">💔</div><div class="jq">אוי! נגמרו הלבבות</div><p class="failp">אפשר לנסות שוב מההתחלה, או ללכת לעבודה אחרת</p><div class="failbtns"><button class="fbtn" data-f="retry"><span>🔄</span>עוד פעם</button><button class="fbtn" data-f="other"><span>🏙️</span>עבודה אחרת</button></div></div>`;
+ setTimeout(()=>sayHe('אוי, נגמרו הלבבות. רוצה לנסות שוב, או ללכת לעבודה אחרת?'),300);
+ FAILRETRY=retry;return true}
+let FAILRETRY=null;
+function toTown(t){$('jarea').innerHTML='';$('jcards').hidden=false;$('jt').textContent=t||'עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';Q=null;LV=null;drawAge()}
+$('jback').addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}Q=null;LV=null;sndPop();$('jarea').innerHTML='';$('jcards').hidden=false;$('jt').textContent='עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';drawAge()});
 function makeQ(k){
  const a=age();
  if(k==='boss'){const ks=['add','sub','en1','en2','two'].concat(a>=7?['mul','en3']:[]);return makeQ(ks[ri(0,ks.length-1)])}
  if(k==='two'){const mx=a<=5?9:a===6?15:a===7?30:a===8?60:99;let x=ri(Math.ceil(mx/3),mx),y=ri(1,Math.ceil(mx/3)),z=ri(1,Math.min(x+y,Math.ceil(mx/3)));
-  if(a>=8&&Math.random()<.5){x=ri(2,a===8?6:9);y=ri(2,a===8?5:9);z=ri(1,x*y);return{title:'חשבי בראש, שני צעדים 🧠',big:`<span dir="ltr">${x}×${y} − ${z} = ?</span>`,opts:nums(x*y-z,0,x*y+10)}}
-  return{title:'חשבי בראש, שני צעדים 🧠',big:`<span dir="ltr">${x} + ${y} − ${z} = ?</span>`,opts:nums(x+y-z,0,x+y+8)}}
+  if(a>=8&&Math.random()<.5){x=ri(2,a===8?6:9);y=ri(2,a===8?5:9);z=ri(1,x*y);return{title:'חשבי בראש, שני צעדים 🧠',hear:`${x} כפול ${y}, פחות ${z}. כמה יוצא?`,big:`<span dir="ltr">${x}×${y} − ${z} = ?</span>`,opts:nums(x*y-z,0,x*y+10)}}
+  return{title:'חשבי בראש, שני צעדים 🧠',hear:`${x} ועוד ${y}, פחות ${z}. כמה יוצא?`,big:`<span dir="ltr">${x} + ${y} − ${z} = ?</span>`,opts:nums(x+y-z,0,x+y+8)}}
  if(k==='add'||k==='sub'){
   const mx=a<=5?5:a===6?10:a===7?20:a===8?50:100;let x,y;
   if(k==='add'){x=ri(1,Math.ceil(mx*.7));y=ri(1,Math.max(1,mx-x))}
   else{x=ri(Math.min(2,mx),mx);y=ri(1,x)}
   const r=k==='add'?x+y:x-y,sym=k==='add'?'+':'−';
   let vis='';if(mx<=10){const e=['🍓','🧁','🍭','🧸'][ri(0,3)];vis=`<div class="qdots">${e.repeat(x)}${k==='add'?` ➕ ${e.repeat(y)}`:` ➖ ${e.repeat(y)}`}</div>`}
-  return{title:k==='add'?'כמה יוצא בסך הכל? ➕':'כמה נשאר? ➖',big:`<span dir="ltr">${x} ${sym} ${y} = ?</span>`,extra:vis,opts:nums(r,0,mx+(k==='add'?0:0))}}
+  return{title:k==='add'?'כמה יוצא בסך הכל? ➕':'כמה נשאר? ➖',hear:k==='add'?`${x} ועוד ${y}. כמה יוצא בסך הכל?`:`${x} פחות ${y}. כמה נשאר?`,big:`<span dir="ltr">${x} ${sym} ${y} = ?</span>`,extra:vis,opts:nums(r,0,mx+(k==='add'?0:0))}}
  if(k==='mul'){const mt=a===7?[2,5,10]:a===8?[2,3,4,5,10]:[2,3,4,5,6,7,8,9,10];const x=mt[ri(0,mt.length-1)],y=ri(1,a===7?5:10),r=x*y;
-  return{title:`${x} חבילות, ב-${y} דאמלינגים כל אחת. כמה יש? 📦`,big:`<span dir="ltr">${x} × ${y} = ?</span>`,opts:nums(r,0,r+12)}}
+  return{title:`${x} חבילות, ב-${y} דאמלינגים כל אחת. כמה יש? 📦`,hear:`${x} חבילות, ובכל חבילה ${y} דאמלינגים. כמה יש בסך הכל?`,big:`<span dir="ltr">${x} × ${y} = ?</span>`,opts:nums(r,0,r+12)}}
  const P=enPool();
- if(k==='en1'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'איך אומרים באנגלית? 🇬🇧',big:w[1],cap:w[3],say:w[2],opts:o.map(z=>({l:z[2],c:z===w,ltr:1}))}}
+ if(k==='en1'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'איזו מילה מתאימה לתמונה? 🇬🇧',hear:'איזו מילה באנגלית מתאימה לתמונה? לחצי על כל מילה כדי לשמוע אותה, ואז לחצי על הוי הירוק.',big:w[1],cap:w[3],opts:o.map(z=>({l:z[2],c:z===w,ltr:1,sp:z[2]}))}}
  if(k==='en2'){
-  if(a<=5){const w=P[ri(0,P.length-1)],L=w[2][0].toUpperCase();const o=shuf([w,...shuf(P.filter(z=>z[2][0]!==w[2][0])).slice(0,2)]);return{title:'איזה ציור מתחיל באות הזאת?',big:`<span dir="ltr">${L}</span>`,say:L,opts:o.map(z=>({l:z[1],c:z===w,emo:1}))}}
+  if(a<=5){const w=P[ri(0,P.length-1)],L=w[2][0].toUpperCase();const o=shuf([w,...shuf(P.filter(z=>z[2][0]!==w[2][0])).slice(0,2)]);return{title:'איזה ציור מתחיל באות הזאת?',hear:'איזה ציור מתחיל באות הזאת? לחצי על ציור כדי לשמוע, ואז על הוי הירוק.',big:`<span dir="ltr">${L}</span>`,say:L,opts:o.map(z=>({l:z[1],c:z===w,emo:1,sp:z[2]}))}}
   const w=P[ri(0,P.length-1)],L=w[2][0].toUpperCase();const ls=new Set([L]);while(ls.size<4)ls.add(String.fromCharCode(65+ri(0,25)));
-  return{title:'באיזו אות מתחילה המילה? 🅰️',big:w[1],cap:w[3],say:w[2],opts:shuf([...ls]).map(l=>({l,c:l===L,ltr:1}))}}
- if(k==='en3'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'מה זה בעברית? 🌍',big:`<span dir="ltr">${w[2]}</span>`,say:w[2],opts:o.map(z=>({l:z[3],c:z===w}))}}
+  return{title:'באיזו אות מתחילה המילה? 🅰️',hear:'באיזו אות מתחילה המילה באנגלית?',big:w[1],cap:w[3],say:w[2],opts:shuf([...ls]).map(l=>({l,c:l===L,ltr:1}))}}
+ if(k==='en3'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'מה זה בעברית? 🌍',hear:'מה פירוש המילה באנגלית?',big:`<span dir="ltr">${w[2]}</span>`,say:w[2],opts:o.map(z=>({l:z[3],c:z===w}))}}
 }
 const QN={two:5,boss:10},QNAME0=1;
 const QNAME={two:'חשבון מורכב 🧠',boss:'אתגר המנהלת 👑',add:'חיבור ➕',sub:'חיסור ➖',mul:'כפל ✖️',en1:'מילים באנגלית 🔤',en2:'אותיות ABC 🅰️',en3:'תרגום 🌍'},QPAYold={two:12,boss:25,add:5,sub:5,mul:6,en1:5,en2:5,en3:6};
-function startQuiz(k){Q={k,i:0,n:QN[k]||5};$('jt').textContent=QNAME[k];nextQ()}
+function startQuiz(k){Q={k,i:0,n:QN[k]||5};startLives(k);$('jt').textContent=QNAME[k];nextQ()}
 function nextQ(){
  if(Q.i>=Q.n){const n=payFor(Q.k);$('jarea').innerHTML='';$('jt').textContent='כל הכבוד! סיימת משמרת 🎉';earn(n);sndMagic();confetti(false);bubble(`הרווחת ${n} מטבעות! 🪙`);toast(`הרווחת ${n} מטבעות! 🪙`);
   setTimeout(()=>{$('jcards').hidden=false;$('jt').textContent='עוד עבודה? 💼'},1800);return}
  Q.i++;const q=Q.cur=makeQ(Q.k);
- $('jarea').innerHTML=`<div class="jq">${q.title}</div><div class="qwrap"><div class="qbig${String(q.big).startsWith('<')?'':' pic'}">${q.big}</div>${q.cap?`<div class="qcap">${q.cap}</div>`:''}${q.say?`<button class="spk" data-say="${q.say}" aria-label="להקשיב למילה"><span class="spi">🔊</span><span class="spt">להקשיב</span></button>`:''}</div>${q.extra||''}<div class="qopts">${q.opts.map((o,i)=>`<button class="qopt${o.ltr?' ltr':''}${o.emo?' emo':''}" data-i="${i}">${o.l}</button>`).join('')}</div><div class="jprog">תרגיל ${Q.i} מתוך ${Q.n}</div>`;
- if(q.say&&Q.k!=='en3')setTimeout(()=>speak(q.say,document.querySelector('.spk')),500);
+ $('jarea').innerHTML=`${heartsHTML()}<div class="jq">${q.title}</div><button class="qhear" aria-label="להקשיב לשאלה"><span>🔊</span>להקשיב לשאלה</button><div class="qwrap"><div class="qbig${String(q.big).startsWith('<')?'':' pic'}">${q.big}</div>${q.cap?`<div class="qcap">${q.cap}</div>`:''}${q.say?`<button class="spk" data-say="${q.say}" aria-label="להקשיב למילה"><span class="spi">🔊</span><span class="spt">להקשיב</span></button>`:''}</div>${q.extra||''}<div class="qopts">${q.opts.map((o,i)=>o.sp?`<div class="qo2"><button class="qsp${o.ltr?' ltr':''}${o.emo?' emo':''}" data-s="${o.sp}"><span class="qs">🔊</span>${o.l}</button><button class="qopt qok" data-i="${i}" aria-label="זו התשובה">✔</button></div>`:`<button class="qopt${o.ltr?' ltr':''}${o.emo?' emo':''}" data-i="${i}">${o.l}</button>`).join('')}</div><div class="jprog">תרגיל ${Q.i} מתוך ${Q.n}</div>`;
+ setTimeout(()=>{if(!Q||Q.cur!==q)return;const sb=document.querySelector('.spk');sayHe(q.hear||q.title.replace(/[^\u0590-\u05FF ?,.0-9]/g,''),()=>{if(q.say&&sb)speak(q.say,sb)},document.querySelector('.qhear'))},450);
 }
 $('jarea').addEventListener('click',e=>{
  const sp=e.target.closest('.spk');if(sp){speak(sp.dataset.say,sp);return}
+ const qh=e.target.closest('.qhear');if(qh&&Q&&Q.cur){sayHe(Q.cur.hear||Q.cur.title,()=>{if(Q&&Q.cur&&Q.cur.say){const sb=document.querySelector('.spk');sb&&speak(Q.cur.say,sb)}},qh);return}
+ const qs=e.target.closest('.qsp');if(qs){document.querySelectorAll('.qsp.sel').forEach(b=>b.classList.remove('sel'));qs.classList.add('sel');document.querySelectorAll('.qo2').forEach(d=>d.classList.remove('sel'));qs.parentNode.classList.add('sel');speak(qs.dataset.s,qs);return}
+ const fb=e.target.closest('.fbtn');if(fb){const r=FAILRETRY;if(fb.dataset.f==='retry'&&r){sndPop();r()}else{sndPop();toTown('עבודה אחרת? 💼')}return}
  const o=e.target.closest('.qopt');if(!o||!Q||!Q.cur)return;const ok=Q.cur.opts[+o.dataset.i].c;
  if(ok){document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);o.classList.add('yes');sndMagic();toast(['נכון! 👏','מעולה! ⭐','וואו, בדיוק! 🎉','כל הכבוד! 💖'][ri(0,3)]);setTimeout(nextQ,900)}
- else{sndBoing();o.classList.remove('no');void o.offsetWidth;o.classList.add('no');toast('כמעט! נסי שוב 🙂')}
+ else{sndBoing();o.classList.remove('no');void o.offsetWidth;o.classList.add('no');o.disabled=true;o.classList.add('wrong');if(!loseHeart(()=>startQuiz(Q.k)))toast('כמעט! נסי שוב 🙂')}
 });
 
 /* ---------- back to the store ---------- */
