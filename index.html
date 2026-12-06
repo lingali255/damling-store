@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1796553418">
+<meta name="build" content="1796553536">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -404,7 +404,14 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .age{width:46px;height:46px;border-radius:50%;background:linear-gradient(#fff,#ffe9f6);box-shadow:0 4px 0 #e0a0c8;font-family:"Secular One",sans-serif;font-size:22px;color:#4a2a5a}
 .age.on{background:linear-gradient(#ff9ad0,#e43d8f);color:#fff;box-shadow:0 4px 0 #a8205f;transform:scale(1.12)}
 .qbig{font-size:clamp(60px,14vw,110px);line-height:1.1;margin:6px 0;position:relative;display:inline-flex;align-items:center;gap:14px;font-family:"Secular One",sans-serif;color:#4a2a5a}
-.spk{font-size:34px;width:58px;height:58px;border-radius:50%;background:linear-gradient(#8fd8ff,#2a9ad0);box-shadow:0 5px 0 #1a6f99;color:#fff}
+.qwrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0}
+.qbig.pic{width:min(46vw,230px);aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle,#fff 0,#fff 55%,#ffe9f6 100%);border-radius:36px;box-shadow:0 10px 26px #0003,inset 0 0 0 4px #ffd0ea;font-size:clamp(90px,24vw,150px);line-height:1;padding:0}
+.qcap{font-family:"Secular One",sans-serif;font-size:clamp(22px,4vw,30px);color:#7a3fd0}
+.spk{display:flex;align-items:center;gap:10px;padding:10px 24px;border-radius:40px;background:linear-gradient(#8fd8ff,#2a9ad0);box-shadow:0 7px 0 #1a6f99,0 12px 20px #0004,inset 0 3px 0 #ffffff80;color:#fff;font-family:"Secular One",sans-serif;min-height:64px}
+.spk .spi{font-size:36px}.spk .spt{font-size:24px}
+.spk.on{background:linear-gradient(#ffe27a,#ffb41f);box-shadow:0 7px 0 #c9971a;animation:gp .4s infinite alternate}
+.spk.on .spi{animation:sw .5s infinite alternate}
+@keyframes sw{to{transform:scale(1.25) rotate(8deg)}}
 .qdots{font-size:clamp(26px,5vw,40px);margin:4px 0 8px;word-break:break-all}
 .qopts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0}
 .qopt{min-width:96px;min-height:72px;padding:6px 20px;border-radius:24px;background:linear-gradient(#fff,#ffe9f6);box-shadow:0 7px 0 #e0a0c8,0 10px 18px #0003;font-family:"Secular One",sans-serif;font-size:clamp(26px,5vw,36px);color:#4a2a5a;transition:transform .12s}
@@ -1035,7 +1042,13 @@ const EN=[[1,'🐱','cat','חתול'],[1,'🐶','dog','כלב'],[1,'☀️','sun
  [2,'🍌','banana','בננה'],[2,'🏠','house','בית'],[2,'🌳','tree','עץ'],[2,'🚗','car','מכונית'],[2,'🌸','flower','פרח'],[2,'📖','book','ספר'],[2,'⚽','ball','כדור'],[2,'🐸','frog','צפרדע'],[2,'🎂','cake','עוגה'],[2,'🐴','horse','סוס'],
  [3,'🐘','elephant','פיל'],[3,'🌈','rainbow','קשת'],[3,'☂️','umbrella','מטרייה'],[3,'🦋','butterfly','פרפר'],[3,'🍓','strawberry','תות'],[3,'🦄','unicorn','חד-קרן'],[3,'🏰','castle','טירה'],[3,'🚀','rocket','טיל'],[3,'🍍','pineapple','אננס'],[3,'🐢','turtle','צב']];
 const enPool=()=>EN.filter(w=>w[0]<=(age()<=5?1:age()<=7?2:3));
-const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+let enVoice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en[-_](US|GB)/i.test(x.lang));enVoice=v.find(x=>/samantha|google us|google uk|karen|daniel|serena|jenny|aria|natural/i.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v[0]||null}catch(e){}}
+try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+function speak(t,btn){try{speechSynthesis.cancel();if(!enVoice)pickVoice();
+ const say=(txt,rate,delay)=>setTimeout(()=>{const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';if(enVoice)u.voice=enVoice;u.rate=rate;u.pitch=1.05;u.volume=1;
+  if(btn){u.onstart=()=>btn.classList.add('on');u.onend=()=>btn.classList.remove('on')}speechSynthesis.speak(u)},delay);
+ say(t,.5,0);say(t,.4,1300)}catch(e){}}
 function nums(ans,lo,hi){const o=new Set([ans]);let g=0;while(o.size<4&&g++<60){const d=ri(1,Math.max(2,Math.round((hi-lo)/6)))*(Math.random()<.5?-1:1);const v=ans+d;if(v>=lo&&v<=hi)o.add(v)}return shuf([...o]).map(n=>({l:String(n),c:n===ans}))}
 let Q=null;
 $('jback').addEventListener('click',()=>{Q=null;sndPop();$('jarea').innerHTML='';$('jcards').hidden=false;$('jt').textContent='עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות';drawAge()});
@@ -1055,11 +1068,11 @@ function makeQ(k){
  if(k==='mul'){const mt=a===7?[2,5,10]:a===8?[2,3,4,5,10]:[2,3,4,5,6,7,8,9,10];const x=mt[ri(0,mt.length-1)],y=ri(1,a===7?5:10),r=x*y;
   return{title:`${x} חבילות, ב-${y} דאמלינגים כל אחת. כמה יש? 📦`,big:`<span dir="ltr">${x} × ${y} = ?</span>`,opts:nums(r,0,r+12)}}
  const P=enPool();
- if(k==='en1'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'איך אומרים באנגלית? 🇬🇧',big:w[1],say:w[2],opts:o.map(z=>({l:z[2],c:z===w,ltr:1}))}}
+ if(k==='en1'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'איך אומרים באנגלית? 🇬🇧',big:w[1],cap:w[3],say:w[2],opts:o.map(z=>({l:z[2],c:z===w,ltr:1}))}}
  if(k==='en2'){
   if(a<=5){const w=P[ri(0,P.length-1)],L=w[2][0].toUpperCase();const o=shuf([w,...shuf(P.filter(z=>z[2][0]!==w[2][0])).slice(0,2)]);return{title:'איזה ציור מתחיל באות הזאת?',big:`<span dir="ltr">${L}</span>`,say:L,opts:o.map(z=>({l:z[1],c:z===w,emo:1}))}}
   const w=P[ri(0,P.length-1)],L=w[2][0].toUpperCase();const ls=new Set([L]);while(ls.size<4)ls.add(String.fromCharCode(65+ri(0,25)));
-  return{title:'באיזו אות מתחילה המילה? 🅰️',big:w[1],say:w[2],opts:shuf([...ls]).map(l=>({l,c:l===L,ltr:1}))}}
+  return{title:'באיזו אות מתחילה המילה? 🅰️',big:w[1],cap:w[3],say:w[2],opts:shuf([...ls]).map(l=>({l,c:l===L,ltr:1}))}}
  if(k==='en3'){const w=P[ri(0,P.length-1)],o=shuf([w,...shuf(P.filter(z=>z!==w)).slice(0,3)]);return{title:'מה זה בעברית? 🌍',big:`<span dir="ltr">${w[2]}</span>`,say:w[2],opts:o.map(z=>({l:z[3],c:z===w}))}}
 }
 const QN={two:5,boss:10},QNAME0=1;
@@ -1069,11 +1082,11 @@ function nextQ(){
  if(Q.i>=Q.n){const n=payFor(Q.k);$('jarea').innerHTML='';$('jt').textContent='כל הכבוד! סיימת משמרת 🎉';earn(n);sndMagic();confetti(false);bubble(`הרווחת ${n} מטבעות! 🪙`);toast(`הרווחת ${n} מטבעות! 🪙`);
   setTimeout(()=>{$('jcards').hidden=false;$('jt').textContent='עוד עבודה? 💼'},1800);return}
  Q.i++;const q=Q.cur=makeQ(Q.k);
- $('jarea').innerHTML=`<div class="jq">${q.title}</div><div class="qbig">${q.big}${q.say?`<button class="spk" data-say="${q.say}" aria-label="להשמיע">🔊</button>`:''}</div>${q.extra||''}<div class="qopts">${q.opts.map((o,i)=>`<button class="qopt${o.ltr?' ltr':''}${o.emo?' emo':''}" data-i="${i}">${o.l}</button>`).join('')}</div><div class="jprog">תרגיל ${Q.i} מתוך ${Q.n}</div>`;
- if(q.say&&Q.k!=='en3')setTimeout(()=>speak(q.say),300);
+ $('jarea').innerHTML=`<div class="jq">${q.title}</div><div class="qwrap"><div class="qbig${String(q.big).startsWith('<')?'':' pic'}">${q.big}</div>${q.cap?`<div class="qcap">${q.cap}</div>`:''}${q.say?`<button class="spk" data-say="${q.say}" aria-label="להקשיב למילה"><span class="spi">🔊</span><span class="spt">להקשיב</span></button>`:''}</div>${q.extra||''}<div class="qopts">${q.opts.map((o,i)=>`<button class="qopt${o.ltr?' ltr':''}${o.emo?' emo':''}" data-i="${i}">${o.l}</button>`).join('')}</div><div class="jprog">תרגיל ${Q.i} מתוך ${Q.n}</div>`;
+ if(q.say&&Q.k!=='en3')setTimeout(()=>speak(q.say,document.querySelector('.spk')),500);
 }
 $('jarea').addEventListener('click',e=>{
- const sp=e.target.closest('.spk');if(sp){speak(sp.dataset.say);return}
+ const sp=e.target.closest('.spk');if(sp){speak(sp.dataset.say,sp);return}
  const o=e.target.closest('.qopt');if(!o||!Q||!Q.cur)return;const ok=Q.cur.opts[+o.dataset.i].c;
  if(ok){document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);o.classList.add('yes');sndMagic();toast(['נכון! 👏','מעולה! ⭐','וואו, בדיוק! 🎉','כל הכבוד! 💖'][ri(0,3)]);setTimeout(nextQ,900)}
  else{sndBoing();o.classList.remove('no');void o.offsetWidth;o.classList.add('no');toast('כמעט! נסי שוב 🙂')}
