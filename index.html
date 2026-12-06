@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1796553536">
+<meta name="build" content="1796554332">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -424,6 +424,46 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 #jobs:has(#jcards[hidden]) .agebar{display:none}
 #jback{display:block;margin:0 auto 10px;min-height:52px;font-size:20px}
 #jobs:has(#jcards:not([hidden])) #jback{display:none}
+
+/* ---------- fantasy town ---------- */
+#jobs{padding-top:84px}
+#jcards.town{position:relative;display:block!important;width:min(96vw,calc((100dvh - 230px)*1.3333));aspect-ratio:4/3;margin:0 auto;border-radius:34px;overflow:hidden;background:url(img/ic/town.svg) center/cover;box-shadow:0 16px 40px #0005,inset 0 0 0 5px #fff9}
+#jcards.town[hidden]{display:none!important}
+.jcard.bld{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:auto;padding:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:0;border-radius:20px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.jcard.bld[hidden]{display:none!important}
+.jcard.bld .ji{font-size:clamp(40px,9.5vw,92px);line-height:1;filter:drop-shadow(0 8px 5px #0005);animation:idl 4s ease-in-out infinite;position:relative}
+.jcard.bld .ji::after{content:"";position:absolute;left:50%;bottom:-6%;width:130%;height:22%;transform:translateX(-50%);background:radial-gradient(#0003,#0000 70%);z-index:-1}
+.jcard.bld h3{margin:0;font-family:"Secular One",sans-serif;font-weight:normal;font-size:clamp(11px,2.3vw,19px);line-height:1.1;background:linear-gradient(#fff,#ffe3f3);border:2px solid #ff9ad0;border-radius:14px;padding:2px 9px;color:#7a2a6a;box-shadow:0 4px 8px #0003;white-space:nowrap}
+.jcard.bld .pay2{margin-top:3px;font-size:clamp(10px,2vw,16px);padding:1px 9px;background:linear-gradient(#fff6c8,#ffd84a);border-radius:12px;color:#7a4a00;font-weight:700;box-shadow:0 3px 6px #0003}
+.jcard.bld:active{transform:translate(-50%,-50%) scale(.92)}
+.jcard.bld.hard h3{background:linear-gradient(#fff6c8,#ffd84a);border-color:#e0a000}
+.jcard.bld.big .ji{font-size:clamp(60px,14vw,138px);animation:idl 3s ease-in-out infinite,gl 2s ease-in-out infinite alternate}
+@keyframes gl{from{filter:drop-shadow(0 0 4px #ffd84a) drop-shadow(0 8px 5px #0005)}to{filter:drop-shadow(0 0 22px #ffd84a) drop-shadow(0 8px 5px #0005)}}
+.fx{position:absolute;font-style:normal;font-size:clamp(22px,4vw,38px);pointer-events:none;animation:fl 14s linear infinite}
+.fx.b1{left:-8%;top:18%}.fx.b2{left:-8%;top:40%;animation-delay:-7s;animation-duration:19s}.fx.b3{left:-8%;top:68%;animation-duration:11s;animation-delay:-3s}
+@keyframes fl{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(60cqw) translateY(-14px)}100%{transform:translateX(120cqw) translateY(0)}}
+#jcards.town{container-type:inline-size}
+@media (max-width:700px) and (orientation:portrait){
+ #jcards.town{aspect-ratio:3/4;width:min(96vw,calc((100dvh - 250px)*.75))}
+ .jcard.bld{left:var(--px);top:var(--py)}
+}
+
+@media (max-width:700px) and (orientation:portrait){
+ #jobs{padding-top:84px}#jt{font-size:20px;margin:2px 0}
+ .agebar{padding:4px 8px;gap:4px;font-size:15px;margin:2px auto 6px}.age{width:36px;height:36px;font-size:17px}
+ #jback{min-height:44px;font-size:17px;margin-bottom:6px}
+ .jcard.bld .ji{font-size:clamp(40px,12vw,60px)}.jcard.bld.big .ji{font-size:clamp(56px,17vw,84px)}
+ .jcard.bld h3{font-size:12px;padding:1px 7px}.jcard.bld .pay2{font-size:12px}
+}
+
+@media (max-height:520px) and (orientation:landscape){
+ #jobs{padding:58px 2vw 40px!important}#jt{display:none}
+ .agebar{padding:3px 8px;gap:4px;font-size:14px;margin:0 auto 6px}.age{width:32px;height:32px;font-size:15px}
+ #jcards.town{width:min(88vw,760px)!important;aspect-ratio:4/3}
+ .jcard.bld h3{font-size:12px;padding:1px 7px}.jcard.bld .pay2{font-size:12px}
+ .jcard.bld .ji{font-size:46px}.jcard.bld.big .ji{font-size:64px}
+}
+.jcard.bld .pay2{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -494,17 +534,18 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 <section class="scene off" id="jobs">
   <h1 class="jt" id="jt">עבודה בחנות 💼 בחרי עבודה ותרוויחי מטבעות</h1>
   <div class="agebar" id="agebar"></div>
-  <div class="jcards" id="jcards">
-    <button class="jcard" data-j="count"><div class="ji">🧮</div><h3>ספירת מלאי</h3><div>סופרים דאמלינגים במחסן</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
-    <button class="jcard" data-j="clean"><div class="ji">🧹</div><h3>ניקיון החנות</h3><div>מנקים את כל הלכלוך</div><span class="pay2">חנות נקייה = 3 🪙</span></button>
-    <button class="jcard" data-j="add"><div class="ji">➕</div><h3>חיבור</h3><div>מחברים בקופה</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
-    <button class="jcard" data-j="sub"><div class="ji">➖</div><h3>חיסור</h3><div>כמה נשאר על המדף?</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
-    <button class="jcard" data-j="mul" id="mulCard"><div class="ji">✖️</div><h3>כפל</h3><div>חבילות של דאמלינגים</div><span class="pay2">5 תרגילים = 6 🪙</span></button>
-    <button class="jcard" data-j="en1"><div class="ji">🔤</div><h3>מילים באנגלית</h3><div>איך אומרים באנגלית?</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
-    <button class="jcard" data-j="en2"><div class="ji">🅰️</div><h3>אותיות ABC</h3><div>אותיות וצלילים</div><span class="pay2">5 תרגילים = 5 🪙</span></button>
-    <button class="jcard hard" data-j="two"><div class="ji">🧠</div><h3>חשבון מורכב</h3><div>שני צעדים, בלי למהר</div><span class="pay2">5 תרגילים = 12 🪙</span></button>
-    <button class="jcard hard" data-j="boss"><div class="ji">👑</div><h3>אתגר המנהלת</h3><div>10 שאלות מכל הסוגים!</div><span class="pay2">10 תרגילים = 25 🪙</span></button>
-    <button class="jcard" data-j="en3" id="en3Card"><div class="ji">🌍</div><h3>תרגום</h3><div>מה זה בעברית?</div><span class="pay2">5 תרגילים = 6 🪙</span></button>
+  <div class="jcards town" id="jcards">
+    <button class="jcard bld big hard" data-j="boss" style="--x:50%;--y:22%;--px:50%;--py:15%"><div class="ji">🏰</div><h3>אתגר המנהלת</h3><span class="pay2">…</span></button>
+    <button class="jcard bld hard" data-j="two" style="--x:82%;--y:32%;--px:78%;--py:26%"><div class="ji">🗼</div><h3>חשבון מורכב</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="en3" id="en3Card" style="--x:18%;--y:32%;--px:22%;--py:26%"><div class="ji">⛵</div><h3>נמל התרגום</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="en1" style="--x:26%;--y:56%;--px:22%;--py:42%"><div class="ji">🏛️</div><h3>ספריית המילים</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="en2" style="--x:76%;--y:56%;--px:78%;--py:42%"><div class="ji">🌳</div><h3>גן האותיות</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="count" style="--x:50%;--y:55%;--px:22%;--py:58%"><div class="ji">🏭</div><h3>מחסן הדאמלינגים</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="clean" style="--x:14%;--y:80%;--px:78%;--py:58%"><div class="ji">🏡</div><h3>בית הניקיון</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="add" style="--x:38%;--y:80%;--px:22%;--py:74%"><div class="ji">🏪</div><h3>חנות החיבור</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="sub" style="--x:62%;--y:80%;--px:78%;--py:74%"><div class="ji">🏬</div><h3>חנות החיסור</h3><span class="pay2">…</span></button>
+    <button class="jcard bld " data-j="mul" id="mulCard" style="--x:86%;--y:80%;--px:50%;--py:90%"><div class="ji">🎪</div><h3>קרקס הכפל</h3><span class="pay2">…</span></button>
+    <i class="fx b1">🎈</i><i class="fx b2">🎈</i><i class="fx b3">🦋</i>
   </div>
   <button class="btn alt" id="jback">⬅️ לבחור עבודה אחרת</button>
   <div class="jarea" id="jarea"></div>
@@ -1031,7 +1072,7 @@ let AGE=+(localStorage.getItem('damlingAge')||0);const age=()=>AGE||6;
 const PAYT={count:a=>a<=5?6:8,clean:a=>6,add:a=>a<=5?6:a<=7?10:14,sub:a=>a<=5?6:a<=7?10:14,mul:a=>16,en1:a=>a<=5?6:a<=7?9:12,en2:a=>8,en3:a=>14,two:a=>25,boss:a=>60};
 const payFor=k=>PAYT[k](age());
 function drawAge(){
- document.querySelectorAll('.jcard').forEach(c=>{const k=c.dataset.j,sp=c.querySelector('.pay2');if(sp)sp.textContent=(k==='clean'?'חנות נקייה':k==='boss'?'10 תרגילים':'5 תרגילים')+` = ${payFor(k)} 🪙`});
+ document.querySelectorAll('.jcard').forEach(c=>{const k=c.dataset.j,sp=c.querySelector('.pay2');if(sp)sp.textContent=`${payFor(k)} 🪙`;c.title=(k==='clean'?'חנות נקייה':k==='boss'?'10 תרגילים':'5 תרגילים')});
  $('agebar').classList.toggle('ask',!AGE);
  $('agebar').innerHTML=`<span>${AGE?'בת כמה את? 🎂':'קודם: בת כמה את? 🎂'}</span>`+[4,5,6,7,8,9,10].map(n=>`<button class="age${n===AGE?' on':''}" data-a="${n}">${n}</button>`).join('');
  $('mulCard').hidden=age()<7;$('en3Card').hidden=age()<7;
