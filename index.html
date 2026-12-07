@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1796580669">
+<meta name="build" content="1796636928">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -578,6 +578,19 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 @keyframes bup{from{transform:translateY(0)}to{transform:translateY(-130%)}}
 .ordb{display:flex;gap:10px;justify-content:center;margin:8px 0;min-height:96px}.ordb img{width:clamp(70px,18vw,96px);filter:drop-shadow(0 5px 4px #0004)}.ordb .q{font-size:64px;width:96px;text-align:center}
 .wpal.hid{visibility:hidden}
+
+#cartfab{position:fixed;z-index:9000;inset-inline-start:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;align-items:center;gap:8px;padding:10px 20px;min-height:60px;border-radius:34px;background:linear-gradient(#ffe27a,#ffb41f);box-shadow:0 7px 0 #c9971a,0 12px 20px #0005;font-family:"Secular One",sans-serif;font-size:22px;color:#5a3a00;border:3px solid #fff}
+#cartfab[hidden]{display:none}#cartfab .cf1{font-size:32px}#cartfab #cfn{min-width:30px;height:30px;border-radius:50%;background:#e43d8f;color:#fff;display:grid;place-items:center;font-size:19px}
+#cartfab.over{background:linear-gradient(#ffb3b3,#ff6b6b);animation:gp .7s infinite alternate}
+#cs2{position:fixed;inset:0;z-index:99998;background:#2a104acc;display:grid;place-items:center;backdrop-filter:blur(5px);overflow:auto;padding:10px}
+.csc{width:min(94vw,640px);max-height:94vh;overflow:auto;padding:16px 14px 20px;border-radius:32px;background:linear-gradient(#fffdf6,#ffe9f6);box-shadow:0 20px 50px #0008,inset 0 0 0 6px #ffd0ea;text-align:center;font-family:"Secular One",sans-serif;color:#6a2a5a}
+.csc h2{margin:0 0 8px;font-size:30px;font-weight:400}.csl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.csi{position:relative;width:104px;padding:8px 6px;border-radius:20px;background:#fff;box-shadow:0 5px 0 #e0a0c8,0 8px 12px #0003}
+.csim{height:78px;display:grid;place-items:center}.csim img{max-width:100%;max-height:78px;object-fit:contain}.cspr{font-size:18px;margin:2px 0 4px}
+.csx{display:flex;flex-direction:column;align-items:center;width:100%;padding:4px 0;border-radius:14px;background:linear-gradient(#ff8a8a,#e24545);box-shadow:0 4px 0 #a02020;color:#fff;font-size:22px;line-height:1}.csx small{font-size:14px}
+.cst{margin:12px 0 6px;font-size:22px}.cst b{color:#c98a00}.csw{margin:6px 0;padding:8px 12px;border-radius:16px;background:#ffe3e3;color:#b02020;font-size:19px}
+.csb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}.csb .btn{min-height:56px;font-size:20px}.csb .btn[disabled]{opacity:.4;filter:grayscale(.6)}
+.csm{font-size:24px;margin:20px}
 .jcard.bld .pay2{white-space:nowrap}
 </style>
 </head>
@@ -610,6 +623,7 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
   </div>
 </section>
 
+<button id="cartfab" hidden><span class="cf1">🛒</span><span id="cfn"></span><span class="cf2">לעגלה</span></button>
 <section class="scene off" id="shelf">
   <div class="bd" style="background-image:url(img/shelf.jpg)"></div>
   <div class="stage">
@@ -821,7 +835,8 @@ document.querySelectorAll('.zone').forEach(z=>z.addEventListener('click',()=>dri
 const bought=[];   /* {pack,d} for a dumpling box, {sq} for a squishy */
 const rows=[33.2,58.4,84.6];   /* shelf lines in the photo, % from top */
 let shelfPg=0;
-function openShelf(mode,pg){pg=pg||0;shelfPg=pg;
+let shelfMode='pk';
+function openShelf(mode,pg){pg=pg||0;shelfPg=pg;shelfMode=mode;
  let k=0;
  if(mode==='pk'){
   $('racks').innerHTML=rows.map(y=>[0,1,2,3].map(c=>{const h=`<button class="pk" data-k="${k}" style="right:${84-c*22}%;top:${y}%" aria-label="קופסת הפתעה">${packImg(k)}<span class="tagp">${PK} 🪙</span></button>`;k++;return h}).join('')).join('');
@@ -839,7 +854,7 @@ function openShelf(mode,pg){pg=pg||0;shelfPg=pg;
  if(coins-need()<1)setTimeout(()=>noMoney(0),900);
 }
 const pager=(m,pg)=>`<button class="pgb" data-go="${m}:${pg?0:1}">${pg?'➡️ חזרה':'עוד ⬅️'}</button>`;
-function updateCart(){$('cnt').textContent=bought.length||'';$('pay').classList.toggle('on',bought.length>0)}
+function updateCart(){try{updateFab()}catch(e){}$('cnt').textContent=bought.length||'';$('pay').classList.toggle('on',bought.length>0)}
 $('racks').addEventListener('click',e=>{
  const pgb=e.target.closest('.pgb');if(pgb){const[m,n]=pgb.dataset.go.split(':');sndPop();openShelf(m,+n);return}
  const b=e.target.closest('.pk,.sq');if(!b||b.classList.contains('gone'))return;
@@ -1360,6 +1375,29 @@ $('jarea').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(
  else if(w==='pop'){b.remove();tone(900+ri(0,500),.1,'square',.12);const n=document.querySelectorAll('.bln').length;$('bl').textContent=n;if(!n)setTimeout(()=>funDone(FJ.pay,'כל הבלונים התפוצצו! 🎈'),400)}
  else if(w==='ord'){ordTap(b.dataset.i)}
 });
+
+
+/* ---------- cart sheet: always reachable, remove items, go to till ---------- */
+const itemOf=b=>b.sq?b.sq:b.cd?b.cd:null;
+function updateFab(){const f=$('cartfab');if(!f)return;const act=document.querySelector('.scene:not(.off)'),id=act&&act.id;const on=bought.length>0&&(id==='store'||id==='shelf'||id==='till');f.hidden=!on;$('cfn').textContent=bought.length;f.classList.toggle('over',need()>coins)}
+function openCartSheet(){
+ let o=document.getElementById('cs2');if(o)o.remove();
+ const over=need()>coins,miss=need()-coins;
+ const d=document.createElement('div');d.id='cs2';
+ d.innerHTML=`<div class="csc"><h2>🛒 העגלה שלך</h2>${bought.length?`<div class="csl">${bought.map((b,i)=>{const it=itemOf(b);return `<div class="csi"><div class="csim">${it?`<img src="${it.img}" alt="">`:packImg(b.pack)}</div><div class="cspr">${b.price} 🪙</div><button class="csx" data-i="${i}" aria-label="להוריד מהעגלה">✖<small>להוריד</small></button></div>`}).join('')}</div>`:`<p class="csm">העגלה ריקה 🙂</p>`}<div class="cst">סך הכל: <b>${need()} 🪙</b> · יש לך: <b>${coins} 🪙</b></div>${over?`<div class="csw">חסרות ${miss} 🪙. אפשר להוריד משהו מהעגלה ✖ או ללכת לעבוד 💼</div>`:''}<div class="csb"><button class="btn go2 csgo" ${(over||!bought.length)?'disabled':''}>💰 לקופה</button><button class="btn alt csw2">💼 לעבוד</button><button class="btn alt csk">🛍️ להמשיך לקנות</button></div></div>`;
+ document.body.appendChild(d);
+ d.addEventListener('click',e=>{
+  const x=e.target.closest('.csx');if(x){const b=bought.splice(+x.dataset.i,1)[0];sndPop();
+   /* put the item back on its shelf if the shelf is open */
+   save();updateCart();updateFab();openCartSheet();return}
+  if(e.target.closest('.csgo')){d.remove();openTill();return}
+  if(e.target.closest('.csw2')){d.remove();openJobs();return}
+  if(e.target.closest('.csk')||e.target===d){d.remove();if(document.querySelector('.scene:not(.off)').id==='till')backToStore();else if(document.querySelector('.scene:not(.off)').id==='shelf')openShelf(typeof shelfMode==='string'?shelfMode:'pk',shelfPg)}});
+}
+$('cartfab').addEventListener('click',()=>{sndPop();openCartSheet()});
+$('cart').addEventListener('click',()=>{if(!busy){if(bought.length)openCartSheet();else toast('העגלה ריקה. לחצי על אזור כדי לקנות! 🛒')}});
+$('mini').addEventListener('click',()=>{sndPop();openCartSheet()});
+setInterval(updateFab,600);
 
 /* ---------- back to the store ---------- */
 function backToStore(){
