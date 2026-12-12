@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1797078244">
+<meta name="build" content="1797078901">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -1326,7 +1326,7 @@ $('jarea').addEventListener('click',e=>{
  const qh=e.target.closest('.qhear');if(qh&&Q&&Q.cur){const cb=()=>{if(Q&&Q.cur&&Q.cur.say){const sb=document.querySelector('.spk');sb&&speak(Q.cur.say,sb)}};Q.cur.hk?playSeq(Q.cur.hk,cb,qh):sayHe(Q.cur.hear||'',cb,qh);return}
  const qs=e.target.closest('.qsp');if(qs){document.querySelectorAll('.qsp.sel').forEach(b=>b.classList.remove('sel'));qs.classList.add('sel');document.querySelectorAll('.qo2').forEach(d=>d.classList.remove('sel'));qs.parentNode.classList.add('sel');speak(qs.dataset.s,qs);return}
  const cdb=e.target.closest('.cd');if(cdb){wkMove(cdb);return}
- const fb=e.target.closest('.fbtn');if(fb){const r=FAILRETRY;if(fb.dataset.f==='retry'&&r){sndPop();r()}else{sndPop();toTown('עבודה אחרת? 💼')}return}
+ const fb=e.target.closest('.fbtn[data-f]');if(fb){const r=FAILRETRY;if(fb.dataset.f==='retry'&&r){sndPop();r()}else{sndPop();toTown('עבודה אחרת? 💼')}return}
  const o=e.target.closest('.qopt');if(!o||!Q||!Q.cur)return;const ok=Q.cur.opts[+o.dataset.i].c;
  if(ok){document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);o.classList.add('yes');sndMagic();toast(['נכון! 👏','מעולה! ⭐','וואו, בדיוק! 🎉','כל הכבוד! 💖'][ri(0,3)]);playSeq(['p_ok'+ri(1,4)]);setTimeout(nextQ,1300)}
  else{sndBoing();o.classList.remove('no');void o.offsetWidth;o.classList.add('no');o.disabled=true;o.classList.add('wrong');if(!loseHeart(()=>startQuiz(Q.k))){toast('כמעט! נסי שוב 🙂');playSeq(['p_retry'])}}
