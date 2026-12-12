@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1797087424">
+<meta name="build" content="1797093345">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -671,6 +671,9 @@ button.tbb:active{transform:translateY(5px)}button.tbb:active i{box-shadow:0 3px
 .dbagb{display:block;margin:0 auto}.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:4px}.steps span{padding:4px 12px;border-radius:14px;background:#fff;font-family:"Secular One",sans-serif;font-size:15px;color:#a06a90;box-shadow:inset 0 0 0 2px #ffd0ea}.steps .on{background:#e43d8f;color:#fff}.steps .dn{background:#c8f0d8;color:#1e7a4a}
 .jcard.bld .pay2{white-space:nowrap}
 
+
+.sq.cdy{width:15%}
+@media (max-width:700px){.sq.cdy{width:19%}}
 /* ===== polish layer: calmer hierarchy, glass bars, smooth transitions ===== */
 :root{--ease:cubic-bezier(.22,1,.36,1);--glass:#ffffffcc;--r:22px}
 .scene{transition:opacity .45s var(--ease),transform .55s var(--ease),filter .45s}
@@ -958,7 +961,7 @@ function openShelf(mode,pg){pg=pg||0;shelfPg=pg;shelfMode=mode;
   bubble('קופסאות הפתעה סגורות! לחצי כדי לשים בעגלה 🛒');
  }else if(mode==='cd'){
   const lay=[[0,1,2],[3,4,5],[6,7]];
-  $('racks').innerHTML=lay.map((r,ri)=>r.map((i0,c)=>{const i=i0+pg*8;return `<button class="sq cd" data-c="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%;z-index:${9-ri}" aria-label="${candy[i].n}"><img src="${candy[i].img}" alt=""><span class="tagp">${candy[i].n} · ${candy[i].price}🪙</span></button>`}).join('')).join('')+pager(mode,pg);
+  $('racks').innerHTML=lay.map((r,ri)=>r.map((i0,c)=>{const i=i0+pg*8;return `<button class="sq cdy" data-c="${i}" style="right:${(r.length===3?78:66)-c*27}%;top:${rows[ri]}%;z-index:${9-ri}" aria-label="${candy[i].n}"><img src="${candy[i].img}" alt=""><span class="tagp">${candy[i].n} · ${candy[i].price}🪙</span></button>`}).join('')).join('')+pager(mode,pg);
   bubble('איזה ממתק תרצי? 🍭 לחצי כדי לשים בעגלה');
  }else{
   const off=mode==='dl'?8:pg?16:0,lay=[[0,1,2],[3,4,5],[6,7]];
