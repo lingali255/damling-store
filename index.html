@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1797080350">
+<meta name="build" content="1797080531">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -670,6 +670,29 @@ button.tbb:active{transform:translateY(5px)}button.tbb:active i{box-shadow:0 3px
 .dprev{width:min(66vw,300px);margin:6px auto}.dsvg{width:100%;display:block;filter:drop-shadow(0 8px 8px #0004);touch-action:none}.dstage{touch-action:none;width:min(78vw,340px)}
 .dbagb{display:block;margin:0 auto}.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:4px}.steps span{padding:4px 12px;border-radius:14px;background:#fff;font-family:"Secular One",sans-serif;font-size:15px;color:#a06a90;box-shadow:inset 0 0 0 2px #ffd0ea}.steps .on{background:#e43d8f;color:#fff}.steps .dn{background:#c8f0d8;color:#1e7a4a}
 .jcard.bld .pay2{white-space:nowrap}
+
+/* ===== polish layer: calmer hierarchy, glass bars, smooth transitions ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--glass:#ffffffcc;--r:22px}
+.scene{transition:opacity .45s var(--ease),transform .55s var(--ease),filter .45s}
+.scene.off{transform:translateY(14px) scale(.985);filter:blur(4px)}
+.top{background:linear-gradient(#ffffffb8,#ffffff00);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top::before{display:none}
+.logo{letter-spacing:.3px;color:#c5187a;text-shadow:0 2px 0 #fff,0 4px 10px #fff8}
+.bubble{background:var(--glass);backdrop-filter:blur(10px);border:1.5px solid #ffffffd0;font-weight:600;color:#4a2a63}
+.btn{border-radius:28px;letter-spacing:.2px;transition:transform .18s var(--ease),box-shadow .18s var(--ease),filter .18s}
+.btn:hover{filter:brightness(1.05)}
+.btn.alt{background:linear-gradient(#9ad8ff,#3a9fd8)}
+button,.slot,.jcard,.fun,.tt,.tpk{transition:transform .18s var(--ease),box-shadow .18s var(--ease),opacity .2s}
+.slot.have:active,.fun:active,.tpk:active,.tt:active{transform:scale(.95)}
+.fun,.slot{border-radius:var(--r)}
+.jt{letter-spacing:.2px;color:#4a2a63;text-shadow:0 2px 0 #fff}
+.tsay,.agebub{box-shadow:0 8px 20px #6b3a8622}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.fun,.slot.have,.tpk,.tt{animation:rise .5s var(--ease) both}
+.fun:nth-child(2),.slot:nth-child(2){animation-delay:.05s}.fun:nth-child(3),.slot:nth-child(3){animation-delay:.1s}.fun:nth-child(4),.slot:nth-child(4){animation-delay:.15s}.fun:nth-child(5){animation-delay:.2s}
+.desk,.failbox,.tbtable,.tb-bar{animation:rise .5s var(--ease) both}
+@media (max-width:700px){.top{gap:6px}.bubble{font-size:15px;padding:7px 12px;border-radius:18px}.btn{font-size:20px;padding:10px 20px;min-height:52px}.tsay{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
