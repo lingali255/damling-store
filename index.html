@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1797078901">
+<meta name="build" content="1797079149">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -1343,7 +1343,7 @@ function updateTill(){try{settle()}catch(e){}const tp=$('tillp'),ts=$('tillsm');
 setInterval(updateTill,4000);
 function funDone(n,msg){stopVO();$('jarea').innerHTML='';$('jt').textContent=msg||'כל הכבוד! 🎉';earn(n);sndMagic();confetti(false);bubble(`הרווחת ${n} מטבעות! 🪙`);toast(`הרווחת ${n} מטבעות! 🪙`);setTimeout(()=>{toTown('עוד עבודה? 💼');updateTill()},2000)}
 const palD=()=>all.filter(d=>!d.rare&&!d.glit).slice(0,12);
-function fw(html){$('jarea').innerHTML=`<div class="desk fwk"><div class="reward"><span>🪙</span>${FJ.pay}</div>${html}</div>`}
+function fw(html){const _sy=window.scrollY;$('jarea').innerHTML=`<div class="desk fwk"><div class="reward"><span>🪙</span>${FJ.pay}</div>${html}</div>`;window.scrollTo(0,_sy)}
 let FJ=null;
 function startFun(k){FJ={k,pay:payFor(k),step:0,n:0};$('jt').textContent='';({wdum:dsgJob,wcan:wCan,cup:cakeJob,bal:balJob,ord:ordJob})[k]()}
 /* dumpling workshop */
@@ -1492,7 +1492,7 @@ function dsgUI(){const D=DS,st=D.step;
   ${D.fill==='beads'?`<div class="cbar"><span>גודל:</span>${[['s','קטנים'],['m','בינוניים'],['l','גדולים']].map(([k,n])=>`<button class="ctab${D.size===k?' on':''}" data-x="size" data-k="${k}">${n}</button>`).join('')}</div>`:''}
   <div class="cbar"><span>צבעים (עד 3):</span>${multi.map(c=>`<button class="sw${D.cols.includes(c)?' on':''}" data-x="col" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
   <div class="failbtns"><button class="fbtn sm" data-x="mix"><span>🎲</span>הפתעה</button><button class="fbtn sm ok" data-x="next"><span>➡️</span>הלאה</button></div>`)}
- else if(st===2){D.knot=0;fw(`${stepbar}<div class="jq">לחצי על השקית 3 פעמים כדי לסגור ולעטוף אותה 🎀</div><button class="dbagb" data-x="tie"><div class="dprev" id="dtie">${bagSVG(D)}</div></button><div class="wbar"><i id="wb"></i></div>`)}
+ else if(st===2){D.knot=0;fw(`${stepbar}<div class="jq">גררי את האצבע על השקית מצד לצד כדי לסגור ולקשור אותה 🎀</div><div class="dbagb" id="dbag" style="touch-action:none;user-select:none;position:relative;margin:0 auto;width:min(70vw,320px)"><div class="dprev" id="dtie" style="transform-origin:50% 85%">${bagSVG(D)}</div><div id="dribbon" style="position:absolute;left:50%;top:38%;height:16px;width:0;transform:translateX(-50%);border-radius:10px;background:linear-gradient(#ff9ad0,#e43d8f);box-shadow:0 3px 0 #a8205f;pointer-events:none;transition:width .08s"></div></div><div class="jcnt" style="text-align:center;font-size:40px">👆↔️👆</div>`)}
  else if(st===3){const tints=['#bfe3ff','#ffc2e0','#d9c2ff','#c2ffd9','#fff0a8','#ffd2a8','#ffffff','#ffb3b3'];
   fw(`${stepbar}<div class="jq">עצבי את הדאמלינג שלך! 🎨</div><div class="dprev dstage" id="dstage">${dumplingSVG(D,true)}</div>
   <div class="cbar"><span>צבע הגוף:</span>${tints.map(c=>`<button class="sw${D.tint===c?' on':''}" data-x="tint" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
@@ -1522,7 +1522,6 @@ $('jarea').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(
   if(x==='col'){const c=b.dataset.c,i=DS.cols.indexOf(c);if(i>=0){if(DS.cols.length>1)DS.cols.splice(i,1)}else{DS.cols.push(c);if(DS.cols.length>3)DS.cols.shift()}sndPop();dsgUI();return}
   if(x==='mix'){DS.fill=['beads','sand','glit','slime'][ri(0,3)];DS.size=['s','m','l'][ri(0,2)];DS.cols=shuf(PALC.slice(0,11)).slice(0,ri(1,3));DS.seed=ri(1,99999);sndMagic();dsgUI();return}
   if(x==='next'){sndPop();DS.step=2;dsgUI();return}
-  if(x==='tie'){DS.knot++;sndPop();b.classList.remove('sq');void b.offsetWidth;b.classList.add('sq');$('wb').style.width=DS.knot*33.4+'%';if(DS.knot>=3){tone(880,.2,'triangle',.15);setTimeout(()=>{DS.step=3;dsgUI()},450)}return}
   if(x==='tint'){DS.tint=b.dataset.c;sndPop();dsgUI();return}
   if(x==='spark'){DS.spark=+b.dataset.k;sndPop();dsgUI();return}
   if(x==='face'){DS.face=+b.dataset.k;sndPop();dsgUI();return}
@@ -1534,6 +1533,13 @@ $('jarea').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(
   if(x==='dagain'){dsgJob();return}
  }});
 $('jarea').addEventListener('pointerdown',e=>{
+ if(DS&&FJ&&FJ.k==='wdum'&&DS.step===2&&e.target.closest('#dbag')){e.preventDefault();let lx=e.clientX,ly=e.clientY,acc=0,done=false,lastS=0;
+  const mv=ev=>{if(done)return;acc+=Math.hypot(ev.clientX-lx,ev.clientY-ly);lx=ev.clientX;ly=ev.clientY;const p=Math.min(1,acc/700);
+   const rb=$('dribbon'),bg=$('dtie');if(!rb||!bg)return;rb.style.width=(p*70)+'%';bg.style.transform=`scale(${1-.12*p},${1+.04*p})`;
+   if(acc-lastS>90){lastS=acc;sndPop()}
+   if(p>=1){done=true;tone(880,.2,'triangle',.15);sndMagic();window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);setTimeout(()=>{DS.step=3;dsgUI()},400)}};
+  const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up)};
+  window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);return}
  if(CK&&FJ&&FJ.k==='cup'&&e.target.closest('#cstage')){cakePlace(e);return}
  if(DS&&FJ&&FJ.k==='wdum'&&DS.step===3&&e.target.closest('#dsvg')){const sv=$('dsvg'),r=sv.getBoundingClientRect();const pt=ev=>[((ev.clientX-r.left)/r.width*300).toFixed(1),((ev.clientY-r.top)/r.height*280).toFixed(1)];
   if(DS.tool==='stk'){const [x,y]=pt(e);DS.st.push({t:DS.stk,x:+x,y:+y,r:ri(-20,20)});sndPop();dsgRefresh()}
