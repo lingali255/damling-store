@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1797079381">
+<meta name="build" content="1797079958">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -81,6 +81,39 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .tt.used{opacity:.4}
 .pshake{animation:pshk .5s}@keyframes pshk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .pit.fly{transition:transform .8s ease-in-out}
+
+/* 3D trade table (Pixar-style board) */
+#trade{background:#8a5a2b}
+#trade::before{background:radial-gradient(ellipse at 50% 30%,#d9a066,#8a5a2b 70%),repeating-linear-gradient(90deg,#0000 0 70px,#0002 70px 72px)!important;filter:none!important}
+.tscene{perspective:1500px;padding:4px 0 10px}
+.tb3{position:relative;max-width:560px;margin:0 auto;background:linear-gradient(#fff,#fffaf0);border-radius:26px;padding:10px 12px 12px;transform:rotateX(6deg);transform-origin:50% 100%;box-shadow:0 2px 0 #fff inset,0 26px 0 -8px #d8c7a6,0 44px 40px #0007;border:3px solid #f0e0c0}
+.tb-name{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Secular One",sans-serif;font-size:clamp(34px,8vw,54px);line-height:1;color:#7a4a1c;text-shadow:0 3px 0 #fff,0 6px 8px #0003;padding:2px 0}
+.tb-name .dd{width:clamp(34px,8vw,52px);filter:drop-shadow(0 4px 4px #0004);animation:tbfl 2.6s ease-in-out infinite}.tb-name .dd:last-child{animation-delay:-1.3s}
+.tb-name .kidp{width:clamp(38px,9vw,56px)}
+@keyframes tbfl{50%{transform:translateY(-5px) rotate(4deg)}}
+.tb-bar{position:relative;margin:8px 0;border:4px solid #f0c890;border-radius:22px;background:linear-gradient(#fffdf6,#fff3de);box-shadow:inset 0 0 0 3px #fff,0 6px 12px #0002;padding:22px 8px 8px}
+.tb-bar>em{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(#fff6e0,#f6dfb0);border:3px solid #2a1d33;border-radius:10px;padding:0 14px;font:normal 17px "Secular One",sans-serif;color:#2a1d33;white-space:nowrap}
+.tb-btns{display:flex;justify-content:space-around;align-items:flex-end}
+.tbb{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:"Secular One",sans-serif;font-size:18px;color:#2a1d33;transition:transform .12s}
+.tbb i{width:clamp(62px,17vw,84px);height:clamp(62px,17vw,84px);border-radius:50%;display:flex;align-items:center;justify-content:center;border:4px solid #2a1d33;position:relative;overflow:hidden;box-shadow:0 8px 0 #2a1d33aa,0 14px 14px #0004}
+.tbb i::after{content:"";position:absolute;top:5%;left:12%;width:60%;height:38%;border-radius:50%;background:linear-gradient(#fff9,#fff0)}
+.tbb svg{width:62%;height:62%;position:relative;z-index:1}
+.tbb.y i{background:radial-gradient(circle at 35% 30%,#8ef0a8,#1e9a4a)}.tbb.p i{background:radial-gradient(circle at 35% 30%,#8cc8ff,#2468d8)}.tbb.n i{background:radial-gradient(circle at 35% 30%,#ff9a9a,#d8334f)}
+button.tbb:active{transform:translateY(5px)}button.tbb:active i{box-shadow:0 3px 0 #2a1d33aa,0 6px 8px #0004}
+.tbb.dim{opacity:.4;filter:grayscale(.4)}
+.tbb.glow i{animation:tbg .9s ease-in-out 2;box-shadow:0 0 0 6px #ffd84a,0 0 30px 10px #ffd84a,0 8px 0 #2a1d33aa}
+@keyframes tbg{50%{transform:scale(1.18)}}
+.tbtable{position:relative;margin:10px 0;border:4px solid #2a1d33;border-radius:22px;background:linear-gradient(#fffdf8,#fbf1dd);box-shadow:inset 0 0 0 4px #fff,inset 0 -14px 24px #f0d9a855,0 8px 16px #0003;padding:20px 8px 8px}
+.tbtable>h4{position:absolute;top:-16px;left:50%;transform:translateX(-50%);margin:0;background:#fffdf8;padding:0 14px;font:normal clamp(20px,5vw,28px) "Secular One",sans-serif;color:#2a1d33;white-space:nowrap}
+.tbh{position:relative;min-height:128px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-content:center;padding:6px}
+.tbh.tbtop{border-bottom:4px dashed #2a1d33;padding-bottom:12px}
+.tbh .lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:normal clamp(20px,5.2vw,30px) "Secular One",sans-serif;color:#b9b2a6;pointer-events:none;text-align:center}
+.tbh .pit{position:relative;z-index:1;animation:pitin .45s cubic-bezier(.3,1.6,.5,1),tbfl 3.4s 0.5s ease-in-out infinite}
+.tbh .pit img{filter:drop-shadow(0 6px 5px #0003)}
+.tb-dec{position:absolute;pointer-events:none;filter:drop-shadow(0 4px 4px #0003)}
+.tb-st{position:absolute;color:#ffc933;font-size:22px;pointer-events:none;animation:tbtw 2s ease-in-out infinite}
+@keyframes tbtw{50%{transform:scale(1.5) rotate(20deg);opacity:.5}}
+.tb-me{margin-top:2px}
 /* trades */
 #trade{background:#2a1d33;overflow:auto;padding:84px max(2vw,10px) 110px;text-align:center;color:var(--ink)}
 #trade::before{content:"";position:fixed;inset:0;background:linear-gradient(#ffffffb0,#ffd9efd0),url(img/store2.jpg) center/cover;filter:blur(3px);z-index:-1}
@@ -1213,26 +1246,38 @@ function tItem(k,cls,data){const d=byK[k];return `<div class="pit${d.rare?' rare
 function tPickScreen(){T=null;$('tsub').textContent='עם מי מחליפים? 🔄';
  const sh=[...friends].sort(()=>Math.random()-.5).slice(0,3);
  $('tboard').innerHTML=`<div class="tpick">${sh.map(f=>`<button class="tpk" data-f="${friends.indexOf(f)}"><div class="kidp">${kidSVG(f[0])}</div>${esc(f[1])}</button>`).join('')}</div>`}
+const TI={y:'<svg viewBox="0 0 40 40"><path d="M8 21l8 8 17-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>',p:'<svg viewBox="0 0 40 40"><path d="M20 6v28M6 20h28" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>',n:'<svg viewBox="0 0 40 40"><path d="M8 8l24 24M32 8L8 32" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>'};
+function tBar(me,dim,glow){const B=(c,l,d)=>{const tag=me?'button':'div';return `<${tag} class="tbb ${c}${d?' dim':''}${glow===c?' glow':''}" ${me?`data-s="${{y:'ok',p:'plus',n:'no'}[c]}" aria-label="${l}"`:''}><i>${TI[c]}</i>${l}</${tag}>`};
+ return `<div class="tb-bar"><em>סרגל פעולות</em><div class="tb-btns">${B('y','אישור',dim.y)}${B('p','תוסיף',dim.p)}${B('n','ביטול',dim.n)}</div></div>`}
 function tDraw(){const f=T.f;
- const mine=T.mine.map((k,i)=>tItem(k,'',`data-m="${i}"`)).join('')||'<div class="pempty">👇</div>';
- const th=T.theirs.map(k=>tItem(k)).join('')||'<div class="pempty">🤔</div>';
+ const mine=T.mine.map((k,i)=>tItem(k,'',`data-m="${i}"`)).join('');
+ const th=T.theirs.map(k=>tItem(k)).join('');
  const owned=Object.keys(album).filter(k=>album[k]>0&&byK[k]&&!byK[k].candy);
  const left=k=>album[k]-T.mine.filter(x=>x===k).length;
+ const dd=['img/d/pink_g.webp','img/d/blue.webp','img/d/mint.webp','img/d/pink.webp'];
+ const D=(src,st)=>`<img class="tb-dec" src="${src}" style="${st}" alt="">`,S=(x,y,dl)=>`<span class="tb-st" style="left:${x}%;top:${y}%;animation-delay:${dl}s">✦</span>`;
  $('tboard').innerHTML=`<div class="tsay" id="tsay">${esc(T.say)}</div>
- <div class="paper" id="paper">${T.fok?'<div class="pfok">✓</div>':''}<div class="pgrid">
-  <div class="pside"><h3>אני ✋</h3><div class="pslots">${mine}</div></div><div class="pmid"></div>
-  <div class="pside"><h3><span class="kidp">${kidSVG(f[0])}</span>${esc(f[1])}</h3><div class="pslots">${th}</div></div></div>
-  <div class="psigns"><button class="psg p${T.theirs.length&&!T.fok?'':' dim'}" data-s="plus" aria-label="עוד">+</button><button class="psg y${T.theirs.length?'':' dim'}" data-s="ok" aria-label="מסכימה">✓</button><button class="psg n" data-s="no" aria-label="ביטול">✗</button></div></div>
- <div class="ttray"><b>הדאמלינגים שלי — לחצי כדי לשים על הדף</b><div class="tti">${owned.length?owned.map(k=>`<button class="tt${left(k)<1?' used':''}" data-k="${k}"><img src="${byK[k].img}" alt=""><i>${left(k)}</i></button>`).join(''):'<span>עוד אין לך מה להחליף. קני קופסאות! 🛒</span>'}</div></div>
+ <div class="tscene"><div class="tb3" id="paper">
+  ${D('img/base.webp','width:70px;right:-26px;top:90px;transform:rotate(8deg)')}${D('img/base.webp','width:70px;left:-26px;bottom:100px;transform:rotate(-8deg)')}${D('img/d/blue.webp','width:46px;left:-14px;top:230px')}${D('img/d/pink_g.webp','width:46px;right:-14px;top:360px')}
+  ${S(6,8,0)}${S(92,22,.6)}${S(4,48,1.1)}${S(94,70,.3)}${S(10,92,.9)}
+  <div class="tb-name"><img class="dd" src="${dd[0]}" alt=""><span class="kidp">${kidSVG(f[0])}</span>${esc(f[1])}<img class="dd" src="${dd[1]}" alt=""></div>
+  ${tBar(false,{y:!T.fok,p:!T.theirs.length,n:true},T.fglow)}
+  <div class="tbtable"><h4>שולחן ההחלפות</h4>
+   <div class="tbh tbtop">${th||''}${th?'':`<div class="lab">ההצעה של ${esc(f[1])}</div>`}</div>
+   <div class="tbh">${mine||''}${mine?'':'<div class="lab">ההצעה שלי</div>'}</div></div>
+  ${tBar(true,{y:!T.theirs.length,p:!T.theirs.length||T.fok,n:false})}
+  <div class="tb-name tb-me"><img class="dd" src="${dd[2]}" alt="">אני<img class="dd" src="${dd[3]}" alt=""></div>
+ </div></div>
+ <div class="ttray"><b>הדאמלינגים שלי — לחצי כדי לשים על השולחן</b><div class="tti">${owned.length?owned.map(k=>`<button class="tt${left(k)<1?' used':''}" data-k="${k}"><img src="${byK[k].img}" alt=""><i>${left(k)}</i></button>`).join(''):'<span>עוד אין לך מה להחליף. קני קופסאות! 🛒</span>'}</div></div>
  <div class="btnrow"><button class="btn alt" id="tother">חברה אחרת 👭</button></div>`}
 function tOpen(fi){const f=friends[fi];T={f,mine:[],theirs:[],plus:0,fok:false,busy:false,say:'שימי על הדף מה שאת רוצה להחליף 😊'};$('tsub').textContent='הדף שלנו: '+f[1];tDraw()}
-function tCounter(){if(!T||!T.mine.length)return;const V=tsum(T.mine);T.busy=true;T.theirs=[];T.fok=false;T.say='חושבת... 🤔';tDraw();
- setTimeout(()=>{if(!T)return;const k=tPickFor(Math.max(1,Math.round(V*.5)));T.theirs=[k];T.busy=false;T.fok=tsum(T.theirs)>=V;T.say=T.fok?'מסכימה! 💖 לחצי ✓':'אולי עוד קצת? לחצי + כדי לבקש עוד';sndPop();tDraw()},900)}
+function tCounter(){if(!T||!T.mine.length)return;const V=tsum(T.mine);T.busy=true;T.theirs=[];T.fok=false;T.fglow=null;T.say='חושבת... 🤔';tDraw();
+ setTimeout(()=>{if(!T)return;const k=tPickFor(Math.max(1,Math.round(V*.5)));T.theirs=[k];T.busy=false;T.fok=tsum(T.theirs)>=V;T.fglow=T.fok?'y':'p';T.say=T.fok?'מסכימה! 💖 לחצי ✓':'אולי עוד קצת? לחצי + כדי לבקש עוד';sndPop();tDraw()},900)}
 function tDone(){const gain=T.theirs.slice(),give=T.mine.slice();T.busy=true;sndMagic();
- const A=document.querySelectorAll('#paper .pside:first-child .pit'),B=document.querySelectorAll('#paper .pside:last-child .pit');
- const mid=document.querySelector('#paper .pmid').getBoundingClientRect().left;
- A.forEach(e=>{const r=e.getBoundingClientRect();e.classList.add('fly');e.style.transform=`translateX(${-(r.left-mid)-r.width-40}px) rotate(8deg)`});
- B.forEach(e=>{const r=e.getBoundingClientRect();e.classList.add('fly');e.style.transform=`translateX(${mid-r.left+40}px) rotate(-8deg)`});
+ const A=document.querySelectorAll('#paper .tbh:not(.tbtop) .pit'),B=document.querySelectorAll('#paper .tbh.tbtop .pit');
+ const dy=(document.querySelector('#paper .tbh:not(.tbtop)').getBoundingClientRect().top-document.querySelector('#paper .tbh.tbtop').getBoundingClientRect().top);
+ A.forEach(e=>{e.classList.add('fly');e.style.animation='none';e.style.transform=`translateY(${-dy}px) rotate(8deg) scale(.9)`});
+ B.forEach(e=>{e.classList.add('fly');e.style.animation='none';e.style.transform=`translateY(${dy}px) rotate(-8deg) scale(.9)`});
  give.forEach(k=>{album[k]--});gain.forEach(k=>{album[k]=(album[k]||0)+1});save();
  if(gain.some(k=>byK[k].rare))confetti(true);else confetti(false);
  T.say='איזה כיף! תודה 💖';tSay(T.say);
@@ -1249,9 +1294,9 @@ $('tboard').addEventListener('click',e=>{
  if(!T.mine.length||!T.theirs.length){sndBoing();return}
  const V=tsum(T.mine);
  if(a==='plus'){if(T.fok){sndBoing();return}T.plus++;const need=V-tsum(T.theirs);
-  if(T.plus>3||T.theirs.length>=4){T.fok=true;T.say='טוב, מסכימה! 💖 לחצי ✓'}
-  else{T.theirs.push(tPickFor(Math.max(1,need)));T.fok=tsum(T.theirs)>=V;T.say=T.fok?'עכשיו מסכימה! 💖 לחצי ✓':'הוספתי! מה דעתך?'}
-  sndPop();tDraw();return}
+  if(T.plus>3||T.theirs.length>=4){T.fok=true;T.fglow='y';T.say='טוב, מסכימה! 💖 לחצי ✓'}
+  else{T.theirs.push(tPickFor(Math.max(1,need)));T.fok=tsum(T.theirs)>=V;T.fglow=T.fok?'y':'p';T.say=T.fok?'עכשיו מסכימה! 💖 לחצי ✓':'הוספתי! מה דעתך?'}
+  sndPop();tDraw();T.fglow=null;return}
  if(a==='ok'){if(!T.fok){sndBoing();T.say='עוד לא מסכימה 🥺 לחצי + כדי לבקש עוד';tSay(T.say);document.getElementById('paper').classList.remove('pshake');void document.getElementById('paper').offsetWidth;document.getElementById('paper').classList.add('pshake');return}tDone()}
 });
 
