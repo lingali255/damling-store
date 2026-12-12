@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1797080531">
+<meta name="build" content="1797087424">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -693,9 +693,22 @@ button,.slot,.jcard,.fun,.tt,.tpk{transition:transform .18s var(--ease),box-shad
 .desk,.failbox,.tbtable,.tb-bar{animation:rise .5s var(--ease) both}
 @media (max-width:700px){.top{gap:6px}.bubble{font-size:15px;padding:7px 12px;border-radius:18px}.btn{font-size:20px;padding:10px 20px;min-height:52px}.tsay{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== fantasy 3D world behind the glass UI ===== */
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity .6s;pointer-events:none;background:linear-gradient(#8fd3ff 0%,#d9c2ff 45%,#ffd2ea 80%,#ffe9c8)}
+#world.ready{opacity:1}
+.scene{z-index:1}
+#jobs,#album,#trade{background:transparent!important}
+#jobs:has(#jcards[hidden]){background:transparent!important}
+#trade::before{display:none!important}
+#jobs .desk,#jobs .jq,#album .grid,.ttray,.tsay{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#album .grid,#album .sub{background:#ffffffa8;border-radius:28px}
+.ttray{background:#ffffffb8!important}
+#ageov{background:#ffffff00!important}
 </style>
 </head>
 <body>
+<canvas id="world" aria-hidden="true"></canvas>
 <div id="who"></div>
 <div class="loading" id="loading"><div>טוען את החנות... <span id="pct">0%</span></div></div>
 <div class="top">
@@ -1722,5 +1735,7 @@ $('again').addEventListener('click',backToStore);
 try{const cur=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/name="build" content="(\d+)"/);if(m&&m[1]!==cur&&!sessionStorage.getItem('upd'+m[1])){sessionStorage.setItem('upd'+m[1],'1');location.reload()}}).catch(()=>{})}catch(e){}
 }
 </script>
+<script type="module" src="lib/world.js"></script>
+<script>(function(){const f=n=>{const o=window[n];if(typeof o==="function")window[n]=function(){try{window.dispatchEvent(new CustomEvent("amy",{detail:n==="sndMagic"||n==="earn"?"happy":n==="sndBoing"?"sad":"pop"}))}catch(e){}return o.apply(this,arguments)}};["sndMagic","earn","sndBoing"].forEach(f)})()</script>
 </body>
 </html>
