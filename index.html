@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1796636928">
+<meta name="build" content="1797078244">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>חנות הדאמלינג של איימי</title>
@@ -591,6 +591,18 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .cst{margin:12px 0 6px;font-size:22px}.cst b{color:#c98a00}.csw{margin:6px 0;padding:8px 12px;border-radius:16px;background:#ffe3e3;color:#b02020;font-size:19px}
 .csb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}.csb .btn{min-height:56px;font-size:20px}.csb .btn[disabled]{opacity:.4;filter:grayscale(.6)}
 .csm{font-size:24px;margin:20px}
+
+.cstage{position:relative;width:min(92%,560px);margin:6px auto;aspect-ratio:4/3;border-radius:26px;background:linear-gradient(#fff7e8,#ffe6c4);box-shadow:inset 0 0 0 4px #fff,0 6px 14px #0003;touch-action:none;user-select:none;overflow:hidden}
+.cakesvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cit{position:absolute;inset:0;pointer-events:none}
+.ci{position:absolute;transform:translate(-50%,-60%) rotate(var(--r));font-style:normal;font-size:clamp(30px,7vw,46px);line-height:1;z-index:var(--z);filter:drop-shadow(0 3px 2px #0004)}.ci svg{width:clamp(34px,7.5vw,52px);display:block}
+.cbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:6px 0;font-family:"Secular One",sans-serif;color:#6a2a5a;font-size:17px}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 6px #0004}.sw.on{outline:4px solid #e43d8f;transform:scale(1.15)}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
+.ctab{padding:8px 14px;min-height:44px;border-radius:22px;background:linear-gradient(#fff,#ffeaf6);box-shadow:0 5px 0 #e0a0c8;font-family:"Secular One",sans-serif;font-size:17px;color:#7a2a6a}.ctab.on{background:linear-gradient(#ff9ad0,#e43d8f);color:#fff;box-shadow:0 5px 0 #a8205f}
+.wc.tp.on{outline:4px solid #e43d8f;transform:scale(1.08)}.wc.tp svg{width:100%}
+.fbtn.sm{min-width:100px;min-height:64px;font-size:20px;padding:6px 16px}.fbtn.sm span{font-size:26px}.fbtn.ok{background:linear-gradient(#9af0b6,#25a85a);box-shadow:0 8px 0 #17773c,0 12px 20px #0004}
+.dprev{width:min(66vw,300px);margin:6px auto}.dsvg{width:100%;display:block;filter:drop-shadow(0 8px 8px #0004);touch-action:none}.dstage{touch-action:none;width:min(78vw,340px)}
+.dbagb{display:block;margin:0 auto}.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:4px}.steps span{padding:4px 12px;border-radius:14px;background:#fff;font-family:"Secular One",sans-serif;font-size:15px;color:#a06a90;box-shadow:inset 0 0 0 2px #ffd0ea}.steps .on{background:#e43d8f;color:#fff}.steps .dn{background:#c8f0d8;color:#1e7a4a}
 .jcard.bld .pay2{white-space:nowrap}
 </style>
 </head>
@@ -677,9 +689,9 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
     <i class="fx b1">🎈</i><i class="fx b2">🎈</i><i class="fx b3">🦋</i>
   </div>
   <div class="funrow" id="funrow"><div class="funhd">🎨 עבודות כיפיות וסדנה</div><div class="funtiles">
-   <button class="fun" data-j="wdum"><i>🥟</i><b>סדנת דאמלינג</b><small>כל מכירה: 10 🪙</small><span class="pay3">…</span></button>
+   <button class="fun" data-j="wdum"><i>🥟</i><b>סדנת עיצוב דאמלינג</b><small>כל מכירה: 20 🪙</small><span class="pay3">…</span></button>
    <button class="fun" data-j="wcan"><i>🍬</i><b>סדנת ממתקים</b><small>כל מכירה: 6 🪙</small><span class="pay3">…</span></button>
-   <button class="fun" data-j="cup"><i>🧁</i><b>קישוט עוגיות</b><small>&nbsp;</small><span class="pay3">…</span></button>
+   <button class="fun" data-j="cup"><i>🧁</i><b>סדנת עוגות</b><small>כל מכירה: 14 🪙</small><span class="pay3">…</span></button>
    <button class="fun" data-j="bal"><i>🎈</i><b>פיצוץ בלונים</b><small>&nbsp;</small><span class="pay3">…</span></button>
    <button class="fun" data-j="ord"><i>🛎️</i><b>הזמנות הלקוחות</b><small>זיכרון</small><span class="pay3">…</span></button>
    <button class="fun till" id="till"><i>💰</i><b>קופת המכירות</b><small id="tillsm">…</small><span class="pay3" id="tillp">0 🪙</span></button>
@@ -922,7 +934,7 @@ function showSave(){const b=$('savep');b.textContent=saveMode==='cloud'?'☁️ 
 showSave();
 try{if(!window.claude&&navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 $('savep').addEventListener('click',()=>toast(saveMode==='cloud'?'הכל נשמר בחשבון Claude שלכן ☁️':saveMode==='local'?(window.claude?'נשמר רק בדפדפן הזה. כדי שזה יישמר תמיד, התחברו ל-Claude 🙂':'הכל נשמר באייפד הזה 📱'):'הדפדפן הזה לא שומר. פתחו בספארי 🙂'));
-let shop={d:0,c:0,t:Date.now(),p:0};
+let shop={d:0,c:0,e:0,k:0,t:Date.now(),p:0};
 let boxDone=false,dbDoc=null,writing=false,again=false,touched=false;
 function save(){touched=true;st=snap();if(st.cur>=boxes.length)st.boxes=[];
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
@@ -934,7 +946,7 @@ function apply(o,full){
  const a=o.album||{};for(const k in a)if(byK[k]&&(full?true:+a[k]>(album[k]||0)))album[k]=+a[k];
  if(o.gift)gift=true;
  if(!full)return;
- if(o.shop&&typeof o.shop==='object'){shop={d:Math.max(0,+o.shop.d|0),c:Math.max(0,+o.shop.c|0),t:+o.shop.t||Date.now(),p:Math.max(0,+o.shop.p|0)}}if(typeof o.coins==='number'&&o.coins>=0)coins=Math.floor(o.coins);if(typeof o.sinceGold==='number')sinceGold=o.sinceGold;updatePurse();
+ if(o.shop&&typeof o.shop==='object'){shop={d:Math.max(0,+o.shop.d|0),c:Math.max(0,+o.shop.c|0),e:Math.max(0,+o.shop.e|0),k:Math.max(0,+o.shop.k|0),t:+o.shop.t||Date.now(),p:Math.max(0,+o.shop.p|0)}}if(typeof o.coins==='number'&&o.coins>=0)coins=Math.floor(o.coins);if(typeof o.sinceGold==='number')sinceGold=o.sinceGold;updatePurse();
  bought.length=0;for(const x of (o.cart||[]).slice(0,6)){const b=unpack(x);if(b)bought.push(b)}
  boxes=(o.boxes||[]).map(unpack).filter(Boolean);cur=Math.min(+o.cur||0,boxes.length);boxDone=false;
  if(cur>=boxes.length){boxes=[];cur=0}
@@ -1215,7 +1227,7 @@ $('jarea').addEventListener('click',e=>{
 
 /* ---------- age + math + English jobs ---------- */
 let AGE=+(localStorage.getItem('damlingAge')||0);const age=()=>AGE||6;
-const PAYT={count:a=>a<=5?10:12,clean:a=>8,add:a=>a<=5?10:a<=7?16:22,sub:a=>a<=5?10:a<=7?16:22,mul:a=>26,en1:a=>a<=5?10:a<=7?15:20,en2:a=>12,en3:a=>22,two:a=>40,boss:a=>100,cup:a=>12,bal:a=>10,ord:a=>20,wdum:a=>6,wcan:a=>4};
+const PAYT={count:a=>a<=5?10:12,clean:a=>8,add:a=>a<=5?10:a<=7?16:22,sub:a=>a<=5?10:a<=7?16:22,mul:a=>26,en1:a=>a<=5?10:a<=7?15:20,en2:a=>12,en3:a=>22,two:a=>40,boss:a=>100,cup:a=>12,bal:a=>10,ord:a=>20,wdum:a=>15,wcan:a=>4};
 const payFor=k=>PAYT[k](age());
 function drawAge(){
  document.querySelectorAll('.jcard').forEach(c=>{const k=c.dataset.j,sp=c.querySelector('.pay2');if(sp)sp.textContent=`${payFor(k)} 🪙`;c.title=(k==='clean'?'חנות נקייה':k==='boss'?'10 תרגילים':'5 תרגילים')});
@@ -1323,16 +1335,17 @@ $('jarea').addEventListener('click',e=>{
 
 /* ---------- fun jobs + workshop ---------- */
 const SELL_MS=30000,PRICE_D=10,PRICE_C=6;
-function settle(){const now=Date.now();if(shop.d+shop.c<=0){shop.t=now;return}let n=Math.floor((now-shop.t)/SELL_MS);if(n<=0)return;shop.t+=n*SELL_MS;
- while(n-->0&&shop.d+shop.c>0){if(shop.d>0&&(shop.d>=shop.c)){shop.d--;shop.p+=PRICE_D}else{shop.c--;shop.p+=PRICE_C}}if(shop.d+shop.c<=0)shop.t=now;save()}
+const SELLP={d:10,c:6,e:20,k:14};
+function settle(){const now=Date.now();const stock=()=>shop.d+shop.c+shop.e+shop.k;if(stock()<=0){shop.t=now;return}let n=Math.floor((now-shop.t)/SELL_MS);if(n<=0)return;shop.t+=n*SELL_MS;
+ while(n-->0&&stock()>0){let bk='d',bc=-1;for(const k of ['e','k','d','c'])if(shop[k]>bc){bc=shop[k];bk=k}shop[bk]--;shop.p+=SELLP[bk]}if(stock()<=0)shop.t=now;save()}
 window.__shop=()=>shop;
-function updateTill(){try{settle()}catch(e){}const tp=$('tillp'),ts=$('tillsm');if(!tp)return;tp.textContent=`${shop.p} 🪙`;ts.textContent=shop.d+shop.c>0?`בדרך למכירה: ${shop.d}🥟 ${shop.c}🍬`:'אין מלאי למכירה';$('till').classList.toggle('full',shop.p>0)}
+function updateTill(){try{settle()}catch(e){}const tp=$('tillp'),ts=$('tillsm');if(!tp)return;tp.textContent=`${shop.p} 🪙`;ts.textContent=shop.d+shop.c+shop.e+shop.k>0?`למכירה: ${shop.e}🌟 ${shop.k}🎂 ${shop.d}🥟 ${shop.c}🍬`:'אין מלאי למכירה';$('till').classList.toggle('full',shop.p>0)}
 setInterval(updateTill,4000);
 function funDone(n,msg){stopVO();$('jarea').innerHTML='';$('jt').textContent=msg||'כל הכבוד! 🎉';earn(n);sndMagic();confetti(false);bubble(`הרווחת ${n} מטבעות! 🪙`);toast(`הרווחת ${n} מטבעות! 🪙`);setTimeout(()=>{toTown('עוד עבודה? 💼');updateTill()},2000)}
 const palD=()=>all.filter(d=>!d.rare&&!d.glit).slice(0,12);
 function fw(html){$('jarea').innerHTML=`<div class="desk fwk"><div class="reward"><span>🪙</span>${FJ.pay}</div>${html}</div>`}
 let FJ=null;
-function startFun(k){FJ={k,pay:payFor(k),step:0,n:0};$('jt').textContent='';({wdum:wDum,wcan:wCan,cup:cupJob,bal:balJob,ord:ordJob})[k]()}
+function startFun(k){FJ={k,pay:payFor(k),step:0,n:0};$('jt').textContent='';({wdum:dsgJob,wcan:wCan,cup:cakeJob,bal:balJob,ord:ordJob})[k]()}
 /* dumpling workshop */
 function wDum(){FJ.step=1;const pal=shuf(palD()).slice(0,6);FJ.pal=pal;
  fw(`<div class="jq">1️⃣ בחרי צבע לדאמלינג</div><div class="wpal">${pal.map(d=>`<button class="wc" data-w="pick" data-i="${d.k}"><img src="${d.img}" alt=""></button>`).join('')}</div>`)}
@@ -1361,7 +1374,7 @@ function ordRound(){FJ.n++;if(FJ.n>5){funDone(FJ.pay,'כל ההזמנות נמס
  const id=FJ.n;setTimeout(()=>{if(!FJ||FJ.k!=='ord'||FJ.n!==id)return;const o=$('ordb');if(!o)return;o.innerHTML='<span class="q">❓</span><span class="q">❓</span><span class="q">❓</span>';$('opal').classList.remove('hid');const jq=document.querySelector('.fwk .jq');if(jq)jq.textContent='עכשיו תכיני את ההזמנה לפי הסדר 👆'},2800+FJ.n*150)}
 function ordTap(k){const need=FJ.order[FJ.got.length];if(need.k===k){FJ.got.push(byK[k]);sndPop();const o=$('ordb');o.innerHTML=FJ.order.map((d,i)=>i<FJ.got.length?`<img src="${d.img}" alt="">`:'<span class="q">❓</span>').join('');if(FJ.got.length===3){sndMagic();toast('הזמנה מוכנה! 👏');setTimeout(ordRound,900)}}
  else{sndBoing();FJ.got=[];const o=$('ordb');if(o)o.innerHTML=FJ.order.map(d=>`<img src="${d.img}" alt="">`).join('');if(!loseHeart(()=>{startLives('ord');FJ.n=0;ordRound()})){const id=FJ.n;toast('נסי שוב! תסתכלי טוב 🙂');setTimeout(()=>{const o2=$('ordb');if(o2&&FJ.n===id)o2.innerHTML='<span class="q">❓</span><span class="q">❓</span><span class="q">❓</span>'},1800)}}}
-$('funrow').addEventListener('click',e=>{const f=e.target.closest('.fun');if(!f)return;sndPop();if(f.id==='till'){settle();if(shop.p>0){const n=shop.p;shop.p=0;earn(n);save();updateTill();confetti(false);toast(`הלקוחות קנו! קיבלת ${n} מטבעות 🪙`)}else toast(shop.d+shop.c>0?'עוד מעט יגיעו לקוחות... ⏳':'עשי דאמלינגים או ממתקים בסדנה כדי למכור! 🥟');return}
+$('funrow').addEventListener('click',e=>{const f=e.target.closest('.fun');if(!f)return;sndPop();if(f.id==='till'){settle();if(shop.p>0){const n=shop.p;shop.p=0;earn(n);save();updateTill();confetti(false);toast(`הלקוחות קנו! קיבלת ${n} מטבעות 🪙`)}else toast(shop.d+shop.c+shop.e+shop.k>0?'עוד מעט יגיעו לקוחות... ⏳':'עשי דאמלינגים או ממתקים בסדנה כדי למכור! 🥟');return}
  $('jcards').hidden=true;startFun(f.dataset.j)});
 $('jarea').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||!FJ)return;const w=b.dataset.w;
  if(w==='pick'){sndPop();wDumStep2(b.dataset.i)}
@@ -1398,6 +1411,134 @@ $('cartfab').addEventListener('click',()=>{sndPop();openCartSheet()});
 $('cart').addEventListener('click',()=>{if(!busy){if(bought.length)openCartSheet();else toast('העגלה ריקה. לחצי על אזור כדי לקנות! 🛒')}});
 $('mini').addEventListener('click',()=>{sndPop();openCartSheet()});
 setInterval(updateFab,600);
+
+
+/* ---------- real workshops: cake studio + dumpling designer ---------- */
+const mul32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const PALC=['#ff4d8d','#ff9ad0','#ffb300','#ffe27a','#3ccf5a','#7ae0a8','#4aa8ff','#9bd8ff','#b46cff','#ff7a3d','#ffffff','#8a5a3a'];
+/* cake studio */
+let CK=null;
+const TOPS={
+ cand:['🍬','🍭','🍩','🧁','🍮','🍡','🥮','🍥'],
+ choc:['🍫','🍪','🥜','🌰','☕','🍯','🥧','🎂'],
+ fruit:['🍓','🍒','🍑','🍌','🍇','🍊','🥝','🫐','🍉','🍍'],
+ deco:['⭐','🌈','💖','🦋','🌸','🎀','✨','👑','🦄','🔔'],
+};
+const dollop=c=>`<svg viewBox="0 0 60 56"><path d="M30 3 C25 12 14 12 12 24 C4 28 6 40 14 42 C10 52 50 52 46 42 C54 40 56 28 48 24 C46 12 35 12 30 3Z" fill="${c}"/><path d="M30 3 C27 9 20 11 16 20" stroke="#fff8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 30 C26 36 34 36 42 30" stroke="#0002" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const sprinkles=()=>{const r=mul32(ri(1,9999));return `<svg viewBox="0 0 60 60">${Array.from({length:10},()=>{const x=r()*52+4,y=r()*52+4,a=r()*180,c=PALC[Math.floor(r()*10)];return `<rect x="${x-5}" y="${y-1.6}" width="10" height="3.2" rx="1.6" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`}).join('')}</svg>`};
+function cakeBase(){const sp=CK.sponge,fr=CK.frost;return `<svg class="cakesvg" viewBox="0 0 400 300"><ellipse cx="200" cy="268" rx="190" ry="26" fill="#0002"/><ellipse cx="200" cy="255" rx="185" ry="30" fill="#fff"/><ellipse cx="200" cy="250" rx="175" ry="24" fill="#f3e6d0"/>
+ <path d="M60 175 V235 C60 262 340 262 340 235 V175Z" fill="${sp}"/><path d="M60 175 V235 C60 262 340 262 340 235 V175" fill="none" stroke="#0002" stroke-width="2"/><path d="M60 205 C150 225 250 225 340 205" stroke="#fff9" stroke-width="10" fill="none"/>
+ <path d="M70 120 V175 C70 200 330 200 330 175 V120Z" fill="${sp}"/><path d="M70 120 V175 C70 200 330 200 330 175 V120" fill="none" stroke="#0002" stroke-width="2"/>
+ <ellipse cx="200" cy="120" rx="130" ry="34" fill="${fr}"/><path d="M70 120 C70 150 90 168 105 150 C115 178 135 178 140 150 C150 172 170 172 178 150 C190 180 215 180 222 150 C232 172 252 172 260 150 C272 176 292 170 296 148 C312 164 330 150 330 120 C330 100 70 100 70 120Z" fill="${fr}"/>
+ <ellipse cx="200" cy="116" rx="130" ry="32" fill="none" stroke="#fff7" stroke-width="5"/></svg>`}
+function cakeJob(){CK={sponge:'#e8b27a',frost:'#ff9ad0',tab:'cand',sel:'🍬',items:[],n:0};cakeUI()}
+function cakeUI(){
+ const tabs=[['cand','🍬 סוכריות'],['choc','🍫 שוקולד'],['cream','🍦 קרמים'],['fruit','🍓 פירות'],['deco','✨ קישוטים'],['spr','🌈 סוכריות צבעוניות']];
+ let pal='';
+ if(CK.tab==='cream')pal=PALC.slice(0,10).map(c=>`<button class="wc tp${CK.sel==='D'+c?' on':''}" data-x="top" data-t="D${c}">${dollop(c)}</button>`).join('');
+ else if(CK.tab==='spr')pal=`<button class="wc tp${CK.sel==='SPR'?' on':''}" data-x="top" data-t="SPR">${sprinkles()}</button>`;
+ else pal=TOPS[CK.tab].map(t=>`<button class="wc tp${CK.sel===t?' on':''}" data-x="top" data-t="${t}">${t}</button>`).join('');
+ const prev=$('cstage');const keep=prev?prev.innerHTML:null;
+ fw(`<div class="jq">🎂 הסדנה שלך! קשטי את העוגה איך שבא לך</div>
+ <div class="cbar"><span>עוגה:</span>${['#e8b27a','#8a5a3a','#ffe27a','#ff9ad0','#9bd8ff'].map(c=>`<button class="sw${CK.sponge===c?' on':''}" data-x="sponge" data-c="${c}" style="background:${c}"></button>`).join('')}<span>קרם:</span>${['#ff9ad0','#ffffff','#8a5a3a','#9bd8ff','#b6f0b6','#ffe27a','#d9b3ff'].map(c=>`<button class="sw${CK.frost===c?' on':''}" data-x="frost" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+ <div class="cstage" id="cstage">${cakeBase()}<div class="cit" id="cit"></div></div>
+ <div class="ctabs">${tabs.map(([k,n])=>`<button class="ctab${CK.tab===k?' on':''}" data-x="tab" data-k="${k}">${n}</button>`).join('')}</div>
+ <div class="wpal tops">${pal}</div>
+ <div class="failbtns"><button class="fbtn sm" data-x="undo"><span>↩️</span>בטלי</button><button class="fbtn sm" data-x="clear"><span>🗑️</span>נקי</button><button class="fbtn sm ok" data-x="cdone"><span>✅</span>סיימתי!</button></div>`);
+ cakeRedraw()}
+function cakeRedraw(){const c=$('cit');if(!c)return;c.innerHTML=CK.items.map((it,i)=>`<i class="ci" style="left:${it.x}%;top:${it.y}%;--r:${it.r}deg;--z:${it.z||1}">${it.t[0]==='D'?dollop(it.t.slice(1)):it.t==='SPR'?sprinkles():it.t}</i>`).join('')}
+function cakePlace(e){const st=$('cstage');if(!st)return;const r=st.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;if(y<8||y>88)return;CK.items.push({t:CK.sel,x:+x.toFixed(1),y:+y.toFixed(1),r:ri(-18,18),z:Math.round(y)});if(CK.items.length>80)CK.items.shift();sndPop();cakeRedraw()}
+function cakeDone(){if(CK.items.length<3){toast('שימי עוד כמה קישוטים על העוגה 🍓');return}shop.k++;shop.t=shop.d+shop.c+shop.e+shop.k===1?Date.now():shop.t;earn(FJ.pay);save();updateTill();sndMagic();confetti(false);
+ fw(`<div class="jq">איזו עוגה מושלמת! 😍 היא עברה לחנות למכירה</div><div class="cstage fin">${cakeBase()}<div class="cit">${CK.items.map(it=>`<i class="ci" style="left:${it.x}%;top:${it.y}%;--r:${it.r}deg;--z:${it.z||1}">${it.t[0]==='D'?dollop(it.t.slice(1)):it.t==='SPR'?sprinkles():it.t}</i>`).join('')}</div></div><div class="wsell">מכרו בחנות: <b>14 🪙</b> לכל עוגה שנמכרת!</div><div class="failbtns"><button class="fbtn" data-x="cagain"><span>🎂</span>עוד עוגה</button><button class="fbtn" data-f="other"><span>🏙️</span>חזרה לעיר</button></div>`)}
+/* dumpling designer */
+let DS=null;
+function dsgJob(){DS={step:1,fill:'beads',cols:['#4aa8ff'],size:'m',seed:ri(1,99999),tint:'#bfe3ff',spark:2,face:0,tool:'stk',stk:'⭐',pen:'#ff4d8d',st:[],paths:[],knot:0};dsgUI()}
+function dumplingSVG(D,interactive){const R=mul32(D.seed);const tint=D.tint;let fill='';
+ const clip='bodyclip';const bead=(c,r)=>`<circle cx="${40+R()*220}" cy="${75+R()*170}" r="${r}" fill="${c}"/><circle cx="${40+R()*220}" cy="${75+R()*170}" r="${r}" fill="${c}"/>`;
+ const sz={s:5,m:9,l:15}[D.size];
+ if(D.fill==='beads'){for(let i=0;i<(D.size==='s'?160:D.size==='m'?70:28);i++){const c=D.cols[i%D.cols.length],x=40+R()*220,y=75+R()*170,r=sz*(.8+R()*.4);fill+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".92"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.28}" fill="#fff" opacity=".7"/>`}}
+ else if(D.fill==='sand'){for(let i=0;i<420;i++){const c=D.cols[i%D.cols.length];fill+=`<circle cx="${40+R()*220}" cy="${75+R()*170}" r="${1.2+R()*1.6}" fill="${c}"/>`}}
+ else if(D.fill==='glit'){for(let i=0;i<70;i++){const c=D.cols[i%D.cols.length],x=40+R()*220,y=75+R()*170,r=3+R()*6;fill+=`<path d="M${x} ${y-r} L${x+r*.3} ${y-r*.3} L${x+r} ${y} L${x+r*.3} ${y+r*.3} L${x} ${y+r} L${x-r*.3} ${y+r*.3} L${x-r} ${y} L${x-r*.3} ${y-r*.3}Z" fill="${c}"/>`}}
+ else{for(let i=0;i<16;i++){const c=D.cols[i%D.cols.length],x=40+R()*220,y=75+R()*170,r=18+R()*26;fill+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="${c}" opacity=".6"/>`}}
+ let sp='';const ns=[0,6,14,26][D.spark];for(let i=0;i<ns;i++){const x=45+R()*210,y=85+R()*150,r=3+R()*5;sp+=`<path d="M${x} ${y-r*1.6} L${x+r*.4} ${y-r*.4} L${x+r*1.6} ${y} L${x+r*.4} ${y+r*.4} L${x} ${y+r*1.6} L${x-r*.4} ${y+r*.4} L${x-r*1.6} ${y} L${x-r*.4} ${y-r*.4}Z" fill="#fff" opacity=".95"/>`}
+ const faces=[`<ellipse cx="112" cy="170" rx="14" ry="18" fill="#1a1030"/><ellipse cx="188" cy="170" rx="14" ry="18" fill="#1a1030"/><circle cx="107" cy="163" r="5" fill="#fff"/><circle cx="183" cy="163" r="5" fill="#fff"/><path d="M135 198 Q150 214 165 198" stroke="#1a1030" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  `<path d="M98 172 Q112 156 126 172" stroke="#1a1030" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M174 172 Q188 156 202 172" stroke="#1a1030" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M130 192 Q150 220 170 192Z" fill="#c0305a"/>`,
+  `<circle cx="112" cy="170" r="17" fill="#1a1030"/><circle cx="188" cy="170" r="17" fill="#1a1030"/><circle cx="106" cy="163" r="6" fill="#fff"/><circle cx="182" cy="163" r="6" fill="#fff"/><circle cx="116" cy="178" r="3" fill="#fff"/><circle cx="192" cy="178" r="3" fill="#fff"/><ellipse cx="150" cy="200" rx="9" ry="7" fill="#c0305a"/>`];
+ const stk=D.st.map(s=>`<text x="${s.x}" y="${s.y}" font-size="38" text-anchor="middle" dominant-baseline="central" transform="rotate(${s.r} ${s.x} ${s.y})">${s.t}</text>`).join('');
+ const paths=D.paths.map(p=>`<polyline points="${p.pts}" fill="none" stroke="${p.c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+ return `<svg class="dsvg" viewBox="0 0 300 280" ${interactive?'id="dsvg"':''}><defs><clipPath id="bodyclip"><path d="M40 205 C20 125 90 72 150 80 C210 72 280 125 260 205 C250 252 50 252 40 205Z"/></clipPath><radialGradient id="bg" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="${tint}" stop-opacity=".75"/><stop offset="1" stop-color="${tint}" stop-opacity=".95"/></radialGradient></defs>
+ <ellipse cx="150" cy="258" rx="120" ry="14" fill="#0003"/>
+ <path d="M40 205 C20 125 90 72 150 80 C210 72 280 125 260 205 C250 252 50 252 40 205Z" fill="${tint}" opacity=".5"/>
+ <g clip-path="url(#bodyclip)">${fill}</g>
+ <path d="M40 205 C20 125 90 72 150 80 C210 72 280 125 260 205 C250 252 50 252 40 205Z" fill="url(#bg)" stroke="#ffffff99" stroke-width="3"/>
+ <path d="M120 82 C108 52 138 28 150 22 C162 28 192 52 180 82 Z" fill="${tint}" stroke="#ffffffaa" stroke-width="3"/><path d="M128 78 Q150 66 172 78 M126 62 Q150 50 176 62" stroke="#fff9" stroke-width="3" fill="none"/>
+ <ellipse cx="100" cy="115" rx="34" ry="16" fill="#fff" opacity=".35" transform="rotate(-28 100 115)"/>
+ ${faces[D.face]}<ellipse cx="86" cy="195" rx="16" ry="10" fill="#ff7aa8" opacity=".7"/><ellipse cx="214" cy="195" rx="16" ry="10" fill="#ff7aa8" opacity=".7"/>
+ <g>${sp}</g>${stk}${paths}</svg>`}
+function bagSVG(D){const R=mul32(D.seed);let c='';const sz={s:5,m:9,l:15}[D.size];
+ const cnt=D.fill==='beads'?(D.size==='s'?120:D.size==='m'?55:22):D.fill==='sand'?320:D.fill==='glit'?50:14;
+ for(let i=0;i<cnt;i++){const col=D.cols[i%D.cols.length],x=50+R()*200,y=100+R()*150;
+  if(D.fill==='beads')c+=`<circle cx="${x}" cy="${y}" r="${sz}" fill="${col}"/><circle cx="${x-sz*.3}" cy="${y-sz*.35}" r="${sz*.28}" fill="#fff" opacity=".7"/>`;
+  else if(D.fill==='sand')c+=`<circle cx="${x}" cy="${y}" r="${1.4+R()*1.6}" fill="${col}"/>`;
+  else if(D.fill==='glit'){const r=3+R()*6;c+=`<path d="M${x} ${y-r} L${x+r*.3} ${y-r*.3} L${x+r} ${y} L${x+r*.3} ${y+r*.3} L${x} ${y+r} L${x-r*.3} ${y+r*.3} L${x-r} ${y} L${x-r*.3} ${y-r*.3}Z" fill="${col}"/>`}
+  else{const r=16+R()*22;c+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="${col}" opacity=".6"/>`}}
+ return `<svg class="dsvg bag" viewBox="0 0 300 280"><path d="M60 62 H240 L262 230 C264 258 36 258 38 230Z" fill="#ffffff55" stroke="#ffffffcc" stroke-width="4"/><clipPath id="bagc"><path d="M60 62 H240 L262 230 C264 258 36 258 38 230Z"/></clipPath><g clip-path="url(#bagc)">${c}</g><rect x="56" y="48" width="188" height="16" rx="8" fill="#ffffffdd" stroke="#e0a0c8" stroke-width="3"/><path d="M80 130 Q96 112 118 128" stroke="#fff" stroke-width="6" fill="none" opacity=".7" stroke-linecap="round"/></svg>`}
+const FILLS=[['beads','🔵 כדורים'],['sand','🏖️ חול'],['glit','✨ נצנצים'],['slime','🫧 סליים']];
+function dsgUI(){const D=DS,st=D.step;
+ const stepbar=`<div class="steps">${['שקית','סוגרים','עיצוב','מוכן'].map((n,i)=>`<span class="${i+1===st?'on':i+1<st?'dn':''}">${i+1}. ${n}</span>`).join('')}</div>`;
+ if(st===1){const multi=PALC.slice(0,11);
+  fw(`${stepbar}<div class="jq">מה שמים בתוך השקית?</div><div class="dprev">${bagSVG(D)}</div>
+  <div class="ctabs">${FILLS.map(([k,n])=>`<button class="ctab${D.fill===k?' on':''}" data-x="fill" data-k="${k}">${n}</button>`).join('')}</div>
+  ${D.fill==='beads'?`<div class="cbar"><span>גודל:</span>${[['s','קטנים'],['m','בינוניים'],['l','גדולים']].map(([k,n])=>`<button class="ctab${D.size===k?' on':''}" data-x="size" data-k="${k}">${n}</button>`).join('')}</div>`:''}
+  <div class="cbar"><span>צבעים (עד 3):</span>${multi.map(c=>`<button class="sw${D.cols.includes(c)?' on':''}" data-x="col" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+  <div class="failbtns"><button class="fbtn sm" data-x="mix"><span>🎲</span>הפתעה</button><button class="fbtn sm ok" data-x="next"><span>➡️</span>הלאה</button></div>`)}
+ else if(st===2){D.knot=0;fw(`${stepbar}<div class="jq">לחצי על השקית 3 פעמים כדי לסגור ולעטוף אותה 🎀</div><button class="dbagb" data-x="tie"><div class="dprev" id="dtie">${bagSVG(D)}</div></button><div class="wbar"><i id="wb"></i></div>`)}
+ else if(st===3){const tints=['#bfe3ff','#ffc2e0','#d9c2ff','#c2ffd9','#fff0a8','#ffd2a8','#ffffff','#ffb3b3'];
+  fw(`${stepbar}<div class="jq">עצבי את הדאמלינג שלך! 🎨</div><div class="dprev dstage" id="dstage">${dumplingSVG(D,true)}</div>
+  <div class="cbar"><span>צבע הגוף:</span>${tints.map(c=>`<button class="sw${D.tint===c?' on':''}" data-x="tint" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+  <div class="cbar"><span>נצנצים:</span>${[0,1,2,3].map(n=>`<button class="ctab${D.spark===n?' on':''}" data-x="spark" data-k="${n}">${n?'✨'.repeat(n):'בלי'}</button>`).join('')}<span>פנים:</span>${[0,1,2].map(n=>`<button class="ctab${D.face===n?' on':''}" data-x="face" data-k="${n}">${['😊','😆','🥰'][n]}</button>`).join('')}</div>
+  <div class="ctabs"><button class="ctab${D.tool==='stk'?' on':''}" data-x="tool" data-k="stk">⭐ מדבקות</button><button class="ctab${D.tool==='pen'?' on':''}" data-x="tool" data-k="pen">✏️ ציור</button></div>
+  ${D.tool==='stk'?`<div class="wpal tops">${['⭐','🌈','💖','🦋','🌸','🍓','🌙','🦄','🎀','🐱'].map(t=>`<button class="wc tp${D.stk===t?' on':''}" data-x="stk" data-t="${t}">${t}</button>`).join('')}</div>`:`<div class="cbar">${['#ff4d8d','#ffb300','#3ccf5a','#4aa8ff','#b46cff','#ffffff','#1a1030'].map(c=>`<button class="sw${D.pen===c?' on':''}" data-x="pen" data-c="${c}" style="background:${c}"></button>`).join('')}</div>`}
+  <div class="failbtns"><button class="fbtn sm" data-x="dundo"><span>↩️</span>בטלי</button><button class="fbtn sm ok" data-x="ddone"><span>✅</span>סיימתי!</button></div>`)}
+}
+function dsgFinish(){shop.e++;if(shop.d+shop.c+shop.e+shop.k===1)shop.t=Date.now();earn(FJ.pay);save();updateTill();sndMagic();confetti(false);
+ fw(`<div class="jq">איזה דאמלינג מדהים! 🌟 הוא עבר לחנות למכירה</div><div class="dprev">${dumplingSVG(DS,false)}</div><div class="wsell">מכרו בחנות: <b>20 🪙</b> לכל דאמלינג מעוצב שנמכר!</div><div class="failbtns"><button class="fbtn" data-x="dagain"><span>🥟</span>עוד אחד</button><button class="fbtn" data-f="other"><span>🏙️</span>חזרה לעיר</button></div>`)}
+function dsgRefresh(){const sv=$('dstage');if(sv)sv.innerHTML=dumplingSVG(DS,true)}
+/* events */
+$('jarea').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||!FJ)return;const x=b.dataset.x;
+ if(CK&&FJ.k==='cup'){
+  if(x==='sponge'){CK.sponge=b.dataset.c;sndPop();document.querySelectorAll('[data-x=sponge]').forEach(t=>t.classList.toggle('on',t===b));$('cstage').querySelector('svg').outerHTML=cakeBase();return}
+  if(x==='frost'){CK.frost=b.dataset.c;sndPop();document.querySelectorAll('[data-x=frost]').forEach(t=>t.classList.toggle('on',t===b));$('cstage').querySelector('svg').outerHTML=cakeBase();return}
+  if(x==='tab'){CK.tab=b.dataset.k;CK.sel=CK.tab==='cream'?'D#ff9ad0':CK.tab==='spr'?'SPR':TOPS[CK.tab][0];sndPop();const it=CK.items;cakeUI();return}
+  if(x==='top'){CK.sel=b.dataset.t;sndPop();document.querySelectorAll('[data-x=top]').forEach(t=>t.classList.toggle('on',t===b));return}
+  if(x==='undo'){CK.items.pop();cakeRedraw();return}
+  if(x==='clear'){CK.items=[];cakeRedraw();return}
+  if(x==='cdone'){cakeDone();return}
+  if(x==='cagain'){cakeJob();return}
+ }
+ if(DS&&FJ.k==='wdum'){
+  if(x==='fill'){DS.fill=b.dataset.k;if(DS.fill==='slime'&&DS.cols.length>2)DS.cols=DS.cols.slice(0,2);DS.seed=ri(1,99999);sndPop();dsgUI();return}
+  if(x==='size'){DS.size=b.dataset.k;sndPop();dsgUI();return}
+  if(x==='col'){const c=b.dataset.c,i=DS.cols.indexOf(c);if(i>=0){if(DS.cols.length>1)DS.cols.splice(i,1)}else{DS.cols.push(c);if(DS.cols.length>3)DS.cols.shift()}sndPop();dsgUI();return}
+  if(x==='mix'){DS.fill=['beads','sand','glit','slime'][ri(0,3)];DS.size=['s','m','l'][ri(0,2)];DS.cols=shuf(PALC.slice(0,11)).slice(0,ri(1,3));DS.seed=ri(1,99999);sndMagic();dsgUI();return}
+  if(x==='next'){sndPop();DS.step=2;dsgUI();return}
+  if(x==='tie'){DS.knot++;sndPop();b.classList.remove('sq');void b.offsetWidth;b.classList.add('sq');$('wb').style.width=DS.knot*33.4+'%';if(DS.knot>=3){tone(880,.2,'triangle',.15);setTimeout(()=>{DS.step=3;dsgUI()},450)}return}
+  if(x==='tint'){DS.tint=b.dataset.c;sndPop();dsgUI();return}
+  if(x==='spark'){DS.spark=+b.dataset.k;sndPop();dsgUI();return}
+  if(x==='face'){DS.face=+b.dataset.k;sndPop();dsgUI();return}
+  if(x==='tool'){DS.tool=b.dataset.k;sndPop();dsgUI();return}
+  if(x==='stk'){DS.stk=b.dataset.t;sndPop();document.querySelectorAll('[data-x=stk]').forEach(t=>t.classList.toggle('on',t===b));return}
+  if(x==='pen'){DS.pen=b.dataset.c;sndPop();document.querySelectorAll('[data-x=pen]').forEach(t=>t.classList.toggle('on',t===b));return}
+  if(x==='dundo'){if(DS.tool==='pen'&&DS.paths.length)DS.paths.pop();else DS.st.pop();dsgRefresh();return}
+  if(x==='ddone'){dsgFinish();return}
+  if(x==='dagain'){dsgJob();return}
+ }});
+$('jarea').addEventListener('pointerdown',e=>{
+ if(CK&&FJ&&FJ.k==='cup'&&e.target.closest('#cstage')){cakePlace(e);return}
+ if(DS&&FJ&&FJ.k==='wdum'&&DS.step===3&&e.target.closest('#dsvg')){const sv=$('dsvg'),r=sv.getBoundingClientRect();const pt=ev=>[((ev.clientX-r.left)/r.width*300).toFixed(1),((ev.clientY-r.top)/r.height*280).toFixed(1)];
+  if(DS.tool==='stk'){const [x,y]=pt(e);DS.st.push({t:DS.stk,x:+x,y:+y,r:ri(-20,20)});sndPop();dsgRefresh()}
+  else{e.preventDefault();const p={c:DS.pen,pts:pt(e).join(',')};DS.paths.push(p);const mv=ev=>{p.pts+=' '+pt(ev).join(',');dsgRefresh()};const up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up)};window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);dsgRefresh()}}
+});
 
 /* ---------- back to the store ---------- */
 function backToStore(){
